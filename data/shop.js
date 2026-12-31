@@ -14,7 +14,7 @@ window.SHOP = {
   "url": "https://www.devicemart.co.kr/goods/search?keyword_log_flag=Y&search_text=R30-3001102",
   "doc": "https://content.harwin.com/asset/2e1cf175-8994-4cc5-9d06-7773afee3fca/DRG-01997-Technical-Drawing-Datasheet-R30-300-pdf.pdf",
   "ok": 1,
-  "check": "몸체 11 mm로 층간 간격과 같습니다. 육각 5 mm, 수나사 6 mm. 황동은 자석에 붙지 않아 방향 센서를 방해하지 않습니다. 강철 기둥은 쓰지 않습니다.",
+  "check": "몸체 11 mm로 층간 간격과 같습니다. 육각 5 mm, 수나사 6 mm. 황동은 자석에 붙지 않아 방향 센서를 방해하지 않습니다. 강철 기둥은 쓰지 않습니다. 금속이라 합선될 수 있어, 제어층은 구멍 중심에서 4.5 mm 안에 구리를 두지 않았습니다. 다른 층도 똑같이 합니다.",
   "solder": "bolt",
   "how": [
    "역할: 위아래 기판을 11 mm 간격으로 벌려 놓고 단단히 묶습니다. 발사할 때의 충격을 커넥터 대신 받습니다.",

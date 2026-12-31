@@ -27,7 +27,7 @@ window.AVIONICS = {
         { shop: ['bno055'], ref: 'U2', name: 'BNO055 자세 센서 (Adafruit 모듈)', kind: 'module', x: 0, y: -17, rot: 0, w: 27, d: 20, h: 4, lift: 2.5, color: 0x23262b, mount: 'MOD', tag: 'BNO055 자세', note: 'I2C 주소 0x28. 센서 융합 모드의 가속도 범위는 ±4g입니다. 모듈 방향을 정한 뒤 펌웨어의 축 설정과 맞춥니다.' }
       ] },
     { id: 'control', name: '제어층', state: 'done', gerber: null, board: 'control',
-      sum: 'Pico 2가 센서를 읽고, 기록하고, LoRa로 지상국에 보냅니다. 배선과 패드, 선 홈, 로고는 PCB v0.2 그대로이고, 구리 면은 쿠퍼를 깐 모습을 근사해 그렸습니다.',
+      sum: 'Pico 2가 센서를 읽고, 기록하고, LoRa로 지상국에 보냅니다. 배선과 패드, 선 홈, 로고는 PCB v0.3 그대로이고, 구리 면은 쿠퍼를 깐 모습을 근사해 그렸습니다.',
       parts: [
         { shop: ['pico2'], ref: 'U1', name: 'Raspberry Pi Pico 2', kind: 'pico', x: 0, y: 16.5, rot: 0, w: 51, d: 21, h: 3.6, mount: 'SMD', hand: 1, tag: 'Pico 2', note: '소켓 없이 가장자리 패드를 직접 납땜합니다. USB는 왼쪽 홈으로 꽂습니다.' },
         { shop: ['e22'], ref: 'U2', name: 'E22-900M22S LoRa', kind: 'can', x: -14, y: -20, rot: 0, w: 14, d: 20, h: 3, mount: 'SMD', code: 'C411293', tag: 'E22 LoRa', cable: 'antenna', note: '안테나는 IPEX 동축선으로 외부 포드까지 뺍니다. 안테나 없이 송신하면 안 됩니다.' },
