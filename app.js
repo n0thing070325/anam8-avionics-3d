@@ -97,11 +97,11 @@
   // ---------- 부품 모형 ----------
   function part(p) {
     const g = new THREE.Group(), { w, d, h } = p; let y = 0;
-    if (p.lift) { y = p.lift; box(g, w * .8, p.lift, 2.4, 0, 0, d / 2 - 1.6, BLACK); }
+    if (p.lift) { y = p.lift; for (const s of p.rows === 2 ? [-1, 1] : [1]) { const v = p.rows === 2 ? 8.89 * s : d / 2 - 1.6, q = p.rows === 2 ? w : w * .8; box(g, q, 8.5, 2.5, 0, 0, v, BLACK); box(g, q - .3, p.lift - 8.5, 2.3, 0, 8.5, v, [0x2b2b2e, 0, .8]); } }
     switch (p.kind) {
       case 'pico': {
-        box(g, w, 1, d, 0, 0, 0, [0x1d5c3c, 0, .7]); box(g, 7, .9, 7, 2, 1, 0, BLACK); box(g, 5, .8, 4, -9, 1, 3, BLACK); box(g, 7.5, 2.6, 5.6, -w / 2 + 2.6, 1, 0, TIN); box(g, 4.5, 1.6, 3.5, -15.5, 1, -5, [0xe9e9e4, 0, .6]);
-        const e = []; for (let i = 0; i < 20; i++) e.push([-24.13 + 2.54 * i, 9.6], [-24.13 + 2.54 * i, -9.6]); pins(g, e, 1.5, .06, 1, GOLD); break;
+        box(g, w, 1, d, 0, y, 0, [0x1d5c3c, 0, .7]); box(g, 7, .9, 7, 2, y + 1, 0, BLACK); box(g, 5, .8, 4, -9, y + 1, 3, BLACK); box(g, 7.5, 2.6, 5.6, -w / 2 + 2.6, y + 1, 0, TIN); box(g, 4.5, 1.6, 3.5, -15.5, y + 1, -5, [0xe9e9e4, 0, .6]);
+        const e = []; for (let i = 0; i < 20; i++) e.push([-24.13 + 2.54 * i, 9.6], [-24.13 + 2.54 * i, -9.6]); pins(g, e, 1.5, .06, y + 1, GOLD); break;
       }
       case 'can': box(g, w, .8, d, 0, 0, 0, [0x163d2a, 0, .7]); box(g, w - 1.4, h - .8, d - 4.4, 0, .8, 1.2, TIN); cyl(g, 1, 1.1, 4.4, .8, -d / 2 + 1.5, GOLD); break;
       case 'sd': box(g, w, h, d, 0, 0, 0, TIN); box(g, 11, .7, 5, 0, .5, -d / 2 - .8, [0x25282e, 0, .5]); break;
@@ -152,7 +152,7 @@
   const layers = D.layers.map((L, i) => {
     const g = new THREE.Group(), parts = new THREE.Group(), cables = new THREE.Group(), hard = new THREE.Group(); stack.add(g); g.userData.layer = L;
     // 적층 헤더: 소켓은 아랫면, 핀은 윗면으로 나온다
-    box(hard, 50.8, 8.5, 5.08, 0, -D.thick - 8.5, 0, BLACK).userData.key = 'header'; { const n = hard.children.length; pins(hard, BUS, .64, 10, 0 - D.thick, GOLD); for (const m of hard.children.slice(n)) m.userData.key = 'header'; }
+    box(hard, 50.8, 11, 5.08, 0, -D.thick - 11, 0, BLACK).userData.key = 'header'; { const n = hard.children.length; pins(hard, BUS, .64, 12.2, 0 - D.thick, GOLD); for (const m of hard.children.slice(n)) m.userData.key = 'header'; }
     if (i < N - 1) for (const [x, y] of D.holes) cyl(hard, 2.89, D.gap, x, 0, y, [0xd3b064, .5, .4], 6).userData.key = 'pillar11';
     else for (const [x, y] of D.holes) { cyl(hard, 3.1, 4, x, 0, y, [0x9b9da0, .5, .4], 6).userData.key = 'nut'; cyl(hard, 1.5, .4, x, 4, y, [0xd3b064, .5, .4], 16).userData.key = 'nut'; }
     for (const p of L.parts) {
@@ -305,7 +305,7 @@
   function partView(o, p) {
     return `<button class="act" data-back="layer">${esc(o.L.name)}으로</button><h2>${esc(p.name)}</h2>${p.shop ? cards(p.shop, 1) : `<p class="note">${p.mount === 'SMD' ? '제품이 아직 정해지지 않았습니다. 회로를 설계하면서 정하고, 구매처도 그때 넣습니다. JLCPCB에서 납땜돼 오게 할 예정입니다.' : '제품이 아직 정해지지 않았습니다.'}</p>`}<h3>설계 정보</h3><p>${esc(p.note || '')}</p><dl>
       <dt>기호</dt><dd>${esc(p.ref)}</dd><dt>상태</dt><dd>${badge(o.L.state)}</dd><dt>실장</dt><dd>${MOUNT[p.mount]}</dd>
-      <dt>납땜</dt><dd>${p.hand || p.mount !== 'SMD' ? '직접 납땜' : 'JLCPCB 조립 예정'}</dd><dt>크기</dt><dd>${p.w} × ${p.d} × ${p.h} mm</dd>${p.lift ? `<dt>기판에서</dt><dd>핀헤더로 ${p.lift} mm 띄움</dd>` : ''}
+      <dt>납땜</dt><dd>${p.lift ? '소켓에 꽂음 (소켓은 직접 납땜)' : p.hand || p.mount !== 'SMD' ? '직접 납땜' : 'JLCPCB 조립 예정'}</dd><dt>크기</dt><dd>${p.w} × ${p.d} × ${p.h} mm</dd>${p.lift ? `<dt>기판에서</dt><dd>소켓과 핀헤더로 ${p.lift} mm 띄움</dd>` : ''}
       <dt>위치</dt><dd>(${p.x}, ${p.y}) mm</dd>${p.code ? `<dt>JLC 번호</dt><dd>${esc(p.code)}</dd>` : ''}</dl>`;
   }
   function layerView(o) {

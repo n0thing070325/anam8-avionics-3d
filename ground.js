@@ -3,7 +3,7 @@
   const G = window.GROUND, C = G.box, $ = i => document.getElementById(i), T = 1.6, W = window.SHOP || {};
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
   const K = Kit($('gl'), T), { cam, orbit, mat, mesh, box, cyl, pins, wire, still, GOLD, TIN, BLACK } = K, rad = Math.PI / 180;
-  Object.assign(K.sun.shadow.camera, { left: -230, right: 230, top: 230, bottom: -230, far: 700 }); K.sun.position.set(-130, 270, 160); orbit.maxDistance = 1100;
+  Object.assign(K.sun.shadow.camera, { left: -230, right: 230, top: 230, bottom: -230, far: 700 }); K.sun.position.set(-130, 270, 160); orbit.maxDistance = 2400;
   const root = new THREE.Group(); K.scene.add(root);
   const group = id => { const g = new THREE.Group(); g.userData.id = id; root.add(g); return g; };
   const FLOOR = -T - C.stand, TOP = FLOOR + C.inZ, X = C.inX / 2, Y = C.inY / 2, w = C.wall;
@@ -55,9 +55,10 @@
   const PY = 100, PB = FLOOR - w; // 안테나 중심, 손잡이 판 윗면
   flat('plate', poly([[-50, -60], [50, -60], [50, 150], [-50, 150]], [[0, PY, 30], ...C.foot.map(f => [...f, 3.4]), ...[[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => [a * 18.5, PY + b * 18.5, 5.5])]), PB - 5, 5);
   { const s = poly([...Array(28)].map((_, k) => [16 * Math.cos(k * Math.PI / 14), 14 * Math.sin(k * Math.PI / 14)])), g = new THREE.ExtrudeGeometry(s, { depth: 115, bevelEnabled: false }); mesh(g, skins.grip, 0, PB - 9, 52, cs.grip); for (const x of [-20, 20]) { const b = new THREE.BoxGeometry(6, 5, 30); mesh(b, skins.grip, x * .5, PB - 7.5, 45, cs.grip); } }
-  const patch = group('k:patch'); { const s = poly(round(66.5, 66.5, 9)), g = new THREE.ExtrudeGeometry(s, { depth: 14, bevelEnabled: true, bevelSize: 0, bevelThickness: 2, bevelSegments: 2 }); g.rotateX(-Math.PI / 2); mesh(g, mat(0xf4f4f0, 0, .5), 0, PB - 5 - 16.2, -PY, patch); const b = new THREE.ExtrudeGeometry(poly(round(65.5, 65.5, 9)), { depth: 1, bevelEnabled: false }); b.rotateX(-Math.PI / 2); mesh(b, mat(...TIN), 0, PB - 6, -PY, patch); for (const a of [-1, 1]) for (const q of [-1, 1]) cyl(patch, 2.4, 9, a * 18.5, PB - 5, PY + q * 18.5, TIN, 16); cyl(patch, 3.1, 9, 0, PB - 5, PY, GOLD); }
-  const coax = group('k:coax'); tube(4, 14, C.sma.x, Y + w + 3, C.sma.z, GOLD, coax, 6); cyl(coax, 4, 14, 0, PB + 1, PY, GOLD, 6);
-  wire([[C.sma.x, C.sma.z, -(Y + w + 16)], [C.sma.x + 1, C.sma.z + 1, -(Y + w + 26)], [30, 20, -100], [20, 30, -128], [2, 24, -122], [0, PB + 22, -PY - 2], [0, PB + 14, -PY]], 1.25, 0x8a5a34, coax);
+  const patch = group('k:patch'); { const yb = PB - 5 - 8, z0 = -(PY - 45), len = 380, rod = (L, z) => { const c = new THREE.CylinderGeometry(4, 4, L, 16); c.rotateZ(Math.PI / 2); mesh(c, mat(0xb9bcc0, .5, .4), 0, yb - 11, z, patch); for (const s of [-1, 1]) { const e = new THREE.CylinderGeometry(4.6, 4.6, 6, 16); e.rotateZ(Math.PI / 2); mesh(e, mat(0x1c1c1e, 0, .7), s * L / 2, yb - 11, z, patch); } };
+    mesh(new THREE.BoxGeometry(16, 16, len), mat(0xa9adb2, .5, .45), 0, yb, z0 - len / 2 + 10, patch); [165, 150, 142, 138, 134].forEach((L, k) => rod(L, z0 - [10, 95, 170, 260, 355][k])); cyl(patch, 8, 13, 0, PB - 6, PY, [0xc6c8ca, .5, .35], 24); }
+  const coax = group('k:coax'); tube(4, 14, C.sma.x, Y + w + 3, C.sma.z, GOLD, coax, 6); cyl(coax, 9, 20, 0, PB + 1, PY, [0xc6c8ca, .5, .35], 24);
+  wire([[C.sma.x, C.sma.z, -(Y + w + 16)], [C.sma.x + 1, C.sma.z + 1, -(Y + w + 26)], [30, 20, -100], [20, 30, -128], [4, PB + 34, -118], [0, PB + 28, -PY - 2], [0, PB + 20, -PY]], 1.25, 0x8a5a34, coax);
   wire([[ux, uy, 57], [ux, uy - 1, 72], [ux + 6, uy - 14, 92], [ux + 8, PB + 2, 120], [ux + 5, PB + 4, 160], [30, PB + 10, 200], [70, PB + 22, 232]], 2, 0x2a2a2d, usbRig);
 
   // ---------- 보기 ----------
@@ -90,7 +91,7 @@
       if (mode === 'bare') { for (const p of G.parts) if (p.tag && on.parts) add(p.tag, 'p:' + p.ref, [p.x, p.ref === 'U3' ? 17 : p.h, -p.y]); }
       if (mode === 'see') { add('ESP32 보드', 'p:U3', [P('U3').x, 16, -10]); add('LoRa 모듈', 'p:U2', [P('U2').x, 3, -11]); }
       if (mode === 'see' || mode === 'out') { add('표시등 구멍', 'p:LED1', [11, TOP + w, 42]); add('뚜껑', 'c:lid', [20, TOP + w, 10]); add('몸통', 'c:body', [X + w, 0, 20]); }
-      if (mode === 'rig') { add('지향 안테나', 'k:patch', [60, PB - 12, -140]); add('SMA 선 30 cm', 'k:coax', [22, 28, -122]); add('케이스', 'c:body', [X, TOP, 0]); add('손잡이', 'c:grip', [14, PB - 9, 130]); add('손잡이 판', 'c:plate', [-48, PB, 40]); if (on.cable) add('노트북까지 USB 3 m', 'k:usbc', [70, PB + 22, 232]); }
+      if (mode === 'rig') { add('지향 안테나', 'k:patch', [70, PB - 24, -225]); add('N–SMA 선 50 cm', 'k:coax', [22, 28, -122]); add('케이스', 'c:body', [X, TOP, 0]); add('손잡이', 'c:grip', [14, PB - 9, 130]); add('손잡이 판', 'c:plate', [-48, PB, 40]); if (on.cable) add('노트북까지 USB 3 m', 'k:usbc', [70, PB + 22, 232]); }
       else if (on.cable) { add('SMA 단자', 'k:pigtail', [C.sma.x, C.sma.z, -Y - 8]); add('USB 선', 'k:usbc', [ux + 3, uy - 12, 104]); }
     }
     tags = t; lab.innerHTML = '<svg aria-hidden="true"></svg>'; for (const q of t) { q.el = document.createElement('b'); q.el.textContent = q.text; q.el.onclick = () => go(q.id); lab.append(q.el); q.ln = document.createElementNS('http://www.w3.org/2000/svg', 'line'); lab.firstChild.append(q.ln); } K.wake();
@@ -126,15 +127,15 @@
       <h3>radio_begin 숫자 뜻</h3>${G.errs.map(([a, b, c]) => text(a, `${b}. ${c}`)).join('')}`,
     parts: () => `<h2>지상국 기판</h2><p>로켓이 보낸 전파를 받아 USB로 노트북에 넘깁니다. 3D에서 부품이나 구멍을 눌러도 됩니다.</p>${row('b:board', '기판', '58.85 × 87.6 mm, 2층')}${G.parts.map(p => row('p:' + p.ref, p.name, `${p.ref} · ${SOLDER[G.shop[p.shop[0]].solder]}`)).join('')}
       <h3>구멍</h3>${G.spots.map(s => row('s:' + s.id, s.name, s.why)).join('')}<h3>LoRa 모듈과 ESP32 연결</h3>${dl([['SCK, MOSI, MISO', 'GPIO 12, 11, 13'], ['NSS, NRST', 'GPIO 10, 9'], ['BUSY, DIO1', 'GPIO 8, 7'], ['TXEN, RXEN', 'GPIO 6, 5'], ['LED RX, TX', 'GPIO 4, 15']])}`,
-    ant: () => `<h2>안테나와 선은 이렇게 삽니다</h2><p>안테나, 케이스, 손잡이를 <strong>한 덩어리로</strong> 들고, 긴 선은 USB로 합니다. 전파 선은 30 cm면 되고, 로켓을 따라 마음껏 움직일 수 있습니다.</p><p><button class="act main" data-m="rig">들고 쓰는 모습 보기</button></p>
-      <h3>연결 순서</h3>${ol(['LoRa 모듈의 IPEX 단자', 'IPEX → SMA 암 선 15 cm (케이스 안)', '케이스 벽의 SMA 단자', 'SMA 수 – SMA 수 선 30 cm', '지향 안테나 뒷면'])}
+    ant: () => `<h2>안테나와 선은 이렇게 삽니다</h2><p>안테나, 케이스, 손잡이를 <strong>한 덩어리로</strong> 들고, 긴 선은 USB로 합니다. 전파 선은 50 cm면 되고, 로켓을 따라 마음껏 움직일 수 있습니다.</p><p><button class="act main" data-m="rig">들고 쓰는 모습 보기</button></p>
+      <h3>연결 순서</h3>${ol(['LoRa 모듈의 IPEX 단자', 'IPEX → SMA 암 선 15 cm (케이스 안)', '케이스 벽의 SMA 단자', 'SMA 수 – N 수 선 50 cm', '야기 안테나의 N 단자'])}
       ${['patch', 'pigtail', 'coax', 'usbc'].map(k => row('k:' + k, G.shop[k].name, G.shop[k].price)).join('')}<p class="note">SMA와 RP-SMA는 겉모양이 비슷하지만 서로 전기가 안 통합니다. 상품 이름에 RP나 REV가 붙은 것은 사지 마세요.</p>
       <h3>선이 길면 얼마나 약해지나</h3><p class="dim">값을 바꿔 보세요. 로켓 출력 8 dBm, 로켓 안테나 2 dBi 기준입니다.</p>
       <div class="calc"><label>거리 <output id="kmv">${calc.km} km</output><input type="range" id="km" min="0.5" max="10" step="0.5" value="${calc.km}"></label><label>안테나<select id="ca">${G.ants.map((a, i) => `<option value="${i}"${i === calc.a ? ' selected' : ''}>${esc(a[0])}</option>`).join('')}</select></label><label>안테나 선<select id="cc">${G.cables.map((a, i) => `<option value="${i}"${i === calc.c ? ' selected' : ''}>${esc(a[0])}</option>`).join('')}</select></label><p id="cr" aria-live="polite">${calcText()}</p></div>
       <p class="dim">장애물이 없는 이상적인 계산입니다. 실제로는 로켓이 도는 것, 땅, 노즈콘 때문에 10~30 dB가 더 깎일 수 있어 야외 시험으로 확인합니다. 여유는 수신 한계 −124 dBm과의 차이입니다.</p>
       <h3>로켓을 어떻게 따라가나</h3>${ol(['발사대에서 약 100 m 옆에 섭니다.', '올라가는 몇 초는 너무 빨라 따라가기 어렵습니다. 발사대 쪽 하늘 45°로 겨누고 그대로 둡니다.', '정점부터 내려오는 동안 천천히 따라갑니다. 이때가 가장 중요합니다.', '한 사람이 안테나를 들고, 다른 사람이 화면의 신호 세기를 불러 줍니다.', '착지한 뒤에도 마지막 방향을 유지해 위치를 끝까지 받습니다.'])}
       <h3>지금 산 915 MHz 안테나는 괜찮나</h3><p>로켓용 2 dBi 안테나는 "915 MHz"라고 적혀 있지만 우리 주파수 922.1 MHz와 0.8% 차이라 쓸 수 있을 것으로 봅니다. 다만 판매 화면의 보증 범위는 아니므로 야외 시험에서 확인합니다. 433 MHz나 2.4 GHz 안테나는 모양이 같아도 쓸 수 없습니다.</p>
-      <h3>다른 안테나를 안 고른 이유</h3>${text('야기 (920 MHz 10 dB, 275,000원)', '더 멀리 가지만 좁게 겨눠야 하고 편파가 한 방향이라 로켓이 돌면 약해집니다.')}${text('3 dB 지향안테나 (55,000원)', '측정표를 보면 거의 모든 방향으로 고르게 퍼집니다. 막대 안테나와 큰 차이가 없습니다.')}`,
+      <h3>다른 안테나를 안 고른 이유</h3>${text('원형편파 판 안테나 (6 dB, 113,300원)', '로켓이 돌아도 신호가 덜 끊겨 성능은 더 안정적입니다. 다만 야기보다 약 10만 원 비쌉니다. 거리 시험에서 야기가 자꾸 끊기면 이것으로 바꿉니다.')}${text('3 dB 지향안테나 (55,000원)', '측정표를 보면 거의 모든 방향으로 고르게 퍼집니다. 막대 안테나와 큰 차이가 없습니다.')}`,
     case: () => `<h2>케이스 제안</h2><p>기판 거버와 부품 높이에서 계산한 치수입니다. 3D로 그린 모양을 그대로 STL로 내려받을 수 있습니다.</p><p><button class="act" data-m="see">케이스 투시</button><button class="act" data-m="out">바깥 모습</button><button class="act" data-m="rig">들고 쓰는 모습</button></p>${draw()}
       ${dl([['바깥 크기', `${C.outX} × ${C.outY} × ${C.outZ} mm`], ['안쪽 크기', `${C.inX} × ${C.inY} × ${C.inZ} mm`], ['벽, 바닥, 뚜껑', `${w} mm`], ['기판 받침', `높이 ${C.stand} mm, M2 구멍 1.6 mm`], ['뚜껑 나사', 'M3 네 개, 기둥 구멍 2.5 mm'], ['USB 구멍', `${C.usb.w} × ${C.usb.h} mm, 단자 두 개를 모두 덮음`], ['SMA 구멍', `지름 ${C.sma.d} mm, 위쪽 벽`], ['빛 구멍', `지름 ${C.pipe} mm 두 개`]])}
       <p><button class="act" data-stl="body">몸통 STL</button><button class="act" data-stl="lid">뚜껑 STL</button><button class="act" data-stl="plate">손잡이 판 STL</button><button class="act" data-stl="grip">손잡이 STL</button></p>

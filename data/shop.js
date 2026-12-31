@@ -4,52 +4,46 @@ window.SHOP_DATE = '2026-12-31';
 window.SHOP = {
  "pillar11": {
   "group": "층을 잇는 기둥과 나사",
-  "name": "Harwin R30-3001102 황동 기둥 M3 × 11 mm",
+  "name": "황동 기둥 M3 × 17 mm (20개 묶음)",
   "what": "층과 층 사이를 잡아 주는 금속 기둥입니다. 한쪽은 수나사, 한쪽은 암나사라 층마다 이어서 돌려 끼웁니다.",
   "use": "층 사이마다 4개",
-  "qty": "12개 (네 층 기준). 점화층이 들어오면 추가",
-  "price": "1,060~1,520원 (디바이스마트 기준)",
-  "stock": "28,855개 (Mouser), 23,746개 (DigiKey), 4,002개 (Element14)",
-  "where": "제조사 화면 (판매처 목록 있음)",
-  "url": "https://www.harwin.com/products/R30-3001102",
-  "doc": "https://content.harwin.com/asset/2e1cf175-8994-4cc5-9d06-7773afee3fca/DRG-01997-Technical-Drawing-Datasheet-R30-300-pdf.pdf",
-  "ok": 1,
-  "check": "몸체 11 mm로 층간 간격과 같습니다. 육각 5 mm, 수나사 6 mm. 황동은 자석에 붙지 않아 방향 센서를 방해하지 않습니다. 강철 기둥은 쓰지 않습니다. 금속이라 합선될 수 있어, 제어층은 구멍 중심에서 4.5 mm 안에 구리를 두지 않았습니다. 다른 층도 똑같이 합니다.",
+  "qty": "12개 (한 묶음이면 됩니다)",
+  "price": "4,580원 (20개)",
+  "stock": "29,985묶음, 1월 5~11일 도착",
+  "where": "AliExpress",
+  "url": "https://ko.aliexpress.com/item/1005005462128073.html",
+  "doc": "",
+  "ok": 0,
+  "check": "고를 때 M3 (Thread 6mm), 17mm를 고릅니다. 몸체 17 mm가 층간 간격입니다. 소켓에 꽂은 Pico와 센서의 키(약 15.6 mm)가 들어가는 길이입니다. 황동인지 받은 뒤 자석으로 확인합니다. 자석에 붙으면 쓰지 않습니다. 금속이라 합선될 수 있어 구멍 중심에서 4.5 mm 안에는 구리를 두지 않습니다.",
   "solder": "bolt",
   "how": [
-   "역할: 위아래 기판을 11 mm 간격으로 벌려 놓고 단단히 묶습니다. 발사할 때의 충격을 커넥터 대신 받습니다.",
+   "역할: 위아래 기판을 17 mm 간격으로 벌려 놓고 단단히 묶습니다. 발사할 때의 충격을 커넥터 대신 받습니다.",
    "수나사가 위로 가게 세웁니다. 기판 구멍에 수나사를 올리고, 그 위에 다음 기둥을 돌려 끼웁니다.",
    "층마다 네 개를 모두 가볍게 끼운 뒤, 대각선 순서로 조금씩 조입니다.",
    "황동은 무르니 손으로 끝까지 돌린 다음 5.0 mm 스패너로 살짝만 더 조입니다."
   ],
-  "alt": [
-   "디바이스마트 검색",
-   "https://www.devicemart.co.kr/goods/search?keyword_log_flag=Y&search_text=R30-3001102"
-  ]
+  "nodoc": "따로 없습니다. 상품 화면의 규격을 봅니다."
  },
  "pillar30": {
   "group": "층을 잇는 기둥과 나사",
-  "name": "Harwin R30-3003002 황동 기둥 M3 × 30 mm",
+  "name": "황동 기둥 M3 × 30 mm (10개 묶음)",
   "what": "전원층과 배터리 받침판 사이를 잡아 주는 긴 금속 기둥입니다.",
   "use": "배터리 칸",
   "qty": "4개",
-  "price": "1,620~2,260원 (디바이스마트 기준)",
-  "stock": "4,464개 (Mouser), 3,324개 (DigiKey), 4,169개 (Element14)",
-  "where": "제조사 화면 (판매처 목록 있음)",
-  "url": "https://www.harwin.com/products/R30-3003002",
-  "doc": "https://content.harwin.com/asset/2e1cf175-8994-4cc5-9d06-7773afee3fca/DRG-01997-Technical-Drawing-Datasheet-R30-300-pdf.pdf",
+  "price": "4,340원 (10개)",
+  "stock": "29,851묶음, 1월 5~11일 도착",
+  "where": "AliExpress",
+  "url": "https://ko.aliexpress.com/item/1005005462128073.html",
+  "doc": "",
   "ok": 0,
-  "check": "지금 3D의 배터리 칸 높이(30 mm)에 맞춘 길이입니다. 모터 점화층이 이 사이에 들어오면 길이가 바뀌니 칸 높이가 정해진 뒤에 삽니다.",
+  "check": "고를 때 M3 (Thread 6mm), 30mm를 고릅니다. 지금 3D의 배터리 칸 높이에 맞춘 길이입니다. 모터 점화층이 이 사이에 들어오면 길이가 바뀝니다.",
   "solder": "bolt",
   "how": [
    "역할: 전원층을 배터리 위로 띄우고, 스택 전체의 무게를 배터리 받침판에 전달합니다.",
    "받침판 아래에서 렌치볼트로 고정하고, 위쪽 수나사는 전원층 구멍으로 올립니다.",
-   "그 위에 11 mm 기둥이 이어집니다."
+   "그 위에 17 mm 기둥이 이어집니다."
   ],
-  "alt": [
-   "디바이스마트 검색",
-   "https://www.devicemart.co.kr/goods/search?keyword_log_flag=Y&search_text=R30-3003002"
-  ]
+  "nodoc": "따로 없습니다. 상품 화면의 규격을 봅니다."
  },
  "nut": {
   "group": "층을 잇는 기둥과 나사",
@@ -87,27 +81,24 @@ window.SHOP = {
  },
  "header": {
   "group": "층간 커넥터",
-  "name": "Adafruit 2223 적층 헤더 2×20",
-  "what": "층끼리 전기와 신호를 주고받는 40핀 커넥터입니다. 위로 핀, 아래로 소켓이 나와 층층이 꽂힙니다.",
+  "name": "적층 헤더 2×20, 핀 12.2 mm (5개 묶음)",
+  "what": "층끼리 전기와 신호를 주고받는 40핀 커넥터입니다. 위로 긴 핀, 아래로 소켓이 나와 층층이 꽂힙니다.",
   "use": "모든 층",
-  "qty": "층마다 1개 (4개)",
-  "price": "5,400원",
-  "stock": "구매 가능 (해외, 약 2주)",
-  "where": "디바이스마트",
-  "url": "https://www.devicemart.co.kr/goods/view?no=14601264",
-  "doc": "https://cdn-shop.adafruit.com/product-files/2223/P2223+C21534-001_double_row__1_new+square.pdf",
-  "ok": 1,
-  "check": "2.54 mm 간격, 소켓 높이 8.5 mm. 층간 간격 11 mm의 기준입니다. 납땜은 짝을 꽂아 정렬한 채로 합니다.",
+  "qty": "층마다 1개 (4개, 예비 1개)",
+  "price": "5,970원 (5개)",
+  "stock": "6,953묶음, 1월 5~11일 도착",
+  "where": "AliExpress",
+  "url": "https://ko.aliexpress.com/item/33047632765.html",
+  "doc": "",
+  "ok": 0,
+  "check": "고를 때 \"12.2mm Long Pin\"을 고릅니다. 도면 치수는 소켓 11 mm(8.5+2.5), 핀 12.2 mm입니다. 층간 17 mm에서 핀이 약 4.6 mm 물립니다. 받으면 두 개를 꽂아 물리는 깊이와 헐거움을 먼저 봅니다. 핀이 짧은 일반 적층 헤더(핀 10~11 mm)는 이 간격에서 제대로 물리지 않습니다.",
   "solder": "hand",
   "how": [
    "역할: 전원과 신호가 층 사이를 오가는 길입니다. 힘을 받는 부품이 아니라서 힘은 기둥이 받습니다.",
    "층을 뺄 때는 양쪽을 번갈아 조금씩 들어 올립니다. 한쪽만 들면 핀이 휩니다.",
    "1번 핀 방향을 꼭 맞춥니다. 반대로 꽂으면 배터리 전압이 신호선으로 들어가 부품이 망가질 수 있습니다."
   ],
-  "alt": [
-   "Adafruit",
-   "https://www.adafruit.com/product/2223"
-  ]
+  "nodoc": "상품 화면의 마지막 그림이 치수 도면입니다."
  },
  "pico2": {
   "group": "제어층",
@@ -121,8 +112,8 @@ window.SHOP = {
   "url": "https://www.devicemart.co.kr/goods/view?no=15540884",
   "doc": "https://datasheets.raspberrypi.com/pico/pico-2-datasheet.pdf",
   "ok": 1,
-  "check": "헤더가 없는 기본형을 삽니다. 전원 입력은 5.5 V까지입니다.",
-  "solder": "hand"
+  "check": "헤더가 없는 기본형을 삽니다. 수 핀헤더 20핀 두 줄을 Pico에 납땜하고, 기판에는 소켓을 납땜해 꽂습니다. 전원 입력은 5.5 V까지입니다.",
+  "solder": "plug"
  },
  "e22": {
   "group": "제어층",
@@ -288,14 +279,14 @@ window.SHOP = {
   "what": "기압을 재서 고도를 알아내는 센서입니다.",
   "use": "센서층 U1",
   "qty": "1개",
-  "price": "18,100원",
-  "stock": "구매 가능 (해외, 약 2주)",
+  "price": "구매함 (11,350원)",
+  "stock": "이미 샀습니다",
   "where": "디바이스마트",
   "url": "https://www.devicemart.co.kr/goods/view?no=15258310",
   "doc": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp388-ds001.pdf",
   "ok": 1,
-  "check": "I2C 주소 0x77. 이미 가지고 있으면 사지 않습니다.",
-  "solder": "hand",
+  "check": "I2C 주소 0x77. 수 핀헤더를 모듈에 납땜하고, 기판의 소켓에 꽂습니다. 헤더와 소켓은 동아리방 것을 씁니다. 비행 전에는 모듈을 기판에 끈이나 캡톤 테이프로 한 번 더 고정합니다. 소켓만으로는 진동에 빠질 수 있습니다.",
+  "solder": "plug",
   "alt": [
    "Adafruit",
    "https://www.adafruit.com/product/3966"
@@ -303,22 +294,18 @@ window.SHOP = {
  },
  "bno055": {
   "group": "센서층",
-  "name": "Adafruit BNO055 모듈 (2472)",
+  "name": "Adafruit BNO055 모듈 (4646)",
   "what": "로켓이 어느 쪽으로 기울었는지 재는 센서입니다.",
   "use": "센서층 U2",
   "qty": "1개",
-  "price": "63,500원",
-  "stock": "구매 가능 (해외, 약 2주)",
-  "where": "디바이스마트",
-  "url": "https://www.devicemart.co.kr/goods/view?no=1271885",
+  "price": "구매함 (37,100원)",
+  "stock": "이미 샀습니다",
+  "where": "Adafruit",
+  "url": "https://www.adafruit.com/product/4646",
   "doc": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bno055-ds000.pdf",
-  "ok": 1,
-  "check": "I2C 주소 0x28. 자기 센서가 들어 있어 강철이나 자석을 가까이 두지 않습니다. 이미 가지고 있으면 사지 않습니다.",
-  "solder": "hand",
-  "alt": [
-   "Adafruit",
-   "https://www.adafruit.com/product/2472"
-  ]
+  "ok": 0,
+  "check": "I2C 주소 0x28. 산 제품은 4646입니다. 핀 순서와 크기를 실물로 재고 센서층을 그립니다. 자기 센서가 들어 있어 강철이나 자석을 가까이 두지 않습니다. 수 핀헤더를 모듈에 납땜하고, 기판의 소켓에 꽂습니다. 헤더와 소켓은 동아리방 것을 씁니다. 비행 전에는 모듈을 기판에 끈이나 캡톤 테이프로 한 번 더 고정합니다. 소켓만으로는 진동에 빠질 수 있습니다.",
+  "solder": "plug"
  },
  "ssw": {
   "group": "전원층",
@@ -420,6 +407,69 @@ window.SHOP = {
   "solder": "plug",
   "nodoc": "제조사 데이터시트를 찾지 못했습니다. 상품 화면의 규격을 봅니다."
  },
+ "ss34": {
+  "group": "전원층",
+  "name": "SS34 쇼트키 다이오드 (3 A, 40 V)",
+  "what": "배터리와 지상 5 V 중 높은 쪽만 흐르게 하는 부품입니다. 두 개를 씁니다.",
+  "use": "전원층 D2, D3",
+  "qty": "2개",
+  "price": "약 50원",
+  "stock": "JLCPCB 재고 3,351,411개",
+  "where": "LCSC (JLCPCB와 같은 회사)",
+  "url": "https://www.lcsc.com/product-detail/C8678.html",
+  "doc": "",
+  "ok": 1,
+  "check": "전기가 한쪽으로만 흐르므로 지상 5 V가 배터리로 거꾸로 들어가지 않습니다. 약 0.3~0.5 V가 깎이지만 3.3 V 컨버터가 2 V까지 받아 문제없습니다.",
+  "solder": "hand",
+  "nodoc": "구매 화면 안에 데이터시트가 있습니다."
+ },
+ "ptc": {
+  "group": "전원층",
+  "name": "1812L200/24 자동 복구 퓨즈 (2 A)",
+  "what": "합선되면 스스로 전류를 막고, 식으면 다시 이어지는 퓨즈입니다.",
+  "use": "전원층 F1",
+  "qty": "1개",
+  "price": "약 100원",
+  "stock": "JLCPCB 재고 58,618개",
+  "where": "LCSC (JLCPCB와 같은 회사)",
+  "url": "https://www.lcsc.com/product-detail/C18198341.html",
+  "doc": "https://datasheet.lcsc.com/datasheet/pdf/44ce8964f8f783ebfae782cd4cec4211.pdf?productCode=C18198341",
+  "ok": 1,
+  "check": "2 A까지 흘리고 4 A에서 끊깁니다. 우리가 쓰는 전류는 1 A 아래입니다. 뜨거우면 더 일찍 끊기니 컨버터에서 떨어뜨립니다.",
+  "solder": "hand"
+ },
+ "buzzer": {
+  "group": "GPS층",
+  "name": "MLT-8530 부저 (높이 3.3 mm)",
+  "what": "착륙한 로켓을 소리로 찾고, 켜졌는지 귀로 확인하는 부저입니다.",
+  "use": "GPS층 BZ1",
+  "qty": "1개",
+  "price": "약 300원",
+  "stock": "JLCPCB 재고 84,055개",
+  "where": "LCSC (JLCPCB와 같은 회사)",
+  "url": "https://www.lcsc.com/product-detail/C94599.html",
+  "doc": "",
+  "ok": 1,
+  "check": "2.7 kHz에서 약 80 dB입니다. 약 95 mA가 필요해 Pico 핀에 바로 잇지 않고 트랜지스터로 켭니다. 안에 자석이 있어 방향 센서와 같은 층에 두지 않습니다.",
+  "solder": "hand",
+  "nodoc": "구매 화면 안에 데이터시트가 있습니다."
+ },
+ "npn": {
+  "group": "GPS층",
+  "name": "SS8050 트랜지스터",
+  "what": "Pico의 약한 신호로 부저를 켜고 끄는 스위치입니다.",
+  "use": "GPS층 Q1",
+  "qty": "1개",
+  "price": "약 20원",
+  "stock": "JLCPCB 재고 2,779,723개",
+  "where": "LCSC (JLCPCB와 같은 회사)",
+  "url": "https://www.lcsc.com/product-detail/C2150.html",
+  "doc": "",
+  "ok": 1,
+  "check": "베이스에 1 kΩ 저항을 넣습니다. 부저 양 끝에는 B5819W 다이오드(D4)를 거꾸로 달아 꺼질 때 튀는 전압을 막습니다.",
+  "solder": "hand",
+  "nodoc": "구매 화면 안에 데이터시트가 있습니다."
+ },
  "ledbar": {
   "group": "동체 바깥 (LED, 엄빌리컬, GPS, 안테나)",
   "name": "WS2812B 8개 막대 모듈 (SZH-LD085)",
@@ -479,15 +529,19 @@ window.SHOP = {
   "what": "로켓의 위치를 알려 주는 GPS 모듈입니다.",
   "use": "GPS 포드",
   "qty": "1개",
-  "price": "25,000원",
-  "stock": "구매 가능 (1~2일)",
-  "where": "디바이스마트",
-  "url": "https://www.devicemart.co.kr/goods/view?no=15139405",
+  "price": "15,400원, 배송 4,326원",
+  "stock": "492개, 1월 5~11일 도착",
+  "where": "AliExpress",
+  "url": "https://ko.aliexpress.com/item/1005005209505077.html",
   "doc": "",
   "ok": 1,
-  "check": "3.6~5.5 V라 5 V를 넣어도 됩니다. 이미 가지고 있으면 사지 않습니다.",
+  "check": "고를 때 BE-220을 고릅니다. 첫 화면은 BE-252i입니다. 크기 22 × 20 × 6 mm. 3.6~5.5 V라 5 V를 넣어도 됩니다.",
   "solder": "hand",
-  "nodoc": "제조사 데이터시트를 찾지 못했습니다. 상품 화면의 규격을 봅니다."
+  "nodoc": "제조사 데이터시트를 찾지 못했습니다. 상품 화면의 규격을 봅니다.",
+  "alt": [
+   "디바이스마트 25,000원 (1~2일)",
+   "https://www.devicemart.co.kr/goods/view?no=15139405"
+  ]
  },
  "ant": {
   "group": "동체 바깥 (LED, 엄빌리컬, GPS, 안테나)",
@@ -604,17 +658,21 @@ window.SHOP = {
  },
  "wire": {
   "group": "기판과 선을 잇는 커넥터 (JST XH, 2.5 mm)",
-  "name": "24AWG 실리콘 전선 6색",
+  "name": "24AWG 실리콘 전선 6색, 1.5 m씩",
   "what": "기판에서 포드까지 가는 전선입니다.",
   "use": "포드 배선",
   "qty": "1세트",
-  "price": "24,000원",
-  "stock": "구매 가능 (1~2일)",
-  "where": "디바이스마트",
-  "url": "https://www.devicemart.co.kr/goods/view?no=12375538",
+  "price": "4,620원",
+  "stock": "97세트, 1월 5~11일 도착",
+  "where": "AliExpress",
+  "url": "https://ko.aliexpress.com/item/1005012505175114.html",
   "doc": "",
   "ok": 1,
-  "check": "XH 단자의 AWG 22~28 범위 안입니다. 동아리에 있으면 살 필요가 없습니다.",
-  "solder": "hand"
+  "check": "고를 때 24 AWG를 고릅니다. 첫 화면은 30 AWG입니다. XH 단자의 AWG 22~28 범위 안입니다.",
+  "solder": "hand",
+  "alt": [
+   "디바이스마트 24,000원 (1~2일)",
+   "https://www.devicemart.co.kr/goods/view?no=12375538"
+  ]
  }
 };

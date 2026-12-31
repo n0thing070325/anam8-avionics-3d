@@ -31,8 +31,8 @@ ANAM8 에비오닉스 스택을 브라우저에서 돌려 보는 페이지입니
 
 | 부품 (구매 링크) | 무엇인가 | 조립 | 필요 | 가격 | 재고 | 확인할 것 | 데이터시트 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [Harwin R30-3001102 황동 기둥 M3 × 11 mm](https://www.harwin.com/products/R30-3001102)<br>[디바이스마트 검색](https://www.devicemart.co.kr/goods/search?keyword_log_flag=Y&search_text=R30-3001102) | 층과 층 사이를 잡아 주는 금속 기둥입니다. 한쪽은 수나사, 한쪽은 암나사라 층마다 이어서 돌려 끼웁니다. (층 사이마다 4개) | 🔩 나사 조립 | 12개 (네 층 기준). 점화층이 들어오면 추가 | 1,060\~1,520원 (디바이스마트 기준) | 28,855개 (Mouser), 23,746개 (DigiKey), 4,002개 (Element14) | 몸체 11 mm로 층간 간격과 같습니다. 육각 5 mm, 수나사 6 mm. 황동은 자석에 붙지 않아 방향 센서를 방해하지 않습니다. 강철 기둥은 쓰지 않습니다. 금속이라 합선될 수 있어, 제어층은 구멍 중심에서 4.5 mm 안에 구리를 두지 않았습니다. 다른 층도 똑같이 합니다. | [열기](https://content.harwin.com/asset/2e1cf175-8994-4cc5-9d06-7773afee3fca/DRG-01997-Technical-Drawing-Datasheet-R30-300-pdf.pdf) |
-| [Harwin R30-3003002 황동 기둥 M3 × 30 mm](https://www.harwin.com/products/R30-3003002)<br>[디바이스마트 검색](https://www.devicemart.co.kr/goods/search?keyword_log_flag=Y&search_text=R30-3003002) | 전원층과 배터리 받침판 사이를 잡아 주는 긴 금속 기둥입니다. (배터리 칸) | 🔩 나사 조립 | 4개 | 1,620\~2,260원 (디바이스마트 기준) | 4,464개 (Mouser), 3,324개 (DigiKey), 4,169개 (Element14) | ⚠️ 지금 3D의 배터리 칸 높이(30 mm)에 맞춘 길이입니다. 모터 점화층이 이 사이에 들어오면 길이가 바뀌니 칸 높이가 정해진 뒤에 삽니다. | [열기](https://content.harwin.com/asset/2e1cf175-8994-4cc5-9d06-7773afee3fca/DRG-01997-Technical-Drawing-Datasheet-R30-300-pdf.pdf) |
+| [황동 기둥 M3 × 17 mm (20개 묶음)](https://ko.aliexpress.com/item/1005005462128073.html) | 층과 층 사이를 잡아 주는 금속 기둥입니다. 한쪽은 수나사, 한쪽은 암나사라 층마다 이어서 돌려 끼웁니다. (층 사이마다 4개) | 🔩 나사 조립 | 12개 (한 묶음이면 됩니다) | 4,580원 (20개) | 29,985묶음, 1월 5\~11일 도착 | ⚠️ 고를 때 M3 (Thread 6mm), 17mm를 고릅니다. 몸체 17 mm가 층간 간격입니다. 소켓에 꽂은 Pico와 센서의 키(약 15.6 mm)가 들어가는 길이입니다. 황동인지 받은 뒤 자석으로 확인합니다. 자석에 붙으면 쓰지 않습니다. 금속이라 합선될 수 있어 구멍 중심에서 4.5 mm 안에는 구리를 두지 않습니다. | - |
+| [황동 기둥 M3 × 30 mm (10개 묶음)](https://ko.aliexpress.com/item/1005005462128073.html) | 전원층과 배터리 받침판 사이를 잡아 주는 긴 금속 기둥입니다. (배터리 칸) | 🔩 나사 조립 | 4개 | 4,340원 (10개) | 29,851묶음, 1월 5\~11일 도착 | ⚠️ 고를 때 M3 (Thread 6mm), 30mm를 고릅니다. 지금 3D의 배터리 칸 높이에 맞춘 길이입니다. 모터 점화층이 이 사이에 들어오면 길이가 바뀝니다. | - |
 | [스테인리스 나일론 너트 M3](https://www.devicemart.co.kr/goods/view?no=10893683) | 맨 위 기판 위에서 기둥의 수나사를 잠급니다. 안쪽 나일론이 진동에 풀리는 것을 막습니다. (GPS층 윗면) | 🔩 나사 조립 | 4개 | 30원 | 구매 가능 (5개부터, 약 3일) | 기둥 수나사가 기판 위로 약 4.4 mm 나와서 너트(약 4 mm)가 물립니다. 와셔를 끼우면 모자랍니다. | - |
 | [스테인리스 렌치볼트 M3 × 8 mm](https://www.devicemart.co.kr/goods/view?no=10912489) | 배터리 받침판 아래에서 긴 기둥을 잠급니다. (배터리 받침판 아랫면) | 🔩 나사 조립 | 4개 | 40원 | 구매 가능 (5개부터, 약 3일) | 받침판을 2 mm로 보면 암나사에 6 mm 들어갑니다. 풀리지 않게 나사 고정제를 조금 바릅니다. | - |
 
@@ -40,13 +40,13 @@ ANAM8 에비오닉스 스택을 브라우저에서 돌려 보는 페이지입니
 
 | 부품 (구매 링크) | 무엇인가 | 조립 | 필요 | 가격 | 재고 | 확인할 것 | 데이터시트 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [Adafruit 2223 적층 헤더 2×20](https://www.devicemart.co.kr/goods/view?no=14601264)<br>[Adafruit](https://www.adafruit.com/product/2223) | 층끼리 전기와 신호를 주고받는 40핀 커넥터입니다. 위로 핀, 아래로 소켓이 나와 층층이 꽂힙니다. (모든 층) | 🔧 직접 납땜 | 층마다 1개 (4개) | 5,400원 | 구매 가능 (해외, 약 2주) | 2.54 mm 간격, 소켓 높이 8.5 mm. 층간 간격 11 mm의 기준입니다. 납땜은 짝을 꽂아 정렬한 채로 합니다. | [열기](https://cdn-shop.adafruit.com/product-files/2223/P2223+C21534-001_double_row__1_new+square.pdf) |
+| [적층 헤더 2×20, 핀 12.2 mm (5개 묶음)](https://ko.aliexpress.com/item/33047632765.html) | 층끼리 전기와 신호를 주고받는 40핀 커넥터입니다. 위로 긴 핀, 아래로 소켓이 나와 층층이 꽂힙니다. (모든 층) | 🔧 직접 납땜 | 층마다 1개 (4개, 예비 1개) | 5,970원 (5개) | 6,953묶음, 1월 5\~11일 도착 | ⚠️ 고를 때 "12.2mm Long Pin"을 고릅니다. 도면 치수는 소켓 11 mm(8.5+2.5), 핀 12.2 mm입니다. 층간 17 mm에서 핀이 약 4.6 mm 물립니다. 받으면 두 개를 꽂아 물리는 깊이와 헐거움을 먼저 봅니다. 핀이 짧은 일반 적층 헤더(핀 10\~11 mm)는 이 간격에서 제대로 물리지 않습니다. | - |
 
 ### 제어층
 
 | 부품 (구매 링크) | 무엇인가 | 조립 | 필요 | 가격 | 재고 | 확인할 것 | 데이터시트 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [Raspberry Pi Pico 2](https://www.devicemart.co.kr/goods/view?no=15540884) | 센서를 읽고 기록하고 무선으로 보내는, 로켓의 두뇌가 되는 컴퓨터 보드입니다. (제어층 U1) | 🔧 직접 납땜 | 1개 | 6,800원 (할인가) | 구매 가능 (1\~2일) | 헤더가 없는 기본형을 삽니다. 전원 입력은 5.5 V까지입니다. | [열기](https://datasheets.raspberrypi.com/pico/pico-2-datasheet.pdf) |
+| [Raspberry Pi Pico 2](https://www.devicemart.co.kr/goods/view?no=15540884) | 센서를 읽고 기록하고 무선으로 보내는, 로켓의 두뇌가 되는 컴퓨터 보드입니다. (제어층 U1) | 🔌 꽂음 | 1개 | 6,800원 (할인가) | 구매 가능 (1\~2일) | 헤더가 없는 기본형을 삽니다. 수 핀헤더 20핀 두 줄을 Pico에 납땜하고, 기판에는 소켓을 납땜해 꽂습니다. 전원 입력은 5.5 V까지입니다. | [열기](https://datasheets.raspberrypi.com/pico/pico-2-datasheet.pdf) |
 | [EBYTE E22-900M22S](https://www.tindie.com/products/ebyteiot/e22-900m22s-sx1262-900mhz-new-lora-module/)<br>[제조사 화면](https://www.cdebyte.com/products/E22-900M22S) | 로켓 상태를 지상국으로 보내는 LoRa 무선 모듈입니다. (제어층 U2) | 🏭 JLCPCB | 1개 | 약 $7.9 | JLCPCB 재고 887개. 직접 구매하는 곳의 재고는 확인하지 못했습니다 | 국내 판매처를 찾지 못했습니다. 이름이 비슷한 M30S, M33S는 다른 제품입니다. | [열기](https://www.cdebyte.com/pdf-down.aspx?id=1822) |
 | [TF-020 microSD 소켓](https://www.lcsc.com/product-detail/C961681.html)<br>[디바이스마트 검색](https://www.devicemart.co.kr/goods/search?keyword_log_flag=Y&search_text=TF-020) | 비행 기록을 남기는 microSD 카드를 꽂는 자리입니다. (제어층 J2) | 🏭 JLCPCB | 1개 | 470원 (디바이스마트 기준) | JLCPCB 재고 530개, 디바이스마트 530개 | 재고가 적은 편이라 주문 직전에 다시 봅니다. 5개부터 살 수 있습니다. | [열기](https://datasheet.lcsc.com/datasheet/pdf/3ca602b61d21fc7aae9196e6734cf2a8.pdf?productCode=C961681) |
 | [100 µF 16 V 전해 커패시터 (RVT16V100M5X5)](https://www.lcsc.com/product-detail/C51953428.html)<br>[디바이스마트 검색](https://www.devicemart.co.kr/goods/search?keyword_log_flag=Y&search_text=RVT16V100M5X5) | 무선 송신 순간에 전압이 떨어지지 않게 전기를 잠깐 모아 두는 부품입니다. (제어층 C5) | 🏭 JLCPCB | 1개 | 100원 (디바이스마트 기준) | JLCPCB 재고 74,747개, 디바이스마트 74,740개 | 16 V까지 견딥니다. 우리 전압은 3.3 V입니다. 10개부터 살 수 있습니다. | [열기](https://datasheet.lcsc.com/datasheet/pdf/31f473d644796efe76adcd9c62d783d1.pdf?productCode=C51953428) |
@@ -60,8 +60,8 @@ ANAM8 에비오닉스 스택을 브라우저에서 돌려 보는 페이지입니
 
 | 부품 (구매 링크) | 무엇인가 | 조립 | 필요 | 가격 | 재고 | 확인할 것 | 데이터시트 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [Adafruit BMP388 모듈](https://www.devicemart.co.kr/goods/view?no=15258310)<br>[Adafruit](https://www.adafruit.com/product/3966) | 기압을 재서 고도를 알아내는 센서입니다. (센서층 U1) | 🔧 직접 납땜 | 1개 | 18,100원 | 구매 가능 (해외, 약 2주) | I2C 주소 0x77. 이미 가지고 있으면 사지 않습니다. | [열기](https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp388-ds001.pdf) |
-| [Adafruit BNO055 모듈 (2472)](https://www.devicemart.co.kr/goods/view?no=1271885)<br>[Adafruit](https://www.adafruit.com/product/2472) | 로켓이 어느 쪽으로 기울었는지 재는 센서입니다. (센서층 U2) | 🔧 직접 납땜 | 1개 | 63,500원 | 구매 가능 (해외, 약 2주) | I2C 주소 0x28. 자기 센서가 들어 있어 강철이나 자석을 가까이 두지 않습니다. 이미 가지고 있으면 사지 않습니다. | [열기](https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bno055-ds000.pdf) |
+| [Adafruit BMP388 모듈](https://www.devicemart.co.kr/goods/view?no=15258310)<br>[Adafruit](https://www.adafruit.com/product/3966) | 기압을 재서 고도를 알아내는 센서입니다. (센서층 U1) | 🔌 꽂음 | 1개 | 구매함 (11,350원) | 이미 샀습니다 | I2C 주소 0x77. 수 핀헤더를 모듈에 납땜하고, 기판의 소켓에 꽂습니다. 헤더와 소켓은 동아리방 것을 씁니다. 비행 전에는 모듈을 기판에 끈이나 캡톤 테이프로 한 번 더 고정합니다. 소켓만으로는 진동에 빠질 수 있습니다. | [열기](https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp388-ds001.pdf) |
+| [Adafruit BNO055 모듈 (4646)](https://www.adafruit.com/product/4646) | 로켓이 어느 쪽으로 기울었는지 재는 센서입니다. (센서층 U2) | 🔌 꽂음 | 1개 | 구매함 (37,100원) | 이미 샀습니다 | ⚠️ I2C 주소 0x28. 산 제품은 4646입니다. 핀 순서와 크기를 실물로 재고 센서층을 그립니다. 자기 센서가 들어 있어 강철이나 자석을 가까이 두지 않습니다. 수 핀헤더를 모듈에 납땜하고, 기판의 소켓에 꽂습니다. 헤더와 소켓은 동아리방 것을 씁니다. 비행 전에는 모듈을 기판에 끈이나 캡톤 테이프로 한 번 더 고정합니다. 소켓만으로는 진동에 빠질 수 있습니다. | [열기](https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bno055-ds000.pdf) |
 
 ### 전원층
 
@@ -73,6 +73,15 @@ ANAM8 에비오닉스 스택을 브라우저에서 돌려 보는 페이지입니
 | [Amass XT30PW-M](https://www.devicemart.co.kr/goods/view?no=15706702) | 배터리를 꽂는 기판용 노란 커넥터입니다. (전원층 J2) | 🔧 직접 납땜 | 1개 | 690원 | 구매 가능 (1\~2일) | 우리 전류는 약 0.5 A라 여유가 큽니다. | [열기](https://datasheet.lcsc.com/datasheet/pdf/f40c503d729038bd14858056d73ccb74.pdf?productCode=C431092) |
 | [Amass XT30U 암수 세트](https://www.devicemart.co.kr/goods/view?no=1153502) | 배터리 선에 다는 짝 커넥터입니다. 암 커넥터를 씁니다. (배터리 선) | 🔧 직접 납땜 | 1세트 | 1,000원 | 구매 가능 (1\~2일) | 15 A, 전선 AWG 16\~20. | - |
 | [1S 3.7 V 1000 mAh KC인증 (TW102050)](https://www.devicemart.co.kr/goods/view?no=15282246) | 로켓 전체에 전기를 주는 리튬폴리머 배터리입니다. (스택 맨 아래 칸) | 🔌 꽂음 | 1개 | 4,000원 (할인가) | 구매 가능 (1\~2일) | ⚠️ 20 × 50 × 10 mm. 커넥터가 Molex 1.25 mm라 XT30으로 바꿔야 합니다. 연속 방전 전류와 보호회로는 판매처에 물어봅니다. | - |
+| [SS34 쇼트키 다이오드 (3 A, 40 V)](https://www.lcsc.com/product-detail/C8678.html) | 배터리와 지상 5 V 중 높은 쪽만 흐르게 하는 부품입니다. 두 개를 씁니다. (전원층 D2, D3) | 🔧 직접 납땜 | 2개 | 약 50원 | JLCPCB 재고 3,351,411개 | 전기가 한쪽으로만 흐르므로 지상 5 V가 배터리로 거꾸로 들어가지 않습니다. 약 0.3\~0.5 V가 깎이지만 3.3 V 컨버터가 2 V까지 받아 문제없습니다. | - |
+| [1812L200/24 자동 복구 퓨즈 (2 A)](https://www.lcsc.com/product-detail/C18198341.html) | 합선되면 스스로 전류를 막고, 식으면 다시 이어지는 퓨즈입니다. (전원층 F1) | 🔧 직접 납땜 | 1개 | 약 100원 | JLCPCB 재고 58,618개 | 2 A까지 흘리고 4 A에서 끊깁니다. 우리가 쓰는 전류는 1 A 아래입니다. 뜨거우면 더 일찍 끊기니 컨버터에서 떨어뜨립니다. | [열기](https://datasheet.lcsc.com/datasheet/pdf/44ce8964f8f783ebfae782cd4cec4211.pdf?productCode=C18198341) |
+
+### GPS층
+
+| 부품 (구매 링크) | 무엇인가 | 조립 | 필요 | 가격 | 재고 | 확인할 것 | 데이터시트 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [MLT-8530 부저 (높이 3.3 mm)](https://www.lcsc.com/product-detail/C94599.html) | 착륙한 로켓을 소리로 찾고, 켜졌는지 귀로 확인하는 부저입니다. (GPS층 BZ1) | 🔧 직접 납땜 | 1개 | 약 300원 | JLCPCB 재고 84,055개 | 2.7 kHz에서 약 80 dB입니다. 약 95 mA가 필요해 Pico 핀에 바로 잇지 않고 트랜지스터로 켭니다. 안에 자석이 있어 방향 센서와 같은 층에 두지 않습니다. | - |
+| [SS8050 트랜지스터](https://www.lcsc.com/product-detail/C2150.html) | Pico의 약한 신호로 부저를 켜고 끄는 스위치입니다. (GPS층 Q1) | 🔧 직접 납땜 | 1개 | 약 20원 | JLCPCB 재고 2,779,723개 | 베이스에 1 kΩ 저항을 넣습니다. 부저 양 끝에는 B5819W 다이오드(D4)를 거꾸로 달아 꺼질 때 튀는 전압을 막습니다. | - |
 
 ### 동체 바깥 (LED, 엄빌리컬, GPS, 안테나)
 
@@ -81,7 +90,7 @@ ANAM8 에비오닉스 스택을 브라우저에서 돌려 보는 페이지입니
 | [WS2812B 8개 막대 모듈 (SZH-LD085)](https://www.devicemart.co.kr/goods/view?no=1326929) | 로켓 상태를 색으로 보여 주는 LED 막대입니다. (LED 포드) | 🔧 직접 납땜 | 1개 | 900원 | 구매 가능 (2\~3일) | 길이 57 mm, 4\~7 V. LED 데이터시트는 3.5\~5.3 V라서 5 V를 넣으면 둘 다 맞습니다. 색 순서가 제각각일 수 있으니 받으면 먼저 켜 봅니다. | [열기](https://cdn-shop.adafruit.com/datasheets/WS2812B.pdf) |
 | [74AHCT1G125 (SN74AHCT1G125DBVR)](https://www.lcsc.com/product-detail/C7484.html)<br>[디바이스마트 검색](https://www.devicemart.co.kr/goods/search?keyword_log_flag=Y&search_text=SN74AHCT1G125DBVR) | Pico의 3.3 V 신호를 LED가 알아듣는 5 V로 키우는 칩입니다. (GPS층 U2) | 🏭 JLCPCB | 1개 | 220\~270원 (디바이스마트 기준) | JLCPCB 재고 8,508개, 디바이스마트 44,121개 | 4.5\~5.5 V. 이 크기는 손으로 납땜하기 어려워 조립을 맡깁니다. | [열기](https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf) |
 | [Adafruit 5413 자석 커넥터 5접점, 암수 한 쌍](https://www.devicemart.co.kr/goods/view?no=15777669)<br>[Adafruit](https://www.adafruit.com/product/5413) | 발사대와 로켓을 잇고, 로켓이 올라가면 저절로 떨어지는 커넥터입니다. (엄빌리컬 포드) | 🔧 직접 납땜 | 1쌍 | 12,700원 | 구매 가능 (해외, 약 2주) | ⚠️ 간격 2.54 mm, 약 20.1 × 4.2 mm. 전류 규격과 떨어지는 힘은 찾지 못했습니다. 0.5 A를 흘려 발열과 떨어지는 힘을 재고 확정합니다. 자석이라 방향 센서에 영향이 있는지도 함께 봅니다. | [열기](https://www.adafruit.com/product/5413) |
-| [Beitian BE-220](https://www.devicemart.co.kr/goods/view?no=15139405) | 로켓의 위치를 알려 주는 GPS 모듈입니다. (GPS 포드) | 🔧 직접 납땜 | 1개 | 25,000원 | 구매 가능 (1\~2일) | 3.6\~5.5 V라 5 V를 넣어도 됩니다. 이미 가지고 있으면 사지 않습니다. | - |
+| [Beitian BE-220](https://ko.aliexpress.com/item/1005005209505077.html)<br>[디바이스마트 25,000원 (1~2일)](https://www.devicemart.co.kr/goods/view?no=15139405) | 로켓의 위치를 알려 주는 GPS 모듈입니다. (GPS 포드) | 🔧 직접 납땜 | 1개 | 15,400원, 배송 4,326원 | 492개, 1월 5\~11일 도착 | 고를 때 BE-220을 고릅니다. 첫 화면은 BE-252i입니다. 크기 22 × 20 × 6 mm. 3.6\~5.5 V라 5 V를 넣어도 됩니다. | - |
 | [HELTEC LoRa 안테나 2 dBi (868~915 MHz, IPEX-1)](https://www.devicemart.co.kr/goods/view?no=14898702)<br>[3 dBi 막대형 (4,500원, 국내 2~3일)](https://www.devicemart.co.kr/goods/view?no=14898693) | 로켓 상태를 지상국으로 보내는 비지향성 안테나입니다. 길이 45 mm 막대에 10 cm 동축선과 IPEX-1 플러그가 이미 달려 있습니다. (LoRa 포드) | 🔌 꽂음 | 1개 | 3,500원 | 구매 가능 (해외, 약 1주, 반품 불가) | ⚠️ 50 Ω, 세로 편파, 1.13 mm 동축선 10 cm. 팀 무선 계획서의 2 dBi, 케이블 15 cm 이내 조건과 맞습니다. 다만 규격은 915 MHz까지이고 우리는 922.1 MHz를 쓰니 거리 시험으로 확인합니다. E22 설명서에는 IPEX라고만 적혀 있어, 받으면 딸깍 끼워지는지부터 봅니다. | - |
 
 ### 기판과 선을 잇는 커넥터 (JST XH, 2.5 mm)
@@ -93,7 +102,7 @@ ANAM8 에비오닉스 스택을 브라우저에서 돌려 보는 페이지입니
 | [XHP-4 선 쪽 4핀 플러그](https://www.devicemart.co.kr/goods/view?no=10916095) | 4핀 소켓에 꽂는 선 쪽 플라스틱 플러그입니다. (엄빌리컬 선, GPS 선) | 🔌 꽂음 | 2개 | 80원 | 구매 가능 (10개부터, 약 1주) | S4B-XH-A와 짝입니다. | [열기](https://www.jst.com/wp-content/uploads/2021/01/eXH-new.pdf) |
 | [XHP-3 선 쪽 3핀 플러그](https://www.devicemart.co.kr/goods/view?no=10916094) | 3핀 소켓에 꽂는 선 쪽 플라스틱 플러그입니다. (LED 선) | 🔌 꽂음 | 1개 | 60원 | 구매 가능 (10개부터, 약 1주) | S3B-XH-A와 짝입니다. | [열기](https://www.jst.com/wp-content/uploads/2021/01/eXH-new.pdf) |
 | [SXH-001T-P0.6 압착 단자](https://www.devicemart.co.kr/goods/search?keyword_log_flag=Y&search_text=SXH-001T-P0.6) | 전선 끝에 눌러 붙여 플러그 안에 끼우는 금속 단자입니다. (선 끝마다 하나) | 🔌 꽂음 | 11개 | 30원 | 구매 가능 (100개부터, 약 1주) | 전선 AWG 22\~28. 전용 압착기가 필요하고, 없으면 압착된 XH 케이블을 삽니다. | [열기](https://www.jst.com/wp-content/uploads/2021/01/eXH-new.pdf) |
-| [24AWG 실리콘 전선 6색](https://www.devicemart.co.kr/goods/view?no=12375538) | 기판에서 포드까지 가는 전선입니다. (포드 배선) | 🔧 직접 납땜 | 1세트 | 24,000원 | 구매 가능 (1\~2일) | XH 단자의 AWG 22\~28 범위 안입니다. 동아리에 있으면 살 필요가 없습니다. | - |
+| [24AWG 실리콘 전선 6색, 1.5 m씩](https://ko.aliexpress.com/item/1005012505175114.html)<br>[디바이스마트 24,000원 (1~2일)](https://www.devicemart.co.kr/goods/view?no=12375538) | 기판에서 포드까지 가는 전선입니다. (포드 배선) | 🔧 직접 납땜 | 1세트 | 4,620원 | 97세트, 1월 5\~11일 도착 | 고를 때 24 AWG를 고릅니다. 첫 화면은 30 AWG입니다. XH 단자의 AWG 22\~28 범위 안입니다. | - |
 
 <!-- 부품표 끝 -->
 
@@ -109,17 +118,17 @@ ANAM8 에비오닉스 스택을 브라우저에서 돌려 보는 페이지입니
 | --- | --- | --- | --- | --- | --- | --- |
 | 지상국 기판 (캐리어 PCB) | ESP32 보드와 LoRa 모듈을 한 장에 얹는 받침 기판입니다. 58.85 × 87.6 mm, 2층, 두께 1.6 mm입니다. | 🏭 JLCPCB | 1장 (예비 포함 5장 주문) | 주문 완료 | 도착했습니다 | 주문한 거버 파일을 그대로 읽어 3D로 그렸습니다. 나사 구멍은 지름 2.03 mm이고 중심이 기판 끝에서 약 2 mm 안쪽입니다. M3로 넓히면 가장자리가 0.3 mm만 남으니 넓히지 말고 M2 나사를 씁니다. |
 | [EBYTE E22-900M22S](https://www.tindie.com/products/ebyteiot/e22-900m22s-sx1262-900mhz-new-lora-module/) | 로켓 상태를 지상국으로 보내는 LoRa 무선 모듈입니다. | 🏭 JLCPCB | 기판에 붙어 옴 | 약 $7.9 | 조립 주문한 기판에 납땜돼 옵니다. JLCPCB 재고 887개. 직접 구매하는 곳의 재고는 확인하지 못했습니다 | 국내 판매처를 찾지 못했습니다. 이름이 비슷한 M30S, M33S는 다른 제품입니다. |
-| [ESP32-S3 N16R8 개발 보드](https://www.devicemart.co.kr/goods/view?no=15028273) | 지상국의 두뇌입니다. LoRa 모듈이 받은 데이터를 검사해서 USB로 노트북에 넘깁니다. 기판에 납땜하지 않고 소켓에 꽂습니다. | 🔌 꽂음 | 1개, 송수신 시험까지 하려면 2개 | 상품 화면에서 확인 | 상품 화면에서 확인 | ⚠️ 설계는 VEEKET 보드(폭 28 mm, 핀 줄 간격 25.4 mm)에 맞췄고, 정품 DevKitC-1(22.86 mm)도 꽂힙니다. 다른 회사 보드를 사면 핀 줄 간격이 둘 중 하나인지 먼저 확인하세요. |
-| [2.54 mm 1열 암헤더 22핀 두 줄](https://www.devicemart.co.kr/goods/search?search_text=2.54mm+1x40+female) | ESP32 보드를 꽂는 소켓입니다. 40핀짜리를 사서 22핀으로 잘라 써도 됩니다. | 🔧 직접 납땜 | 기판 한 장에 2줄 | 상품 화면에서 확인 | 흔한 부품 | 높이 8.5 mm를 기준으로 케이스 높이를 잡았습니다. |
-| [100 nF 커패시터 0805 (CL21B104KBCNNNC)](https://www.devicemart.co.kr/goods/search?keyword_log_flag=Y&search_text=CL21B104KBCNNNC) | 칩 바로 옆에서 전원의 잡음을 줄이는 부품입니다. | 🏭 JLCPCB | 기판에 붙어 옴 | 30\~160원 | JLCPCB 재고 524,032개, 디바이스마트 18,820개 | 50 V, X7R. |
-| [10 µF 커패시터 0805 (0805X5R106K160NT)](https://www.devicemart.co.kr/goods/search?keyword_log_flag=Y&search_text=0805X5R106K160NT) | 칩에 들어가는 전원을 안정시키는 부품입니다. | 🏭 JLCPCB | 기판에 붙어 옴 | 170원 | JLCPCB 재고 2,650개, 디바이스마트 2,600개 | 16 V, X5R. 10개부터 살 수 있습니다. |
-| [100 µF 16 V 전해 커패시터 (RVT16V100M5X5)](https://www.devicemart.co.kr/goods/search?keyword_log_flag=Y&search_text=RVT16V100M5X5) | 무선 송신 순간에 전압이 떨어지지 않게 전기를 잠깐 모아 두는 부품입니다. | 🏭 JLCPCB | 기판에 붙어 옴 | 100원 | JLCPCB 재고 74,747개, 디바이스마트 74,740개 | 16 V까지 견딥니다. 우리 전압은 3.3 V입니다. 10개부터 살 수 있습니다. |
+| [ESP32-S3 N16R8 개발 보드](https://www.devicemart.co.kr/goods/view?no=15028273) | 지상국의 두뇌입니다. LoRa 모듈이 받은 데이터를 검사해서 USB로 노트북에 넘깁니다. 기판에 납땜하지 않고 소켓에 꽂습니다. | 🔌 꽂음 | 1개, 송수신 시험까지 하려면 2개 | 구매함 (2개 35,916원) | 이미 샀습니다 | ⚠️ 설계는 VEEKET 보드(폭 28 mm, 핀 줄 간격 25.4 mm)에 맞췄고, 정품 DevKitC-1(22.86 mm)도 꽂힙니다. 다른 회사 보드를 사면 핀 줄 간격이 둘 중 하나인지 먼저 확인하세요. |
+| [2.54 mm 1열 암헤더 22핀 두 줄](https://www.devicemart.co.kr/goods/search?search_text=2.54mm+1x40+female) | ESP32 보드를 꽂는 소켓입니다. 40핀짜리를 사서 22핀으로 잘라 써도 됩니다. | 🔧 직접 납땜 | 기판 한 장에 2줄 | 사지 않음 | 동아리방 것을 씁니다 | 높이 8.5 mm를 기준으로 케이스 높이를 잡았습니다. |
+| [100 nF 커패시터 0805 (CL21B104KBCNNNC)](https://www.lcsc.com/product-detail/C1711.html) | 칩 바로 옆에서 전원의 잡음을 줄이는 부품입니다. | 🏭 JLCPCB | 기판에 붙어 옴 | 30\~160원 (디바이스마트 기준) | JLCPCB 재고 524,032개, 디바이스마트 18,820개 | 50 V, X7R. |
+| [10 µF 커패시터 0805 (0805X5R106K160NT)](https://www.lcsc.com/product-detail/C48579580.html) | 칩에 들어가는 전원을 안정시키는 부품입니다. | 🏭 JLCPCB | 기판에 붙어 옴 | 170원 (디바이스마트 기준) | JLCPCB 재고 2,650개, 디바이스마트 2,600개 | 16 V, X5R. 10개부터 살 수 있습니다. |
+| [100 µF 16 V 전해 커패시터 (RVT16V100M5X5)](https://www.lcsc.com/product-detail/C51953428.html) | 무선 송신 순간에 전압이 떨어지지 않게 전기를 잠깐 모아 두는 부품입니다. | 🏭 JLCPCB | 기판에 붙어 옴 | 100원 (디바이스마트 기준) | JLCPCB 재고 74,747개, 디바이스마트 74,740개 | 16 V까지 견딥니다. 우리 전압은 3.3 V입니다. 10개부터 살 수 있습니다. |
 | [100 Ω 저항 0805 (R1, R2)](https://www.lcsc.com/product-detail/C17408.html) | LED에 흐르는 전류를 약 13 mA로 제한합니다. | 🏭 JLCPCB | 기판에 붙어 옴 | JLCPCB 조립비에 포함 | 흔한 부품 | (3.3 V − 2.0 V) ÷ 100 Ω = 13 mA로 계산했습니다. |
 | [빨간 LED 0805 (LED1 RX, LED2 TX)](https://www.lcsc.com/product-detail/C2295.html) | 받는 중인지, 이상이 있는지 노트북 없이도 알게 해 줍니다. | 🏭 JLCPCB | 기판에 붙어 옴 | JLCPCB 조립비에 포함 | 흔한 부품 | ⚠️ 주문할 때 LED 방향을 확인하지 못했습니다. 안 켜지면 방향이 반대일 수 있습니다. 통신에는 영향이 없습니다. |
-| [920 MHz 소형 지향안테나 6 dB (P0000DQJ)](https://shop.antenna-pro.com/product/detail.html?product_no=2453) | 로켓 쪽으로 들고 겨누는 네모난 판 안테나(패치)입니다. 한 방향의 신호를 모아 받습니다. 원형편파라 로켓이 돌아도 신호가 덜 끊깁니다. | 🔌 꽂음 | 1개 | 110,000원, 배송 3,300원 | 판매 중 (남은 수량은 안 적혀 있음). 배송 3\~7일 | 판매 화면 사양: 840\~960 MHz, 6 dB, 원형편파, 50 Ω, SMA 암, 133 × 133 × 18 mm. 우리 주파수 922.1 MHz가 범위 한가운데입니다. 겨누는 각도 폭과 뒷면 나사 간격은 적혀 있지 않아 받은 뒤 재야 합니다. |
-| [IPEX → SMA 암 방수형 선, 15 cm (P0000BIK)](https://shop.antenna-pro.com/product/detail.html?product_no=894) | LoRa 모듈의 아주 작은 단자(IPEX)를 케이스 벽의 튼튼한 나사 단자(SMA)로 바꿔 주는 짧은 선입니다. | 🔌 꽂음 | 2개 (예비 1) | 11,000원 | 판매 중, 길이 10\~35 cm 선택 | ⚠️ IPEX-1(U.FL)로 보고 골랐습니다. 모듈 설명서에는 "IPEX"라고만 적혀 있어서, 꽂기 전에 크기가 맞는지 눈으로 확인합니다. SMA 쪽 나사산 길이가 케이스 벽 2.5 mm보다 충분히 긴지도 봅니다. |
-| [SMA 수 – SMA 수 RG316 선, 30 cm (P0000DIK)](https://shop.antenna-pro.com/product/detail.html?product_no=2246) | 케이스와 안테나를 잇는 선입니다. 얇고 잘 휘어서 손에 들고 움직이기 좋습니다. | 🔌 꽂음 | 1개, 예비로 1 m 1개 | 16,500원 (30 cm, 50 cm, 1 m 같은 값) | 판매 중, 길이 선택 | 안테나와 케이스 단자가 둘 다 암놈이라 양쪽이 모두 수놈인 선이어야 합니다. 흔한 "연장선(수–암)"과 "RP-SMA"는 안 맞습니다. 손실은 922 MHz에서 1 m에 약 0.9 dB입니다. |
-| [USB-C 데이터 케이블 3 m](https://www.devicemart.co.kr/goods/search?search_text=USB+C+3m) | 지상국에 전원을 주고 데이터를 노트북으로 보냅니다. 이 선은 길어도 전파 세기가 줄지 않습니다. | 🔌 꽂음 | 1개, 예비 1개 | 상품 화면에서 확인 | 흔한 부품 | ⚠️ "충전 전용"은 안 됩니다. "데이터 전송"이라고 적힌 것을 삽니다. 플러그 몸통이 폭 12 mm, 높이 7 mm보다 크면 케이스 구멍에 안 들어갑니다. |
+| [야기 지향 안테나 8 dBi (868/915 MHz)](https://ko.aliexpress.com/item/1005010114890790.html) | 로켓 쪽으로 들고 겨누는 막대 모양 안테나입니다. 앞쪽에서 오는 신호를 모아 받습니다. 먼저 보던 판 안테나(113,300원)를 대신합니다. | 🔌 꽂음 | 1개 | 15,650원 (무료 배송) | 79개, 1월 5\~11일 도착 | ⚠️ 고를 때 "yagi Antenna"를 고릅니다. 첫 화면은 케이블만 파는 선택지입니다. 8 dBi, N 암 단자, 길이 약 40 cm입니다. 판매 화면에는 868, 900, 915 MHz라고만 적혀 있어 922.1 MHz 성능은 거리 시험으로 확인합니다. |
+| [IPEX → SMA 암 선, 15 cm (5개 묶음)](https://ko.aliexpress.com/item/1005009937311685.html) | LoRa 모듈의 아주 작은 단자(IPEX)를 케이스 벽의 튼튼한 나사 단자(SMA)로 바꿔 주는 짧은 선입니다. | 🔌 꽂음 | 1개 (묶음이라 예비 4개) | 6,970원 (5개) | 86묶음, 1월 5\~11일 도착 | ⚠️ 고를 때 "IPX to SMA-K", 15CM를 고릅니다. 다른 하나는 RP-SMA라 전기가 안 통합니다. IPEX-1(U.FL)로 보고 골랐습니다. 모듈 설명서에는 "IPEX"라고만 적혀 있어서, 꽂기 전에 크기가 맞는지 눈으로 확인합니다. |
+| [N 수 – SMA 수 RG58 선, 50 cm](https://ko.aliexpress.com/item/1005003461022228.html) | 케이스와 야기 안테나를 잇는 선입니다. | 🔌 꽂음 | 1개 | 6,500원 이하 (1 m 가격) | 50 cm 선택 가능, 1 m는 품절 | ⚠️ 고를 때 No 13(SMA 수, N 수), 50CM를 고릅니다. 야기는 N 암, 케이스는 SMA 암이라 양쪽이 모두 수놈이어야 합니다. 손실은 922 MHz에서 50 cm에 약 0.3 dB입니다. |
+| [USB-C 데이터 케이블 3 m](https://www.devicemart.co.kr/goods/search?search_text=USB+C+3m) | 지상국에 전원을 주고 데이터를 노트북으로 보냅니다. 이 선은 길어도 전파 세기가 줄지 않습니다. | 🔌 꽂음 | 1개 | 상품 화면에서 확인 (약 8,000원) | 흔한 부품 | ⚠️ "충전 전용"은 안 됩니다. "데이터 전송"이라고 적힌 것을 삽니다. 플러그 몸통이 폭 12 mm, 높이 7 mm보다 크면 케이스 구멍에 안 들어갑니다. |
 | [HELTEC LoRa 안테나 2 dBi (868~915 MHz, IPEX-1)](https://www.devicemart.co.kr/goods/view?no=14898702) | 로켓 상태를 지상국으로 보내는 비지향성 안테나입니다. 길이 45 mm 막대에 10 cm 동축선과 IPEX-1 플러그가 이미 달려 있습니다. | 🔌 꽂음 | 2개 (보드마다 1개) | 3,500원 | 구매 가능 (해외, 약 1주, 반품 불가) | ⚠️ 50 Ω, 세로 편파, 1.13 mm 동축선 10 cm. 팀 무선 계획서의 2 dBi, 케이블 15 cm 이내 조건과 맞습니다. 다만 규격은 915 MHz까지이고 우리는 922.1 MHz를 쓰니 거리 시험으로 확인합니다. E22 설명서에는 IPEX라고만 적혀 있어, 받으면 딸깍 끼워지는지부터 봅니다. |
 | [M2 × 6 mm 나사 4개](https://www.devicemart.co.kr/goods/search?search_text=M2+6mm) | 기판을 케이스 받침 기둥에 고정합니다. | 🔩 나사 조립 | 4개 | 상품 화면에서 확인 | 흔한 부품 | 구멍이 2.03 mm라 빡빡할 수 있습니다. 안 들어가면 2.2 mm 드릴로 살짝만 넓힙니다. |
 | [M3 × 10 mm 나사 8개](https://www.devicemart.co.kr/goods/search?search_text=M3+10mm) | 뚜껑 네 곳, 손잡이 판 네 곳을 고정합니다. | 🔩 나사 조립 | 8개, M3 너트 4개 | 상품 화면에서 확인 | 흔한 부품 | 뚜껑 나사는 플라스틱 기둥의 2.5 mm 구멍에 바로 박습니다. |
@@ -131,7 +140,7 @@ ANAM8 에비오닉스 스택을 브라우저에서 돌려 보는 페이지입니
 | 층 | 상태 |
 | --- | --- |
 | GPS층 | 가안 |
-| 제어층 | PCB v0.3 데이터로 그림. 구리 면은 쿠퍼를 깐 모습을 근사 |
+| 제어층 | PCB v0.4 데이터로 그림. 구리 면은 쿠퍼를 깐 모습을 근사 |
 | 센서층 | 가안 |
 | 전원층, 배터리 | 가안 |
 | 동체 장착 | 가안. 동체 안지름 100 mm는 가정값 |
@@ -140,7 +149,7 @@ ANAM8 에비오닉스 스택을 브라우저에서 돌려 보는 페이지입니
 
 초록 기판은 실제 설계 데이터, 흰 기판은 가안입니다. 가안의 부품과 위치는 제안이며 확정이 아닙니다.
 
-글자 로고는 모든 층에, 그림 로고는 맨 위 GPS층에 넣었습니다. 제어층은 PCB v0.3에 실제로 들어 있고, 나머지 층은 넣을 자리를 잡아 둔 것입니다. 자리는 `data/avionics.js`의 `art`에서 바꿉니다.
+글자 로고는 모든 층에, 그림 로고는 맨 위 GPS층에 넣었습니다. 제어층은 PCB v0.4에 실제로 들어 있고, 나머지 층은 넣을 자리를 잡아 둔 것입니다. 자리는 `data/avionics.js`의 `art`에서 바꿉니다.
 
 ## 내 층의 거버 넣기
 
@@ -183,9 +192,13 @@ EasyEDA와 KiCad에서 뽑은 거버로 시험했습니다. 외곽선(GKO 또는
 | `app.js`, `style.css` | 화면 |
 | `lib/` | three.js r128 (MIT) |
 
+## 층간 간격 17 mm인 이유
+
+Pico와 센서는 기판에 납땜하지 않고 소켓에 꽂습니다. 소켓 8.5 mm, 핀헤더 플라스틱 2.5 mm, 모듈 약 4.6 mm를 더하면 약 15.6 mm입니다. 위 기판 아랫면에 튀어나온 납땜까지 피하려고 17 mm로 정했습니다. 적층 헤더는 소켓 11 mm, 핀 12.2 mm라 이 간격에서 약 4.6 mm 물립니다(12.2 − 1.6 − (17 − 11)).
+
 ## 치수 출처
 
 - [Pololu S9V11F3S5](https://www.pololu.com/product/2872), [Pololu U3V16F5](https://www.pololu.com/product/4941)
-- [Adafruit BNO055](https://www.adafruit.com/products/2472), [Adafruit 2223 적층 헤더](https://www.adafruit.com/products/2223)
+- [Adafruit BNO055](https://www.adafruit.com/product/4646), [적층 헤더 도면](https://ko.aliexpress.com/item/33047632765.html)
 - [Overlander 1S 1000mAh](https://nexusmodels.co.uk/products/overlander-1000mah-3-7v-1s-25c-lipo-battery-jst-bec-connector-2809) (배터리 크기 예시. 이 제품의 단자는 JST입니다)
-- BE-220은 치수를 찾지 못해 같은 계열 BN-220 값을 썼습니다. XT30, JST XH, 스위치, 부저의 크기는 근삿값입니다.
+- BE-220은 판매 화면의 22 × 20 × 6 mm를 썼습니다. XT30, JST XH, 스위치의 크기는 근삿값입니다.
