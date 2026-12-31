@@ -290,7 +290,7 @@
   const out = (u, text, main) => `<a class="act${main ? ' main' : ''}" href="${esc(u)}" target="_blank" rel="noopener">${esc(text)}</a>`;
   const card = (k, title = 1) => { const p = SHOP[k]; return `<section class="card">${title ? `<h3>${esc(p.name)}</h3>` : ''}<p>${esc(p.what)}</p><p><span class="tag ${p.solder}">${SOLDER[p.solder]}</span></p>
       ${p.solder === 'jlc' ? '<p class="dim">EasyEDA로 기판을 주문할 때 JLCPCB에 조립까지 맡길 예정입니다. 조립을 못 맡기게 되면 아래에서 사서 직접 납땜합니다.</p>' : ''}
-      <p>${out(p.url, p.solder === 'jlc' ? '직접 구매하기' : '구매하기', 1)}${p.doc ? out(p.doc, /pololu/.test(p.doc) ? '제조사 규격' : '데이터시트 PDF') : ''}</p>
+      <p>${out(p.url, p.solder === 'jlc' ? '직접 구매하기' : '구매하기', 1)}${p.doc ? out(p.doc, /\.pdf|pdf-down|lit\/ds/.test(p.doc) ? '데이터시트 PDF' : '제조사 규격') : ''}</p>${p.nodoc ? `<p><small>데이터시트: ${esc(p.nodoc)}</small></p>` : ''}
       <dl><dt>파는 곳</dt><dd>${esc(p.where)}${p.alt ? `, <a href="${esc(p.alt[1])}" target="_blank" rel="noopener">${esc(p.alt[0])}</a>` : ''}</dd><dt>가격</dt><dd>${esc(p.price)}</dd><dt>재고</dt><dd>${esc(p.stock)}</dd><dt>필요</dt><dd>${esc(p.qty)}</dd><dt>쓰는 곳</dt><dd>${esc(p.use)}</dd><dt>${p.ok ? '규격 확인' : '더 확인할 것'}</dt><dd>${esc(p.check)}</dd></dl>${p.how ? `<h3>역할과 쓰는 방법</h3><ol>${p.how.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}</section>`; };
   const cards = (L, solo) => L.map((k, i) => card(k, !(solo && !i))).join('') + `<p class="dim">가격과 재고는 ${window.SHOP_DATE}에 확인했습니다. 개당, 부가세 별도입니다.</p>`;
   const SPOTS = window.SPOTS, signal = n => { for (const [a, b] of D.bus) { const L = a.split(', '), i = L.indexOf(String(n)); if (i >= 0) { const s = b.split(', '); return s.length === L.length ? s[i] : b; } } return '예약 (비워 둡니다)'; };

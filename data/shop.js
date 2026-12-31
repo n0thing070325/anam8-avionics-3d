@@ -8,10 +8,10 @@ window.SHOP = {
   "what": "층과 층 사이를 잡아 주는 금속 기둥입니다. 한쪽은 수나사, 한쪽은 암나사라 층마다 이어서 돌려 끼웁니다.",
   "use": "층 사이마다 4개",
   "qty": "12개 (네 층 기준). 점화층이 들어오면 추가",
-  "price": "1,060~1,520원",
+  "price": "1,060~1,520원 (디바이스마트 기준)",
   "stock": "28,855개 (Mouser), 23,746개 (DigiKey), 4,002개 (Element14)",
-  "where": "디바이스마트",
-  "url": "https://www.devicemart.co.kr/goods/search?keyword_log_flag=Y&search_text=R30-3001102",
+  "where": "제조사 화면 (판매처 목록 있음)",
+  "url": "https://www.harwin.com/products/R30-3001102",
   "doc": "https://content.harwin.com/asset/2e1cf175-8994-4cc5-9d06-7773afee3fca/DRG-01997-Technical-Drawing-Datasheet-R30-300-pdf.pdf",
   "ok": 1,
   "check": "몸체 11 mm로 층간 간격과 같습니다. 육각 5 mm, 수나사 6 mm. 황동은 자석에 붙지 않아 방향 센서를 방해하지 않습니다. 강철 기둥은 쓰지 않습니다. 금속이라 합선될 수 있어, 제어층은 구멍 중심에서 4.5 mm 안에 구리를 두지 않았습니다. 다른 층도 똑같이 합니다.",
@@ -21,6 +21,10 @@ window.SHOP = {
    "수나사가 위로 가게 세웁니다. 기판 구멍에 수나사를 올리고, 그 위에 다음 기둥을 돌려 끼웁니다.",
    "층마다 네 개를 모두 가볍게 끼운 뒤, 대각선 순서로 조금씩 조입니다.",
    "황동은 무르니 손으로 끝까지 돌린 다음 5.0 mm 스패너로 살짝만 더 조입니다."
+  ],
+  "alt": [
+   "디바이스마트 검색",
+   "https://www.devicemart.co.kr/goods/search?keyword_log_flag=Y&search_text=R30-3001102"
   ]
  },
  "pillar30": {
@@ -29,10 +33,10 @@ window.SHOP = {
   "what": "전원층과 배터리 받침판 사이를 잡아 주는 긴 금속 기둥입니다.",
   "use": "배터리 칸",
   "qty": "4개",
-  "price": "1,620~2,260원",
+  "price": "1,620~2,260원 (디바이스마트 기준)",
   "stock": "4,464개 (Mouser), 3,324개 (DigiKey), 4,169개 (Element14)",
-  "where": "디바이스마트",
-  "url": "https://www.devicemart.co.kr/goods/search?keyword_log_flag=Y&search_text=R30-3003002",
+  "where": "제조사 화면 (판매처 목록 있음)",
+  "url": "https://www.harwin.com/products/R30-3003002",
   "doc": "https://content.harwin.com/asset/2e1cf175-8994-4cc5-9d06-7773afee3fca/DRG-01997-Technical-Drawing-Datasheet-R30-300-pdf.pdf",
   "ok": 0,
   "check": "지금 3D의 배터리 칸 높이(30 mm)에 맞춘 길이입니다. 모터 점화층이 이 사이에 들어오면 길이가 바뀌니 칸 높이가 정해진 뒤에 삽니다.",
@@ -41,6 +45,10 @@ window.SHOP = {
    "역할: 전원층을 배터리 위로 띄우고, 스택 전체의 무게를 배터리 받침판에 전달합니다.",
    "받침판 아래에서 렌치볼트로 고정하고, 위쪽 수나사는 전원층 구멍으로 올립니다.",
    "그 위에 11 mm 기둥이 이어집니다."
+  ],
+  "alt": [
+   "디바이스마트 검색",
+   "https://www.devicemart.co.kr/goods/search?keyword_log_flag=Y&search_text=R30-3003002"
   ]
  },
  "nut": {
@@ -95,6 +103,10 @@ window.SHOP = {
    "역할: 전원과 신호가 층 사이를 오가는 길입니다. 힘을 받는 부품이 아니라서 힘은 기둥이 받습니다.",
    "층을 뺄 때는 양쪽을 번갈아 조금씩 들어 올립니다. 한쪽만 들면 핀이 휩니다.",
    "1번 핀 방향을 꼭 맞춥니다. 반대로 꽂으면 배터리 전압이 신호선으로 들어가 부품이 망가질 수 있습니다."
+  ],
+  "alt": [
+   "Adafruit",
+   "https://www.adafruit.com/product/2223"
   ]
  },
  "pico2": {
@@ -122,13 +134,13 @@ window.SHOP = {
   "stock": "JLCPCB 재고 887개. 직접 구매하는 곳의 재고는 확인하지 못했습니다",
   "where": "Tindie (해외, 제조사 상점)",
   "url": "https://www.tindie.com/products/ebyteiot/e22-900m22s-sx1262-900mhz-new-lora-module/",
-  "doc": "https://www.lcsc.com/datasheet/lcsc_datasheet_1912111437_Chengdu-Ebyte-Elec-Tech-E22-900M22S_C411293.pdf",
+  "doc": "https://www.cdebyte.com/pdf-down.aspx?id=1822",
   "ok": 1,
   "check": "국내 판매처를 찾지 못했습니다. 이름이 비슷한 M30S, M33S는 다른 제품입니다.",
   "solder": "jlc",
   "alt": [
-   "RobotShop",
-   "https://www.robotshop.com/products/ebyte-e22-900m22s-ebyte-tcxo-22dbm-6500m-sx1262-900mhz-new-lora-module-smd-wireless-transceiver-module"
+   "제조사 화면",
+   "https://www.cdebyte.com/products/E22-900M22S"
   ],
   "how": [
    "동그랗고 작은 금색 IPEX 단자에 안테나 플러그를 눌러 꽂습니다. 이 단자가 안테나로 나가는 문입니다.",
@@ -143,14 +155,18 @@ window.SHOP = {
   "what": "비행 기록을 남기는 microSD 카드를 꽂는 자리입니다.",
   "use": "제어층 J2",
   "qty": "1개",
-  "price": "470원",
+  "price": "470원 (디바이스마트 기준)",
   "stock": "JLCPCB 재고 530개, 디바이스마트 530개",
-  "where": "디바이스마트",
-  "url": "https://www.devicemart.co.kr/goods/search?keyword_log_flag=Y&search_text=TF-020",
+  "where": "LCSC (JLCPCB와 같은 회사)",
+  "url": "https://www.lcsc.com/product-detail/C961681.html",
   "doc": "https://datasheet.lcsc.com/datasheet/pdf/3ca602b61d21fc7aae9196e6734cf2a8.pdf?productCode=C961681",
   "ok": 1,
   "check": "재고가 적은 편이라 주문 직전에 다시 봅니다. 5개부터 살 수 있습니다.",
-  "solder": "jlc"
+  "solder": "jlc",
+  "alt": [
+   "디바이스마트 검색",
+   "https://www.devicemart.co.kr/goods/search?keyword_log_flag=Y&search_text=TF-020"
+  ]
  },
  "c100u": {
   "group": "제어층",
@@ -158,14 +174,18 @@ window.SHOP = {
   "what": "무선 송신 순간에 전압이 떨어지지 않게 전기를 잠깐 모아 두는 부품입니다.",
   "use": "제어층 C5",
   "qty": "1개",
-  "price": "100원",
+  "price": "100원 (디바이스마트 기준)",
   "stock": "JLCPCB 재고 74,747개, 디바이스마트 74,740개",
-  "where": "디바이스마트",
-  "url": "https://www.devicemart.co.kr/goods/search?keyword_log_flag=Y&search_text=RVT16V100M5X5",
+  "where": "LCSC (JLCPCB와 같은 회사)",
+  "url": "https://www.lcsc.com/product-detail/C51953428.html",
   "doc": "https://datasheet.lcsc.com/datasheet/pdf/31f473d644796efe76adcd9c62d783d1.pdf?productCode=C51953428",
   "ok": 1,
   "check": "16 V까지 견딥니다. 우리 전압은 3.3 V입니다. 10개부터 살 수 있습니다.",
-  "solder": "jlc"
+  "solder": "jlc",
+  "alt": [
+   "디바이스마트 검색",
+   "https://www.devicemart.co.kr/goods/search?keyword_log_flag=Y&search_text=RVT16V100M5X5"
+  ]
  },
  "diode": {
   "group": "제어층",
@@ -173,14 +193,18 @@ window.SHOP = {
   "what": "USB를 꽂았을 때 전기가 배터리 쪽으로 거꾸로 흐르지 않게 막는 부품입니다.",
   "use": "제어층 D1",
   "qty": "1개",
-  "price": "70~80원",
+  "price": "70~80원 (디바이스마트 기준)",
   "stock": "JLCPCB 재고 1,321,432개, 디바이스마트 784,560개",
-  "where": "디바이스마트",
-  "url": "https://www.devicemart.co.kr/goods/search?keyword_log_flag=Y&search_text=B5819W%20SL",
+  "where": "LCSC (JLCPCB와 같은 회사)",
+  "url": "https://www.lcsc.com/product-detail/C8598.html",
   "doc": "https://datasheet.lcsc.com/datasheet/pdf/4ac2c059be7c462694ab0715ce987a85.pdf?productCode=C8598",
   "ok": 1,
   "check": "20개부터 살 수 있습니다.",
-  "solder": "jlc"
+  "solder": "jlc",
+  "alt": [
+   "디바이스마트 검색",
+   "https://www.devicemart.co.kr/goods/search?keyword_log_flag=Y&search_text=B5819W%20SL"
+  ]
  },
  "c100n": {
   "group": "제어층",
@@ -188,14 +212,18 @@ window.SHOP = {
   "what": "칩 바로 옆에서 전원의 잡음을 줄이는 부품입니다.",
   "use": "제어층 C1, C2, C6",
   "qty": "3개",
-  "price": "30~160원",
+  "price": "30~160원 (디바이스마트 기준)",
   "stock": "JLCPCB 재고 524,032개, 디바이스마트 18,820개",
-  "where": "디바이스마트",
-  "url": "https://www.devicemart.co.kr/goods/search?keyword_log_flag=Y&search_text=CL21B104KBCNNNC",
+  "where": "LCSC (JLCPCB와 같은 회사)",
+  "url": "https://www.lcsc.com/product-detail/C1711.html",
   "doc": "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf?productCode=C1711",
   "ok": 1,
   "check": "50 V, X7R.",
-  "solder": "jlc"
+  "solder": "jlc",
+  "alt": [
+   "디바이스마트 검색",
+   "https://www.devicemart.co.kr/goods/search?keyword_log_flag=Y&search_text=CL21B104KBCNNNC"
+  ]
  },
  "c10u": {
   "group": "제어층",
@@ -203,14 +231,18 @@ window.SHOP = {
   "what": "칩에 들어가는 전원을 안정시키는 부품입니다.",
   "use": "제어층 C3, C4",
   "qty": "2개",
-  "price": "170원",
+  "price": "170원 (디바이스마트 기준)",
   "stock": "JLCPCB 재고 2,650개, 디바이스마트 2,600개",
-  "where": "디바이스마트",
-  "url": "https://www.devicemart.co.kr/goods/search?keyword_log_flag=Y&search_text=0805X5R106K160NT",
+  "where": "LCSC (JLCPCB와 같은 회사)",
+  "url": "https://www.lcsc.com/product-detail/C48579580.html",
   "doc": "https://datasheet.lcsc.com/datasheet/pdf/a69b3b772561a9c370fc9515b9f5c34f.pdf?productCode=C48579580",
   "ok": 1,
   "check": "16 V, X5R. 10개부터 살 수 있습니다.",
-  "solder": "jlc"
+  "solder": "jlc",
+  "alt": [
+   "디바이스마트 검색",
+   "https://www.devicemart.co.kr/goods/search?keyword_log_flag=Y&search_text=0805X5R106K160NT"
+  ]
  },
  "r100k": {
   "group": "제어층",
@@ -218,14 +250,18 @@ window.SHOP = {
   "what": "배터리 전압을 반으로 나눠서 Pico가 잴 수 있게 하는 부품입니다.",
   "use": "제어층 R1, R2",
   "qty": "2개",
-  "price": "10~20원",
+  "price": "10~20원 (디바이스마트 기준)",
   "stock": "JLCPCB 재고 3,131,461개, 디바이스마트 1,271,700개",
-  "where": "디바이스마트",
-  "url": "https://www.devicemart.co.kr/goods/search?keyword_log_flag=Y&search_text=0805W8F1003T5E",
+  "where": "LCSC (JLCPCB와 같은 회사)",
+  "url": "https://www.lcsc.com/product-detail/C149504.html",
   "doc": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C149504",
   "ok": 1,
   "check": "오차 1%. 100개부터 살 수 있습니다.",
-  "solder": "jlc"
+  "solder": "jlc",
+  "alt": [
+   "디바이스마트 검색",
+   "https://www.devicemart.co.kr/goods/search?keyword_log_flag=Y&search_text=0805W8F1003T5E"
+  ]
  },
  "r10k": {
   "group": "제어층",
@@ -233,14 +269,18 @@ window.SHOP = {
   "what": "SD카드 선택 신호가 떠 있지 않게 잡아 주는 풀업 저항입니다.",
   "use": "제어층 R3",
   "qty": "1개",
-  "price": "10~20원",
+  "price": "10~20원 (디바이스마트 기준)",
   "stock": "JLCPCB 재고 33,850,855개, 디바이스마트 22,501,600개",
-  "where": "디바이스마트",
-  "url": "https://www.devicemart.co.kr/goods/search?keyword_log_flag=Y&search_text=0805W8F1002T5E",
+  "where": "LCSC (JLCPCB와 같은 회사)",
+  "url": "https://www.lcsc.com/product-detail/C17414.html",
   "doc": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17414",
   "ok": 1,
   "check": "오차 1%.",
-  "solder": "jlc"
+  "solder": "jlc",
+  "alt": [
+   "디바이스마트 검색",
+   "https://www.devicemart.co.kr/goods/search?keyword_log_flag=Y&search_text=0805W8F1002T5E"
+  ]
  },
  "bmp388": {
   "group": "센서층",
@@ -255,7 +295,11 @@ window.SHOP = {
   "doc": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp388-ds001.pdf",
   "ok": 1,
   "check": "I2C 주소 0x77. 이미 가지고 있으면 사지 않습니다.",
-  "solder": "hand"
+  "solder": "hand",
+  "alt": [
+   "Adafruit",
+   "https://www.adafruit.com/product/3966"
+  ]
  },
  "bno055": {
   "group": "센서층",
@@ -270,7 +314,11 @@ window.SHOP = {
   "doc": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bno055-ds000.pdf",
   "ok": 1,
   "check": "I2C 주소 0x28. 자기 센서가 들어 있어 강철이나 자석을 가까이 두지 않습니다. 이미 가지고 있으면 사지 않습니다.",
-  "solder": "hand"
+  "solder": "hand",
+  "alt": [
+   "Adafruit",
+   "https://www.adafruit.com/product/2472"
+  ]
  },
  "ssw": {
   "group": "전원층",
@@ -300,7 +348,11 @@ window.SHOP = {
   "doc": "https://www.pololu.com/product/2872",
   "ok": 1,
   "check": "입력 2~16 V. 이름 끝에 C3이나 CMA가 붙은 것은 다른 제품입니다.",
-  "solder": "hand"
+  "solder": "hand",
+  "alt": [
+   "Pololu",
+   "https://www.pololu.com/product/2872"
+  ]
  },
  "boost5": {
   "group": "전원층",
@@ -315,7 +367,11 @@ window.SHOP = {
   "doc": "https://www.pololu.com/product/4941",
   "ok": 1,
   "check": "GPS와 LED 전류를 합쳐도 되는지는 전원층 회로를 설계할 때 계산합니다.",
-  "solder": "hand"
+  "solder": "hand",
+  "alt": [
+   "Pololu",
+   "https://www.pololu.com/product/4941"
+  ]
  },
  "xt30pw": {
   "group": "전원층",
@@ -345,7 +401,8 @@ window.SHOP = {
   "doc": "",
   "ok": 1,
   "check": "15 A, 전선 AWG 16~20.",
-  "solder": "hand"
+  "solder": "hand",
+  "nodoc": "제조사 데이터시트를 찾지 못했습니다. 상품 화면의 규격을 봅니다."
  },
  "battery": {
   "group": "전원층",
@@ -360,7 +417,8 @@ window.SHOP = {
   "doc": "",
   "ok": 0,
   "check": "20 × 50 × 10 mm. 커넥터가 Molex 1.25 mm라 XT30으로 바꿔야 합니다. 연속 방전 전류와 보호회로는 판매처에 물어봅니다.",
-  "solder": "plug"
+  "solder": "plug",
+  "nodoc": "제조사 데이터시트를 찾지 못했습니다. 상품 화면의 규격을 봅니다."
  },
  "ledbar": {
   "group": "동체 바깥 (LED, 엄빌리컬, GPS, 안테나)",
@@ -383,14 +441,18 @@ window.SHOP = {
   "what": "Pico의 3.3 V 신호를 LED가 알아듣는 5 V로 키우는 칩입니다.",
   "use": "GPS층 U2",
   "qty": "1개",
-  "price": "220~270원",
+  "price": "220~270원 (디바이스마트 기준)",
   "stock": "JLCPCB 재고 8,508개, 디바이스마트 44,121개",
-  "where": "디바이스마트",
-  "url": "https://www.devicemart.co.kr/goods/search?keyword_log_flag=Y&search_text=SN74AHCT1G125DBVR",
+  "where": "LCSC (JLCPCB와 같은 회사)",
+  "url": "https://www.lcsc.com/product-detail/C7484.html",
   "doc": "https://www.ti.com/lit/ds/symlink/sn74ahct1g125.pdf",
   "ok": 1,
   "check": "4.5~5.5 V. 이 크기는 손으로 납땜하기 어려워 조립을 맡깁니다.",
-  "solder": "jlc"
+  "solder": "jlc",
+  "alt": [
+   "디바이스마트 검색",
+   "https://www.devicemart.co.kr/goods/search?keyword_log_flag=Y&search_text=SN74AHCT1G125DBVR"
+  ]
  },
  "magnet": {
   "group": "동체 바깥 (LED, 엄빌리컬, GPS, 안테나)",
@@ -402,10 +464,14 @@ window.SHOP = {
   "stock": "구매 가능 (해외, 약 2주)",
   "where": "디바이스마트",
   "url": "https://www.devicemart.co.kr/goods/view?no=15777669",
-  "doc": "",
+  "doc": "https://www.adafruit.com/product/5413",
   "ok": 0,
   "check": "간격 2.54 mm, 약 20.1 × 4.2 mm. 전류 규격과 떨어지는 힘은 찾지 못했습니다. 0.5 A를 흘려 발열과 떨어지는 힘을 재고 확정합니다. 자석이라 방향 센서에 영향이 있는지도 함께 봅니다.",
-  "solder": "hand"
+  "solder": "hand",
+  "alt": [
+   "Adafruit",
+   "https://www.adafruit.com/product/5413"
+  ]
  },
  "gpsmod": {
   "group": "동체 바깥 (LED, 엄빌리컬, GPS, 안테나)",
@@ -420,7 +486,8 @@ window.SHOP = {
   "doc": "",
   "ok": 1,
   "check": "3.6~5.5 V라 5 V를 넣어도 됩니다. 이미 가지고 있으면 사지 않습니다.",
-  "solder": "hand"
+  "solder": "hand",
+  "nodoc": "제조사 데이터시트를 찾지 못했습니다. 상품 화면의 규격을 봅니다."
  },
  "ant": {
   "group": "동체 바깥 (LED, 엄빌리컬, GPS, 안테나)",
@@ -449,7 +516,8 @@ window.SHOP = {
    "막대는 포드 안에서 기체 축과 나란히 세우고, 탄소섬유 외피와 금속에서 되도록 띄웁니다.",
    "모듈 출력은 8 dBm으로 설정합니다. 안테나 2 dBi를 더하면 팀 기준인 10 dBm이 됩니다. 3 dBi 막대형을 쓰면 출력을 7 dBm으로 낮춥니다.",
    "막대의 위아래 끝 방향으로는 신호가 약합니다. 지상국은 발사대에서 옆으로 떨어진 곳에 둡니다."
-  ]
+  ],
+  "nodoc": "제조사 데이터시트를 찾지 못했습니다. 상품 화면의 규격을 봅니다."
  },
  "s4b": {
   "group": "기판과 선을 잇는 커넥터 (JST XH, 2.5 mm)",
@@ -460,11 +528,15 @@ window.SHOP = {
   "price": "약 180원",
   "stock": "63,395개 (5개부터)",
   "where": "디바이스마트",
-  "url": "https://www.devicemart.co.kr/goods/search?keyword_log_flag=Y&search_text=S4B-XH-A",
+  "url": "https://www.devicemart.co.kr/goods/view?no=10916105",
   "doc": "https://www.jst.com/wp-content/uploads/2021/01/eXH-new.pdf",
   "ok": 1,
   "check": "3 A, 250 V. 링크 화면 아래쪽 LCSC 항목에서 S4B-XH-A(LF)(SN)를 고릅니다. 맨 위 상품은 500개부터입니다.",
-  "solder": "hand"
+  "solder": "hand",
+  "alt": [
+   "LCSC",
+   "https://www.lcsc.com/product-detail/C157925.html"
+  ]
  },
  "s3b": {
   "group": "기판과 선을 잇는 커넥터 (JST XH, 2.5 mm)",
@@ -475,11 +547,15 @@ window.SHOP = {
   "price": "약 190원",
   "stock": "49,340개 (10개부터)",
   "where": "디바이스마트",
-  "url": "https://www.devicemart.co.kr/goods/search?keyword_log_flag=Y&search_text=S3B-XH-A",
+  "url": "https://www.devicemart.co.kr/goods/view?no=10916104",
   "doc": "https://www.jst.com/wp-content/uploads/2021/01/eXH-new.pdf",
   "ok": 1,
   "check": "3 A, 250 V. 링크 화면 아래쪽 LCSC 항목에서 S3B-XH-A(LF)(SN)를 고릅니다. 맨 위 상품은 품절입니다.",
-  "solder": "hand"
+  "solder": "hand",
+  "alt": [
+   "LCSC",
+   "https://www.lcsc.com/product-detail/C157928.html"
+  ]
  },
  "xhp4": {
   "group": "기판과 선을 잇는 커넥터 (JST XH, 2.5 mm)",
