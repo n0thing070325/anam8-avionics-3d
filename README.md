@@ -22,8 +22,8 @@ ANAM8 에비오닉스 스택을 브라우저에서 돌려 보는 페이지입니
 
 | 부품 (구매 링크) | 무엇인가 | 필요 | 가격 | 확인 | 데이터시트 |
 | --- | --- | --- | --- | --- | --- |
-| [WS2812B 8개 막대 모듈 (SZH-LD085)](https://www.devicemart.co.kr/goods/view?no=1326929) | 로켓 상태를 색으로 보여 주는 LED 막대. 동체 바깥 포드에 넣습니다. | 1개 | 900원 | ✅ 길이 57 mm, 4~7 V. LED 데이터시트는 3.5~5.3 V라서 5 V를 넣으면 둘 다 맞습니다. 호환품이라 색 순서가 제각각일 수 있으니 받으면 먼저 켜 봅니다. | [열기](https://cdn-shop.adafruit.com/datasheets/WS2812B.pdf) |
-| [74AHCT125 레벨 변환](https://www.devicemart.co.kr/goods/view?no=15818914) | Pico의 약한 신호(3.3 V)를 LED가 알아듣는 5 V로 키우는 칩. GPS층. | 1개 | 2,800원 | ✅ 4.5~5.5 V. Pico의 3.3 V 신호를 5 V로 올립니다. 시험용 DIP이며, 기판에는 작은 74AHCT1G125를 씁니다. | [열기](https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf) |
+| [WS2812B 8개 막대 모듈 (SZH-LD085)](https://www.devicemart.co.kr/goods/view?no=1326929) | 로켓 상태를 색으로 보여 주는 LED 막대. 동체 바깥 포드에 넣습니다. | 1개 | 900원 | ✅ 길이 57 mm, 4\~7 V. LED 데이터시트는 3.5\~5.3 V라서 5 V를 넣으면 둘 다 맞습니다. 호환품이라 색 순서가 제각각일 수 있으니 받으면 먼저 켜 봅니다. | [열기](https://cdn-shop.adafruit.com/datasheets/WS2812B.pdf) |
+| [74AHCT125 레벨 변환](https://www.devicemart.co.kr/goods/view?no=15818914) | Pico의 약한 신호(3.3 V)를 LED가 알아듣는 5 V로 키우는 칩. GPS층. | 1개 | 2,800원 | ✅ 4.5\~5.5 V. Pico의 3.3 V 신호를 5 V로 올립니다. 시험용 DIP이며, 기판에는 작은 74AHCT1G125를 씁니다. | [열기](https://www.ti.com/lit/ds/symlink/sn74ahct125.pdf) |
 
 ### 전원 스위치
 
@@ -45,22 +45,22 @@ ANAM8 에비오닉스 스택을 브라우저에서 돌려 보는 페이지입니
 | [S3B-XH-A 기판용 3핀, 옆으로 꽂음](https://www.devicemart.co.kr/goods/search?keyword_log_flag=Y&search_text=S3B-XH-A) | 기판에 납땜하는 3핀 소켓. LED 선을 꽂습니다. | 1개 | 약 190원 | ✅ 3 A, 250 V. 링크 화면 아래쪽 LCSC 항목에서 S3B-XH-A(LF)(SN)를 고릅니다. 10개부터 살 수 있습니다. 맨 위 상품은 품절입니다. | [열기](https://www.jst.com/wp-content/uploads/2021/01/eXH-new.pdf) |
 | [XHP-4 선 쪽 4핀 하우징](https://www.devicemart.co.kr/goods/view?no=10916095) | 4핀 소켓에 꽂는 선 쪽 플라스틱 플러그. | 2개 | 80원 | ✅ 10개부터 주문. S4B-XH-A와 짝입니다. | [열기](https://www.jst.com/wp-content/uploads/2021/01/eXH-new.pdf) |
 | [XHP-3 선 쪽 3핀 하우징](https://www.devicemart.co.kr/goods/view?no=10916094) | 3핀 소켓에 꽂는 선 쪽 플라스틱 플러그. | 1개 | 60원 | ✅ 10개부터 주문. S3B-XH-A와 짝입니다. | [열기](https://www.jst.com/wp-content/uploads/2021/01/eXH-new.pdf) |
-| [SXH-001T-P0.6 압착 단자](https://www.devicemart.co.kr/goods/search?keyword_log_flag=Y&search_text=SXH-001T-P0.6) | 전선 끝에 눌러 붙여 플러그 안에 끼우는 금속 단자. | 11개 | 30원 | ✅ 100개부터 주문. 전선 굵기 AWG 22~28. 전용 압착기가 필요하고, 없으면 압착된 XH 케이블을 삽니다. | [열기](https://www.jst.com/wp-content/uploads/2021/01/eXH-new.pdf) |
-| [24AWG 실리콘 전선 6색](https://www.devicemart.co.kr/goods/view?no=12375538) | 기판에서 포드까지 가는 전선. | 1세트 | 24,000원 | ✅ XH 단자의 AWG 22~28 범위 안입니다. 동아리에 있으면 살 필요가 없습니다. | - |
+| [SXH-001T-P0.6 압착 단자](https://www.devicemart.co.kr/goods/search?keyword_log_flag=Y&search_text=SXH-001T-P0.6) | 전선 끝에 눌러 붙여 플러그 안에 끼우는 금속 단자. | 11개 | 30원 | ✅ 100개부터 주문. 전선 굵기 AWG 22\~28. 전용 압착기가 필요하고, 없으면 압착된 XH 케이블을 삽니다. | [열기](https://www.jst.com/wp-content/uploads/2021/01/eXH-new.pdf) |
+| [24AWG 실리콘 전선 6색](https://www.devicemart.co.kr/goods/view?no=12375538) | 기판에서 포드까지 가는 전선. | 1세트 | 24,000원 | ✅ XH 단자의 AWG 22\~28 범위 안입니다. 동아리에 있으면 살 필요가 없습니다. | - |
 
 ### 배터리
 
 | 부품 (구매 링크) | 무엇인가 | 필요 | 가격 | 확인 | 데이터시트 |
 | --- | --- | --- | --- | --- | --- |
 | [XT30PW-M 기판용](https://www.devicemart.co.kr/goods/view?no=15706702) | 배터리를 꽂는 기판용 노란 커넥터. 전원층. | 1개 | 690원 | ✅ 옆으로 꽂는 수 커넥터. 우리 전류는 약 0.5 A라 여유가 큽니다. | [열기](https://datasheet.lcsc.com/datasheet/pdf/f40c503d729038bd14858056d73ccb74.pdf?productCode=C431092) |
-| [XT30U 암수 세트](https://www.devicemart.co.kr/goods/view?no=1153502) | 배터리 선에 다는 짝 커넥터. | 1세트 | 1,000원 | ✅ 15 A, AWG 16~20. 암 커넥터를 배터리 선에 납땜합니다. | - |
+| [XT30U 암수 세트](https://www.devicemart.co.kr/goods/view?no=1153502) | 배터리 선에 다는 짝 커넥터. | 1세트 | 1,000원 | ✅ 15 A, AWG 16\~20. 암 커넥터를 배터리 선에 납땜합니다. | - |
 | [1S 3.7 V 1000 mAh KC인증 (TW102050)](https://www.devicemart.co.kr/goods/view?no=15282246) | 로켓 전체에 전기를 주는 배터리. 스택 맨 아래 칸. | 1개 | 6,000원 표시 | ⚠️ 20 × 50 × 10 mm. 커넥터가 Molex 1.25 mm라 XT30으로 바꿔야 합니다. 연속 방전 전류와 보호회로는 판매처에 물어봅니다. | - |
 
 ### GPS와 LoRa 안테나
 
 | 부품 (구매 링크) | 무엇인가 | 필요 | 가격 | 확인 | 데이터시트 |
 | --- | --- | --- | --- | --- | --- |
-| [Beitian BE-220](https://www.devicemart.co.kr/goods/view?no=15139405) | 로켓 위치를 알려 주는 GPS 모듈. GPS 포드. | 1개 | 25,000원 | ✅ 3.6~5.5 V라 5 V를 넣어도 됩니다. 이미 가지고 있으면 사지 않습니다. | - |
+| [Beitian BE-220](https://www.devicemart.co.kr/goods/view?no=15139405) | 로켓 위치를 알려 주는 GPS 모듈. GPS 포드. | 1개 | 25,000원 | ✅ 3.6\~5.5 V라 5 V를 넣어도 됩니다. 이미 가지고 있으면 사지 않습니다. | - |
 | [HELTEC U.FL 스틱 안테나 915 MHz](https://www.devicemart.co.kr/goods/view?no=14898693) | 로켓 상태를 지상국으로 보내는 무선 안테나. LoRa 포드. | 1개 | 4,500원 | ⚠️ 50 Ω. 920 MHz대에 가깝지만 길이와 정확한 대역은 확인해야 합니다. E22 설명서에는 단자가 IPEX라고만 나와서 1세대가 맞는지 실물로 확인합니다. | - |
 
 ### 모듈과 제어층 칩
