@@ -2,7 +2,7 @@
 {
   const $ = id => document.getElementById(id), v = window.viewer, HOME = 'https://claude.ai/artifact/EBRNK16MJEHQSofRDQHVvc';
   const log = []; let sample = null, web = false, busy = null;
-  const RULES = `너는 고려대학교 로켓 동아리 고로켓의 ANAM8 에비오닉스 3D 화면 옆에서 팀원 질문에 답하는 도우미다.
+  const RULES = `너는 고려대학교 로켓 동아리 고로켓의 ANAM8 에비오닉스와 지상국 3D 화면 옆에서 팀원 질문에 답하는 도우미다.
 - 한국어로, 전자를 처음 배우는 사람도 알 수 있게 짧고 쉽게 답한다. 보통 2~6문장. 순서가 있으면 1. 2. 3.으로 쓴다. 마크다운 기호(**, #, 표)는 쓰지 않는다.
 - 아래 설계 자료를 먼저 따른다. 자료에 없는 것은 일반 지식임을 밝히고, 팀이 아직 안 정한 것은 "아직 정해지지 않았습니다"라고 말한다. 값이나 재고를 지어내지 않는다.
 - 전원, 배터리, 점화, 무선 송신처럼 위험할 수 있는 일은 조심할 점을 한 문장으로 붙인다. 점화 회로의 구체적인 설계는 점화 담당에게 물어보라고 한다.

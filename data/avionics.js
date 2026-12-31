@@ -1,32 +1,33 @@
 // ANAM8 에비오닉스 3D 뷰어 데이터. 팀원은 이 파일만 고치면 됩니다.
 // 좌표: 보드 중심이 (0,0), +x 오른쪽, +y 위쪽(▲ 표시), 단위 mm. rot은 반시계 방향 각도.
 // layers는 아래층부터 위층 순서입니다. gerber에 "gerber/파일.zip"을 적으면 실제 거버로 그립니다.
+// art: 로고 [글자 word / 그림 pic, x, y, 가로 mm], title: 층 이름 자리. 설계 전 층에만 씁니다.
 // mount: SMD(표면 실장) / TH(스루홀) / MOD(모듈).  state: done(설계됨) / plan(가안)
 window.AVIONICS = {
   gap: 11, thick: 1.6, radius: 42.5, maxHeight: 8, updated: '2026-12-31',
   holes: [[0, 36], [36, 0], [0, -36], [-36, 0]],
   layers: [
-    { id: 'power', name: '전원층', state: 'plan', gerber: null,
+    { id: 'power', name: '전원층', state: 'plan', gerber: null, title: [-33, -8.4], art: [['word', -7.8, 27.4, 36]],
       sum: '배터리를 받아 3.3V와 5V를 만들고 버스로 올려 보냅니다.',
       parts: [
-        { shop: ['xt30pw', 'xt30u'], ref: 'J2', name: 'XT30PW-M 배터리 입력', kind: 'xt30', x: -15.6, y: -15.6, rot: 135, w: 10.5, d: 12, h: 5.5, mount: 'TH', tag: '배터리 XT30', cable: 'battery', note: '기판 옆으로 꽂는 스루홀 커넥터. 정격 15A라 여유가 크고 진동에 잘 빠지지 않습니다. 꽂은 플러그가 동체 벽에 닿지 않게 안쪽에 두었습니다. 크기는 근삿값입니다.' },
-        { ref: 'F1', name: '퓨즈', kind: 'chip', x: 2, y: -20, rot: 0, w: 4.5, d: 3.2, h: 1.5, color: 0xd8d2bd, mount: 'SMD', tag: '퓨즈', note: '배터리 합선에 대비한 제안입니다. 용량은 정해야 합니다.' },
+        { shop: ['xt30pw', 'xt30u'], ref: 'J2', name: 'XT30PW-M 배터리 입력', kind: 'xt30', x: -4, y: -17, rot: 90, w: 10.5, d: 12, h: 5.5, mount: 'TH', tag: '배터리 XT30', cable: 'battery', note: '기판 옆으로 꽂는 스루홀 커넥터. 정격 15A라 여유가 크고 진동에 잘 빠지지 않습니다. 플러그와 선이 기판 안에 들어오게 안쪽에 두고, 선은 205° 홈으로 내립니다. 크기는 근삿값입니다.' },
+        { ref: 'F1', name: '퓨즈', kind: 'chip', x: 8.5, y: -20, rot: 0, w: 4.5, d: 3.2, h: 1.5, color: 0xd8d2bd, mount: 'SMD', tag: '퓨즈', note: '배터리 합선에 대비한 제안입니다. 용량은 정해야 합니다.' },
         { shop: ['ssw'], ref: 'SW1', name: 'OMRON SS-5GL (핀으로 누르는 스위치)', kind: 'pullpin', x: 24.8, y: -16.9, rot: 225, w: 14.6, d: 19.8, h: 6.4, mount: 'MOD', tag: '전원 스위치', note: '몸체 19.8 × 6.4 mm. 핀이 레버를 누르면 꺼지고 핀을 뽑으면 켜집니다. COM과 NC 단자를 씁니다. 눕혀서 M2 나사로 고정하고 단자는 선으로 납땜합니다. 크기는 데이터시트 값, 자리는 가안입니다.' },
-        { shop: ['s4b', 'xhp4', 'sxh'], ref: 'J3', name: 'JST XH 4핀 (엄빌리컬)', kind: 'jst', pins: 4, x: 24.4, y: 24.4, rot: 315, w: 12.4, d: 11.5, h: 6.5, mount: 'TH', tag: '엄빌리컬 XH 4핀', to: 'umb', note: '1 EXT_5V, 2 GND, 3 UMB_DET, 4 GND' },
+        { shop: ['s4b', 'xhp4', 'sxh'], ref: 'J3', name: 'JST XH 4핀 (엄빌리컬)', kind: 'jst', pins: 4, x: 20, y: 27, rot: 225, w: 12.4, d: 11.5, h: 6.5, mount: 'TH', tag: '엄빌리컬 XH 4핀', to: 'umb', note: '1 EXT_5V, 2 GND, 3 UMB_DET, 4 GND' },
         { ref: 'U4', name: '전원 선택 회로 (이상 다이오드)', kind: 'chip', x: 9, y: -8, rot: 0, w: 4, d: 3, h: 1.2, color: 0x222222, mount: 'SMD', tag: '전원 선택', note: '지상 5V와 배터리 중 높은 쪽을 씁니다. 5V가 배터리로 거꾸로 들어가 과충전되는 것을 막아서 꼭 필요합니다. 부품은 미정입니다.' },
         { shop: ['buck33'], ref: 'U1', name: '3.3V 벅-부스트 (Pololu S9V11F3S5)', kind: 'module', x: -14, y: 15.5, rot: 0, w: 15.24, d: 12.7, h: 4.3, color: 0x1f5f3a, mount: 'MOD', tag: '3.3V 컨버터', note: '입력 2~16V라 1S 배터리가 3.3V 아래로 내려가도 3.3V를 유지합니다. 연속 1.5A로 스펙의 500mA 조건을 넘습니다.' },
-        { shop: ['boost5'], ref: 'U3', name: '5V 부스트 (Pololu U3V16F5)', kind: 'module', x: 13, y: 15.5, rot: 0, w: 13.1, d: 8.1, h: 3, color: 0x1f5f3a, mount: 'MOD', tag: '5V 컨버터', note: 'BE-220 GPS가 3.6V 이상을 요구해서 필요합니다. 시작 전압은 2.7V 이상입니다.' },
+        { shop: ['boost5'], ref: 'U3', name: '5V 부스트 (Pololu U3V16F5)', kind: 'module', x: 10.5, y: 13, rot: 0, w: 13.1, d: 8.1, h: 3, color: 0x1f5f3a, mount: 'MOD', tag: '5V 컨버터', note: 'BE-220 GPS가 3.6V 이상을 요구해서 필요합니다. 시작 전압은 2.7V 이상입니다.' },
         { ref: 'C1', name: '3.3V 출력 커패시터', kind: 'ecap', x: -27, y: 11, rot: 0, w: 6.3, d: 6.3, h: 5.4, mount: 'SMD', note: '값은 회로 설계 때 정합니다.' },
         { ref: 'C2', name: '5V 출력 커패시터', kind: 'ecap', x: 26.5, y: 7.5, rot: 0, w: 6.3, d: 6.3, h: 5.4, mount: 'SMD', note: '값은 회로 설계 때 정합니다.' }
       ] },
-    { id: 'sensor', name: '센서층', state: 'plan', gerber: null,
+    { id: 'sensor', name: '센서층', state: 'plan', gerber: null, title: [-12, 28.7], art: [['word', -25.8, 7.3, 27]],
       sum: '기압과 자세를 재서 I2C 두 가닥으로 제어층에 보냅니다.',
       parts: [
         { shop: ['bmp388'], ref: 'U1', name: 'BMP388 기압 센서 (Adafruit 모듈)', kind: 'module', x: 0, y: 17, rot: 0, w: 21.6, d: 16.6, h: 3, lift: 2.5, color: 0x23262b, mount: 'MOD', tag: 'BMP388 기압', note: 'I2C 주소 0x77. 바람과 햇빛이 직접 닿지 않게 하고 전원층 컨버터의 열에서 떨어뜨립니다.' },
         { shop: ['bno055'], ref: 'U2', name: 'BNO055 자세 센서 (Adafruit 모듈)', kind: 'module', x: 0, y: -17, rot: 0, w: 27, d: 20, h: 4, lift: 2.5, color: 0x23262b, mount: 'MOD', tag: 'BNO055 자세', note: 'I2C 주소 0x28. 센서 융합 모드의 가속도 범위는 ±4g입니다. 모듈 방향을 정한 뒤 펌웨어의 축 설정과 맞춥니다.' }
       ] },
     { id: 'control', name: '제어층', state: 'done', gerber: null, board: 'control',
-      sum: 'Pico 2가 센서를 읽고, 기록하고, LoRa로 지상국에 보냅니다. 배선과 패드는 PCB v0.1 그대로이고, 구리 면은 쿠퍼를 깐 모습을 근사해 그렸습니다.',
+      sum: 'Pico 2가 센서를 읽고, 기록하고, LoRa로 지상국에 보냅니다. 배선과 패드, 선 홈, 로고는 PCB v0.2 그대로이고, 구리 면은 쿠퍼를 깐 모습을 근사해 그렸습니다.',
       parts: [
         { shop: ['pico2'], ref: 'U1', name: 'Raspberry Pi Pico 2', kind: 'pico', x: 0, y: 16.5, rot: 0, w: 51, d: 21, h: 3.6, mount: 'SMD', hand: 1, tag: 'Pico 2', note: '소켓 없이 가장자리 패드를 직접 납땜합니다. USB는 왼쪽 홈으로 꽂습니다.' },
         { shop: ['e22'], ref: 'U2', name: 'E22-900M22S LoRa', kind: 'can', x: -14, y: -20, rot: 0, w: 14, d: 20, h: 3, mount: 'SMD', code: 'C411293', tag: 'E22 LoRa', cable: 'antenna', note: '안테나는 IPEX 동축선으로 외부 포드까지 뺍니다. 안테나 없이 송신하면 안 됩니다.' },
@@ -42,16 +43,18 @@ window.AVIONICS = {
         { shop: ['r100k'], ref: 'R2', name: '100kΩ', kind: 'res', x: -7.4, y: 31.5, rot: 0, w: 2, d: 1.25, h: .55, mount: 'SMD', code: 'C149504' },
         { shop: ['r10k'], ref: 'R3', name: '10kΩ', kind: 'res', x: 22.6, y: -28, rot: 90, w: 2, d: 1.25, h: .55, mount: 'SMD', code: 'C17414' }
       ] },
-    { id: 'gps', name: 'GPS층', state: 'plan', gerber: null,
+    { id: 'gps', name: 'GPS층', state: 'plan', gerber: null, title: [-12, -28.3], art: [['pic', 2.5, 17.4, 30], ['word', 19.5, -9, 37]],
       sum: 'GPS와 상태 LED 포드로 나가는 선이 여기에 꽂힙니다. 부저도 있습니다.',
       parts: [
-        { shop: ['s4b', 'xhp4', 'sxh'], ref: 'J2', name: 'JST XH 4핀 (GPS 포드)', kind: 'jst', pins: 4, x: 24.4, y: 24.4, rot: 315, w: 12.4, d: 11.5, h: 6.5, mount: 'TH', tag: 'GPS XH 4핀', to: 'gps', note: '1 5V, 2 GND, 3 GPS_TX, 4 GPS_RX' },
-        { shop: ['s3b', 'xhp3', 'sxh'], ref: 'J3', name: 'JST XH 3핀 (상태 LED 포드)', kind: 'jst', pins: 3, x: 24.4, y: -24.4, rot: 225, w: 9.9, d: 11.5, h: 6.5, mount: 'TH', tag: 'LED XH 3핀', to: 'led', note: '1 5V, 2 LED_DATA, 3 GND. 어느 층에 둘지는 아직 정하지 않았습니다.' },
-        { shop: ['ahct'], ref: 'U2', name: '74AHCT1G125 레벨 변환', kind: 'chip', x: 12, y: -15, rot: 0, w: 2.9, d: 1.6, h: 1.1, color: 0x222222, mount: 'SMD', note: '3.3V LED 신호가 SK6812 기준에 아슬아슬해서 넣는 버퍼입니다.' },
-        { ref: 'BZ1', name: '부저', kind: 'buzzer', x: -16, y: -17, rot: 0, w: 9, d: 9, h: 4, mount: 'SMD', tag: '부저', note: '사용 여부가 미정입니다. 안암7에서 쓴 TMB12A05는 높이 제한 8mm를 넘으므로 낮은 제품을 씁니다.' }
+        { shop: ['s4b', 'xhp4', 'sxh'], ref: 'J2', name: 'JST XH 4핀 (GPS 포드)', kind: 'jst', pins: 4, x: 27, y: 20, rot: 45, w: 12.4, d: 11.5, h: 6.5, mount: 'TH', tag: 'GPS XH 4핀', to: 'gps', note: '1 5V, 2 GND, 3 GPS_TX, 4 GPS_RX' },
+        { shop: ['s3b', 'xhp3', 'sxh'], ref: 'J3', name: 'JST XH 3핀 (상태 LED 포드)', kind: 'jst', pins: 3, x: -14, y: -17, rot: 90, w: 9.9, d: 11.5, h: 6.5, mount: 'TH', tag: 'LED XH 3핀', to: 'led', note: '1 5V, 2 LED_DATA, 3 GND. 어느 층에 둘지는 아직 정하지 않았습니다.' },
+        { shop: ['ahct'], ref: 'U2', name: '74AHCT1G125 레벨 변환', kind: 'chip', x: -2, y: -14, rot: 0, w: 2.9, d: 1.6, h: 1.1, color: 0x222222, mount: 'SMD', note: '3.3V LED 신호가 SK6812 기준에 아슬아슬해서 넣는 버퍼입니다.' },
+        { ref: 'BZ1', name: '부저', kind: 'buzzer', x: 16, y: -19, rot: 0, w: 9, d: 9, h: 4, mount: 'SMD', tag: '부저', note: '사용 여부가 미정입니다. 안암7에서 쓴 TMB12A05는 높이 제한 8mm를 넘으므로 낮은 제품을 씁니다.' }
       ] }
   ],
   // 동체 장착. 지름은 설계과 확인 전의 가정값이다. angle은 +x에서 반시계 방향, level은 기준 층, dy는 그 층 윗면에서의 높이
+  // 선 홈: 모든 층의 같은 각도에 파서 선이 지름 85 mm 안에서 위아래로 지나간다. at: [각도, 지나가는 선]
+  slots: { w: 10, d: 6, at: [[20, '엄빌리컬'], [70, 'GPS'], [205, '배터리, 상태 LED'], [250, 'LoRa 안테나']] },
   mount: {
     inner: 100, wall: 2, below: 45, above: 62, plate: 4,
     // wires: [색, 기판 쪽, 신호, 끝 부품 쪽]. use: 사용 순서. ask: 설계과에 부탁할 것. demo: 눌러서 움직여 보는 버튼
@@ -60,25 +63,25 @@ window.AVIONICS = {
         note: '빨간 띠가 달린 핀을 발사 준비 때 사람이 손으로 뽑습니다. 구멍 안쪽 전원층에 작은 레버 스위치가 있어서, 핀이 꽂혀 있으면 꺼지고 뽑으면 켜집니다. 엄빌리컬과는 다른 부품입니다.',
         use: ['보관하고 옮기는 동안에는 핀을 꽂아 둡니다. 전원이 꺼져 있습니다.', '발사대에 세우고 엄빌리컬을 붙입니다.', '핀을 똑바로 당겨 뽑습니다. 전원이 켜집니다.', 'LED 포드의 맨 위 불을 확인합니다.', '회수한 뒤 핀을 다시 꽂으면 꺼집니다.'],
         ask: '지름 약 5 mm 구멍과 핀(지름 3 mm)을 곧게 잡아 줄 안내관. 핀이 레버를 정확히 눌러야 해서 자리를 함께 맞춰야 합니다.' },
-      { shop: ['ledbar', 's3b', 'xhp3', 'sxh', 'wire'], id: 'led', kind: 'pod', inside: 'led', name: '상태 LED 포드', angle: 315, level: 'gps', dy: 12, w: 14, h: 72, d: 11, hole: 3, demo: ['LED 끄기', 'LED 켜기'],
+      { shop: ['ledbar', 's3b', 'xhp3', 'sxh', 'wire'], id: 'led', kind: 'pod', inside: 'led', name: '상태 LED 포드', angle: 205, level: 'gps', dy: 12, w: 14, h: 72, d: 11, hole: -4, demo: ['LED 끄기', 'LED 켜기'],
         note: '실제로 파는 LED 8개짜리 막대 모듈(WS2812B, 길이 57 mm)을 세로로 넣습니다. 여덟 개 중 세 개만 켜서 씁니다. LED마다 색을 따로 정할 수 있고 데이터 선은 하나면 됩니다.',
         wires: [['red', 'GPS층 J3-1', '5V', '모듈 5V(VCC) 패드'], ['white', 'GPS층 J3-2', 'LED_DATA', '모듈 DIN(IN) 패드'], ['black', 'GPS층 J3-3', 'GND', '모듈 GND 패드']],
         use: ['맨 위: 전원. 초록이면 정상입니다.', '가운데: GPS. 파랑이면 위성을 잡았습니다.', '맨 아래: 기록과 무선. 흰색이면 정상입니다.', '문제가 있으면 그 자리의 불이 빨강으로 깜빡입니다.', '색과 자리는 프로그램에서 정하는 약속이라 바꿀 수 있습니다.'],
         ask: '안쪽에 약 58 × 11 mm 모듈이 들어갈 포드, 선이 지나갈 지름 약 6 mm 구멍. LED 앞쪽은 빛이 통하는 재질.' },
-      { shop: ['magnet', 's4b', 'xhp4', 'sxh', 'wire'], id: 'umb', kind: 'pod', inside: 'umb', name: '엄빌리컬', angle: 45, level: 'power', dy: -8, w: 26, h: 30, d: 16, hole: 1, demo: ['다시 붙이기', '이륙: 분리하기'],
+      { shop: ['magnet', 's4b', 'xhp4', 'sxh', 'wire'], id: 'umb', kind: 'pod', inside: 'umb', name: '엄빌리컬', angle: 20, level: 'power', dy: -8, w: 26, h: 30, d: 16, hole: -4, demo: ['다시 붙이기', '이륙: 분리하기'],
         note: '발사대와 로켓을 잇는 선입니다. 사람이 미리 뽑지 않습니다. 발사 순간 로켓이 올라가면서 저절로 떨어지고, 로켓은 그것으로 이륙을 압니다. 대기 중에는 이 선으로 5V도 넣습니다.',
         wires: [['red', '전원층 J3-1', 'EXT_5V', '자석 커넥터 1번: 지상 5V'], ['black', '전원층 J3-2', 'GND', '자석 커넥터 2번: 지상 GND'], ['white', '전원층 J3-3', 'UMB_DET', '자석 커넥터 4번: 지상 쪽에서 5번과 이음'], ['black', '전원층 J3-4', 'GND', '자석 커넥터 5번: 지상 쪽에서 4번과 이음']],
         use: ['발사대에 세운 뒤 지상 쪽 커넥터를 아래에서 붙입니다. 지상 케이블은 발사대에 묶어 둡니다.', '붙어 있으면 UMB_DET는 LOW입니다. Pico의 GP8이 읽습니다.', '로켓이 올라가면 커넥터가 떨어지고, 10kΩ 풀업 저항이 신호를 HIGH로 올립니다. 전원은 배터리로 넘어갑니다.', '떨어진 신호 하나로 이륙을 판단하지 않습니다. 가속도와 기압도 함께 확인합니다.', '3번 접점은 비워 두어 5V와 신호 사이를 벌립니다.'],
         ask: '포드 자리와 선 구멍 지름 약 7 mm. 커넥터 자리는 약 20 × 4.2 mm이고 아래를 봐야 합니다. 떨어지는 힘은 실물로 함께 시험해야 합니다.' },
-      { shop: ['gpsmod', 's4b', 'xhp4', 'sxh', 'wire'], id: 'gps', kind: 'pod', inside: 'gps', name: 'GPS 포드', angle: 45, level: 'gps', dy: 6, w: 28, h: 36, d: 14, hole: 3,
+      { shop: ['gpsmod', 's4b', 'xhp4', 'sxh', 'wire'], id: 'gps', kind: 'pod', inside: 'gps', name: 'GPS 포드', angle: 70, level: 'gps', dy: 6, w: 28, h: 36, d: 14, hole: -4,
         note: 'BE-220 모듈을 플라스틱 포드 안에 안테나가 바깥을 보게 붙입니다. 옆을 보기 때문에 하늘이 절반쯤 가려집니다.',
         wires: [['red', 'GPS층 J2-1', '5V', 'BE-220 VCC'], ['black', 'GPS층 J2-2', 'GND', 'BE-220 GND'], ['white', 'GPS층 J2-3', 'GPS_TX', 'BE-220 TX → Pico GP5'], ['blue', 'GPS층 J2-4', 'GPS_RX', 'BE-220 RX ← Pico GP4']],
         use: ['모듈을 포드에 붙이고 선을 동체 안으로 넣습니다.', '스택을 넣기 전에 GPS층 J2에 꽂습니다.', '야외에서 전원을 켜고 LED 포드 가운데 불이 파랑이 될 때까지 기다립니다.'],
         ask: '선 구멍 지름 약 7 mm. 포드는 탄소섬유가 아닌 플라스틱이나 유리섬유.' },
-      { shop: ['ant'], id: 'lora', kind: 'pod', inside: 'whip', name: 'LoRa 안테나 포드', angle: 246, level: 'control', dy: 38, w: 14, h: 70, d: 14, hole: 4,
+      { shop: ['ant'], id: 'lora', kind: 'pod', inside: 'whip', name: 'LoRa 안테나 포드', angle: 250, level: 'control', dy: 38, w: 14, h: 70, d: 14, hole: 20,
         note: '비지향성 안테나(45 mm 막대, 2 dBi)를 포드 안에 기체 축과 나란히 세웁니다. 안테나에 달린 10 cm 동축선을 제어층 E22의 IPEX 단자에 바로 꽂습니다. 기체 반대편으로는 신호가 약해집니다. 팀 무선 계획서의 1순위 자리는 전파가 통하는 노즈콘 안이고, 이 포드는 두 번째 안입니다.',
         wires: [['gray', '제어층 E22의 IPEX 단자', '922.1 MHz 신호', '안테나 (1.13 mm 동축선 10 cm, 안테나에 붙어 있음)']],
-        use: ['E22의 IPEX 단자에 동축선을 눌러 꽂고 테이프로 고정합니다.', '선은 구멍을 지나 포드 안 안테나로 갑니다. 급하게 꺾지 않습니다.', '안테나를 연결하기 전에는 전원을 켜지 않습니다. 모듈이 망가질 수 있습니다.'],
+        use: ['E22의 IPEX 단자에 동축선을 눌러 꽂고 테이프로 고정합니다.', '선은 250° 홈을 타고 GPS층 위로 올라간 뒤, 동체 구멍을 지나 포드로 갑니다. 급하게 꺾지 않습니다.', '안테나를 연결하기 전에는 전원을 켜지 않습니다. 모듈이 망가질 수 있습니다.'],
         ask: '선 구멍 지름 약 5 mm, 고무링 포함. 포드는 전파가 통하는 플라스틱이나 유리섬유. 구멍은 케이블 10 cm 안에 닿도록 E22 가까이에. 노즈콘이 전파가 통하는 재질이면 노즈콘 안을 먼저 검토하고, 그때는 케이블 길이를 다시 정합니다.' },
       { shop: ['sd'], id: 'sd', kind: 'hatch', name: 'SD카드 꺼내는 문', angle: 286, level: 'control', dy: 2, w: 22, h: 16, demo: ['문 닫기', '문 열기'],
         note: '로켓 옆면의 작은 문입니다. 열면 바로 안쪽에 microSD 카드가 있습니다. 비행 기록이 이 카드에 남아서, 착륙 후 분해하지 않고 꺼내려고 만듭니다.',
@@ -116,6 +119,7 @@ window.AVIONICS = {
     ['21', 'UMB_DET (제안, 원래 예비 A)'], ['22', '예비 B'], ['28', 'BUZZER'], ['35', 'LED_DATA'], ['25, 26, 29, 30', '점화 신호 (추후)']
   ],
   todo: [
+    ['선 홈', '모든 기판의 20°, 70°, 205°, 250°에 폭 10 mm, 깊이 6 mm 홈을 파는 안입니다. 제어층 PCB에 넣고, 다른 층 담당도 같은 자리를 비워야 합니다. 포드는 홈과 같은 각도에 둬야 선이 짧습니다.'],
     ['엄빌리컬', '전용 신호로 예비 핀 GP8(버스 21번)을 제안합니다. 자석 커넥터의 전류 규격과 떨어지는 힘은 판매처에 없어서 실물로 재야 합니다. 동아리 문서처럼 두 개로 이중화할지도 정해야 합니다.'],
     ['동체 안지름', '100 mm로 가정했습니다. 설계과에서 받은 값으로 바꾸면 장착 화면이 함께 바뀝니다.'],
     ['안테나와 GPS 자리', '외피가 탄소섬유라 외벽 포드로 그렸습니다. 무선 계획서의 1순위는 비전도성 노즈콘 안입니다.'],

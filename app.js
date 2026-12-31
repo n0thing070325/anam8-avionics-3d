@@ -74,10 +74,21 @@
   }
   const BUS = [...Array(40)].map((_, i) => [-24.13 + 2.54 * (i >> 1), i % 2 ? -1.27 : 1.27]);
   const ring = r => [...Array(97)].flatMap((_, i) => [r * Math.cos(i * Math.PI / 48), r * Math.sin(i * Math.PI / 48)]);
+  // 선 홈을 파낸 외곽선 (외곽 점은 반시계 방향)
+  const SLOT = D.slots, slotAt = (deg, r, u) => { const a = deg * Math.PI / 180; return [Math.cos(a) * r - Math.sin(a) * u, Math.sin(a) * r + Math.cos(a) * u]; };
+  function notch(o) {
+    const R = D.radius, w = SLOT.w / 2, e = Math.sqrt(R * R - w * w), b = R - SLOT.d, f = 2, out = [], done = new Set();
+    for (let i = 0; i < o.length; i += 2) { const x = o[i], y = o[i + 1], s = SLOT.at.find(([A]) => { const a = A * Math.PI / 180; return Math.abs(y * Math.cos(a) - x * Math.sin(a)) < w + .05 && x * Math.cos(a) + y * Math.sin(a) > b; }); if (!s) { out.push(x, y); continue; } if (done.has(s)) continue; done.add(s);
+      const p = [[e, -w], [b + f, -w]]; for (let k = 1; k < 5; k++) { const q = k * Math.PI / 8; p.push([b + f - f * Math.sin(q), -w + f - f * Math.cos(q)]); } for (const [r, u] of [...p, ...p.map(([r, u]) => [r, -u]).reverse()]) out.push(...slotAt(s[0], r, u)); }
+    return out;
+  }
+  // 로고를 인쇄 선과 면으로 바꾼다. art: ['word' 또는 'pic', x, y, 가로 mm]
+  // 가안 기판은 흰색이라 그림 로고를 어두운 바탕 위에 그린다. 실제 기판에서는 바탕 없이 흰색으로 인쇄된다
+  const art = ([k, x, y, w]) => { const at = p => p.map((v, i) => v * w + (i % 2 ? y : x)), L = window.LOGO[k]; return k === 'word' ? L.map(q => ['l', Math.max(.15, w * .0045), at(q)]) : [['p', at([-.49, -.46, .49, -.46, .49, .46, -.49, .46])], ...L.map(q => q[0] ? ['p', at(q[1])] : ['-', 'p', at(q[1])])]; };
   // 아직 설계 전인 층: 공통 규격(외곽, 구멍, 버스)만으로 만든 기판
   function planBoard(L) {
-    const o = ring(D.radius), cu = [['p', o], ['L', .6, o], ...D.holes.map(h => ['-', 'c', ...h, 7])];
-    const mask = BUS.map(p => ['c', ...p, 1.8]), silk = [['t', 9, 31.5, 1.7, 0, `ANAM8 ${L.id.toUpperCase()}`], ['p', [4.6, 34.6, 7.4, 34.6, 6, 37]], ['l', .15, [-26, -2.9, 26, -2.9, 26, 2.9, -26, 2.9, -26, -2.9]], ['p', [-27.6, 2, -27.6, .6, -26.4, 1.3]]];
+    const o = notch(ring(D.radius)), cu = [['p', o], ['L', .6, o], ...D.holes.map(h => ['-', 'c', ...h, 7])];
+    const mask = BUS.map(p => ['c', ...p, 1.8]), silk = [...L.art.flatMap(art), ['t', ...L.title, 1.7, 0, `ANAM8 ${L.id.toUpperCase()}`], ['p', [4.6, 34.6, 7.4, 34.6, 6, 37]], ['l', .15, [-26, -2.9, 26, -2.9, 26, 2.9, -26, 2.9, -26, -2.9]], ['p', [-27.6, 2, -27.6, .6, -26.4, 1.3]]];
     for (const p of L.parts) { const a = p.rot * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), w = p.w / 2 + .5, d = p.d / 2 + .5; silk.push(['l', .15, [[-w, -d], [w, -d], [w, d], [-w, d], [-w, -d]].flatMap(([u, v]) => [p.x + u * c - v * s, p.y + u * s + v * c])]); }
     return { outline: o, cutouts: [], drills: [...D.holes.map(h => [...h, 3.2, 0]), ...BUS.map(p => [...p, 1, 1])], top: { cu, mask, silk }, bottom: { cu, mask, silk: [] } };
   }
@@ -129,12 +140,13 @@
     }
     ends[q.id] = { a: polar(q.angle, SKIN + 8, 0, q.dy), tip };
   }
-  function lead(p, q, g) { // 기판 커넥터 -> 동체 구멍 -> 끝 부품
-    const n = q.wires.length, out = (r, u, y) => polar(q.angle, r, u, y), c = p.h / 2, r0 = Math.hypot(p.x, p.y);
-    q.wires.forEach(([col], k) => { const u = (k - (n - 1) / 2); wire([out(r0 + 4, u * 2.4, c), out(r0 + 8, u * 2.2, c), out(SKIN - 5, u * 1.3, (c + q.hole) / 2), out(SKIN, u * 1.1, q.hole), out(SKIN + 3.5, u * 1.2, (q.hole + q.dy + ends[q.id].tip) / 2), out(SKIN + (q.inside === 'umb' ? 7 : 4.6), u * 1.8, q.dy + ends[q.id].tip)], .5, INK[col], g); });
-    const pl = new THREE.Group(); box(pl, p.w - 2.6, p.h - 2.4, 4, 0, 1.2, 0, [0xf7f5ec, 0, .6]); const [x, , z] = out(r0 + p.d / 2 + 1.2, 0, 0); pl.position.set(x, 0, z); pl.rotation.y = p.rot * Math.PI / 180; g.add(pl);
-  }
   const outward = (p, r) => { const a = (p.rot + 90) * Math.PI / 180; return [p.x + Math.cos(a) * r, p.y + Math.sin(a) * r]; };
+  function lead(p, q, g) { // 기판 커넥터 -> 선 홈 -> 동체 구멍 -> 끝 부품
+    const n = q.wires.length, out = (r, u, y) => polar(q.angle, r, u, y), c = p.h / 2, a = p.rot * Math.PI / 180, from = (r, u, y) => { const [x, z] = outward(p, r); return [x + u * Math.cos(a), y, -(z + u * Math.sin(a))]; };
+    const f0 = from(0, 1, 0), s0 = out(1, 1, 0), o0 = out(1, 0, 0), m0 = from(0, 0, 0), flip = (f0[0] - m0[0]) * (s0[0] - o0[0]) + (f0[2] - m0[2]) * (s0[2] - o0[2]) < 0 ? -1 : 1;
+    q.wires.forEach(([col], k) => { const u = (k - (n - 1) / 2), v = u * flip; wire([from(p.d / 2 + 3, u * 2.4, c), from(p.d / 2 + 7, u * 2, c), out(D.radius - 4.5, v * 1.5, c * .5), out(D.radius - 3, v * 1.4, q.hole), out(SKIN, v * 1.1, q.hole), out(SKIN + 3.5, v * 1.2, (q.hole + q.dy + ends[q.id].tip) / 2), out(SKIN + (q.inside === 'umb' ? 7 : 4.6), v * 1.8, q.dy + ends[q.id].tip)], .5, INK[col], g); });
+    const pl = new THREE.Group(); box(pl, p.w - 2.6, p.h - 2.4, 4, 0, 1.2, 0, [0xf7f5ec, 0, .6]); const [x, y] = outward(p, p.d / 2 + 1.2); pl.position.set(x, 0, -y); pl.rotation.y = a; g.add(pl);
+  }
 
   const stack = new THREE.Group(); scene.add(stack);
   const layers = D.layers.map((L, i) => {
@@ -145,11 +157,11 @@
     else for (const [x, y] of D.holes) { cyl(hard, 3.1, 4, x, 0, y, [0x9b9da0, .5, .4], 6).userData.key = 'nut'; cyl(hard, 1.5, .4, x, 4, y, [0xd3b064, .5, .4], 16).userData.key = 'nut'; }
     for (const p of L.parts) {
       parts.add(part(p));
-      if (p.cable === 'antenna') { const [ax, ay] = [p.x + 4.4, p.y - p.d / 2 + 1.5]; wire([[ax, 2.4, -ay], [ax - 1, 6, -ay + 5], [ax - 7, 5, 40], polar(246, D.mount.inner / 2 - 1, 0, 4), polar(246, D.mount.inner / 2 + D.mount.wall + 5, 0, 8), polar(246, D.mount.inner / 2 + D.mount.wall + 6, 0, 25)], .7, 0x2a2a2c, cables); }
+      if (p.cable === 'antenna') { const [ax, ay] = [p.x + 4.4, p.y - p.d / 2 + 1.5]; wire([[ax, 2.4, -ay], [ax - 1, 5, -ay + 4], polar(250, D.radius - 3, 0, 7), polar(250, D.radius - 3, 0, 15), polar(250, SKIN - 1, 0, 20), polar(250, SKIN + 6, 0, 25)], .7, 0x2a2a2c, cables); }
       if (p.cable === 'pod') { const n = p.pins, a = p.rot * Math.PI / 180, col = [0xb3262b, 0x222222, 0xd9d9d2, 0x3a6db5]; for (let k = 0; k < n; k++) { const u = (k - (n - 1) / 2) * 1.6, q = r => { const [x, y] = outward(p, r); return [x + u * Math.cos(a), p.h / 2 - (r > 10 ? 1.5 : 0), -(y + u * Math.sin(a))]; }; wire([q(5), q(10), q(18), q(26)], .55, col[k], cables); } }
     }
     g.add(parts, cables, hard);
-    const o = { L, g, parts, cables, hard, board: null, i, y: 0, note: null }; setBoard(o, B[L.board] || planBoard(L), !B[L.board]); return o;
+    const o = { L, g, parts, cables, hard, board: null, i, y: 0, note: null }; setBoard(o, B[L.board] ? B[L.board] : planBoard(L), !B[L.board]); return o;
   });
   function setBoard(o, bd, plan) {
     if (o.board) { o.g.remove(o.board); o.board.traverse(m => { m.geometry?.dispose(); if (m.material?.map) { m.material.map.dispose(); m.material.dispose(); } }); }
@@ -235,7 +247,7 @@
     const by = lvl(-1) - 19 - shown * 8; bay.position.y = by; bay.visible = link.visible = rods.visible = !focus; link.visible &&= on.cable && on.parts;
     for (const g of [link, rods]) { g.traverse(m => m.geometry?.dispose()); g.clear(); }
     const p = layers[0].L.parts.find(q => q.cable === 'battery');
-    if (p && !focus) { const a = p.rot * Math.PI / 180; [0xc02428, 0x1c1c1e].forEach((c, k) => { const u = (k - .5) * 5, f = r => { const [x, y] = outward(p, r); return [x + u * Math.cos(a), -(y + u * Math.sin(a))]; }, [x1, z1] = f(16), [x2, z2] = f(23), top = p.h / 2; wire([[x1, top, z1], [x2, top - 4, z2], [x2, (by + top) / 2, z2], [-bat.w / 2 - 7, by + bat.h / 2 + 3, 12 + k * 4], [-bat.w / 2 + 1, by + bat.h / 2, 4 + k * 4]], 1, c, link); }); const [px, py] = outward(p, 12), plug = new THREE.Group(); box(plug, p.w - 1, p.h - .4, 11, 0, .2, 0, [0xe0a90c, 0, .55]); plug.position.set(px, 0, -py); plug.rotation.y = a; link.add(plug); }
+    if (p && !focus) { const a = p.rot * Math.PI / 180; [0xc02428, 0x1c1c1e].forEach((c, k) => { const u = (k - .5) * 5, f = r => { const [x, y] = outward(p, r); return [x + u * Math.cos(a), -(y + u * Math.sin(a))]; }, [x1, z1] = f(16) , top = p.h / 2; wire([[x1, top, z1], polar(205, D.radius - 6, 0, top + .5 + k * .1).map((v, i) => i === 2 ? v + u * .5 : v), polar(205, D.radius - 3, (k - .5) * 3.4, -3), polar(205, D.radius - 3.2, (k - .5) * 3.4, (by + top) / 2 - 2), [-bat.w / 2 - 7, by + bat.h / 2 + 3, 9 + k * 4], [-bat.w / 2 + 1, by + bat.h / 2, 4 + k * 4]], 1, c, link); }); const [px, py] = outward(p, 12), plug = new THREE.Group(); box(plug, p.w - 1, p.h - .4, 11, 0, .2, 0, [0xe0a90c, 0, .55]); plug.position.set(px, 0, -py); plug.rotation.y = a; link.add(plug); }
     if (!focus) for (const [x, y] of D.holes) { cyl(rods, 2.89, -D.thick - by, x, by, y, [0xd3b064, .5, .4], 6).userData.key = 'pillar30'; cyl(rods, 2.75, 3, x, by - 5, y, [0x9b9da0, .5, .4], 20).userData.key = 'bolt'; }
     dirty = true;
   }
@@ -284,8 +296,8 @@
   const SPOTS = window.SPOTS, signal = n => { for (const [a, b] of D.bus) { const L = a.split(', '), i = L.indexOf(String(n)); if (i >= 0) { const s = b.split(', '); return s.length === L.length ? s[i] : b; } } return '예약 (비워 둡니다)'; };
   const spotView = s => `<button class="act" data-back="piece">뒤로</button><h2>${esc(s.name)}</h2><h3>왜 있나</h3><p>${esc(s.why)}</p><h3>어떻게 쓰나</h3><ol>${s.how.map(x => `<li>${esc(x)}</li>`).join('')}</ol><p class="note">${esc(s.care)}</p>${s.shop ? `<h3>쓰는 부품과 구매처</h3>${cards(s.shop)}` : ''}`;
   function spotAt(o, p) { const q = o.g.worldToLocal(p.clone()), x = q.x, y = -q.z; if (Math.abs(q.y) > D.thick * 1.6) return null; let best = null, far = 1e9; const near = (s, a, b) => { const d = Math.hypot(a - x, b - y); if (d < s.r && d < far) { far = d; best = { s, x: a, y: b }; } };
-    for (const s of SPOTS) { if (s.layer !== '*' && s.layer !== o.L.id) continue; if (s.holes) for (const h of D.holes) near(s, h[0], h[1]); else if (s.via) { if (!best && B[o.L.board]) for (const h of B[o.L.board].drills) if (h[2] < .6) near(s, h[0], h[1]); } else near(s, s.x, s.y); } return best; }
-  function pickSpot(o, s, x = s.x ?? D.holes[2][0], y = s.y ?? D.holes[2][1]) { if (focus !== o || mode !== 'bare') pick(o); sel = null; mark(); piece = s; back = 'layers'; glow = new THREE.Mesh(new THREE.TorusGeometry(Math.min(s.r, 3.6) + .3, .28, 8, 40), new THREE.MeshBasicMaterial({ color: 0xe0004d })); glow.rotation.x = Math.PI / 2; glow.position.set(x, .3, -y); o.g.add(glow); dirty = true; show('layers'); }
+    for (const s of SPOTS) { if (s.layer !== '*' && s.layer !== o.L.id) continue; if (s.holes) for (const h of D.holes) near(s, h[0], h[1]); else if (s.slots) for (const [A] of SLOT.at) near(s, ...slotAt(A, D.radius - 3, 0)); else if (s.via) { if (!best && B[o.L.board]) for (const h of B[o.L.board].drills) if (h[2] < .6) near(s, h[0], h[1]); } else near(s, s.x, s.y); } return best; }
+  function pickSpot(o, s, x = s.x ?? (s.slots ? slotAt(SLOT.at[0][0], D.radius - 3, 0)[0] : D.holes[2][0]), y = s.y ?? (s.slots ? slotAt(SLOT.at[0][0], D.radius - 3, 0)[1] : D.holes[2][1])) { if (focus !== o || mode !== 'bare') pick(o); sel = null; mark(); piece = s; back = 'layers'; glow = new THREE.Mesh(new THREE.TorusGeometry(Math.min(s.r, 3.6) + .3, .28, 8, 40), new THREE.MeshBasicMaterial({ color: 0xe0004d })); glow.rotation.x = Math.PI / 2; glow.position.set(x, .3, -y); o.g.add(glow); dirty = true; show('layers'); }
   let pinNo = 0; const pieceView = k => typeof k === 'object' ? spotView(k) : `<button class="act" data-back="piece">뒤로</button><h2>${esc(SHOP[k].name)}</h2>${k === 'header' && pinNo ? `<p class="note"><strong>누른 핀: ${pinNo}번</strong><br>${esc(signal(pinNo))}</p>` : ''}${cards([k], 1)}${k === 'header' ? `<h3>40핀 배정</h3><dl>${D.bus.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl><p class="dim">나머지 핀은 예약입니다. 홀수 번호가 위쪽(+Y) 줄, 짝수 번호가 아래쪽 줄입니다.</p>` : ''}${/^pillar11|^nut/.test(k) ? `<h3>기둥이 지나는 구멍</h3><p>${esc(SPOTS.find(s => s.holes).why)}</p>` : ''}`;
   function pickPiece(k, o, pin = 0) { pinNo = pin; item = null; sel = null; mark(); piece = k; if (o) { glow = new THREE.BoxHelper(o, 0xe0004d); scene.add(glow); dirty = true; } applyDemo(); show('layers'); }
   const badge = s => `<span class="tag ${s}">${STATE[s]}</span>`, stateOf = o => o.real ? 'done' : 'plan';
@@ -318,7 +330,7 @@
       ${[...layers].reverse().map(o => `<button class="row" data-l="${o.i}"><strong>${esc(o.L.name)}</strong>${badge(stateOf(o))}<small>${esc(o.L.sum)}</small></button>`).join('')}
       <button class="row" data-t="power"><strong>배터리</strong>${badge('plan')}<small>${esc(bat.name)}, 전원층에 XT30으로 연결</small></button>
       <h3>층을 잇는 부품</h3>${['pillar11', 'pillar30', 'nut', 'bolt', 'header'].map(k => `<button class="row" data-k="${k}"><strong>${esc(SHOP[k].name)}</strong><small>${esc(SHOP[k].what)}</small></button>`).join('')}
-      <h3>공통 규격</h3><dl><dt>기판</dt><dd>지름 ${D.radius * 2} mm, 두께 ${D.thick} mm, 2층</dd><dt>층간 간격</dt><dd>약 ${D.gap} mm</dd><dt>구멍</dt><dd>M3 네 개, 중심에서 36 mm</dd><dt>부품 높이</dt><dd>${D.maxHeight} mm까지</dd></dl>
+      <h3>공통 규격</h3><dl><dt>기판</dt><dd>지름 ${D.radius * 2} mm, 두께 ${D.thick} mm, 2층</dd><dt>층간 간격</dt><dd>약 ${D.gap} mm</dd><dt>구멍</dt><dd>M3 네 개, 중심에서 36 mm</dd><dt>선 홈</dt><dd>${SLOT.at.map(q => q[0] + '°').join(', ')}에 폭 ${SLOT.w} mm, 깊이 ${SLOT.d} mm</dd><dt>부품 높이</dt><dd>${D.maxHeight} mm까지</dd></dl>
       <p class="dim">점화층 두 개는 담당자에게 정보를 받은 뒤 추가합니다. 기준일 ${D.updated}.</p>`,
     conn: () => `<h2>기판 밖으로 나가는 선</h2><p>누르면 선이 어디서 어디로 가는지 3D로 보여 줍니다.</p>
       ${M.items.map((q, i) => q.wires ? `<button class="row" data-i="${i}"><strong>${esc(q.name)}</strong><small>${esc(q.wires.map(w => w[2]).join(', '))}</small><small>${esc(q.wires[0][1].replace(/-1$/, ''))}에서 시작</small></button>` : '').join('')}
@@ -351,7 +363,7 @@
     if (t === 'l') { const o = layers.find(q => q.L.id === k); return o && { name: o.L.name, state: STATE[stateOf(o)], sum: o.L.sum, parts: o.L.parts.map(p => `p:${k}/${p.ref} ${p.name}`) }; } return null; }
   function go(id) { const t = id.slice(0, 1), k = id.slice(2); if (!detail(id)) return false; if (t === 'k') { back = 'layers'; if (mode !== 'bare' || focus) pick(null); let m = null; const f = q => { if (q.userData.key === k) m ||= q; }; layers.forEach(o => o.hard.traverse(f)); rods.traverse(f); pickPiece(k, m); } else if (t === 's') { const s = SPOTS.find(q => q.id === k); pickSpot(s.layer === '*' ? focus || layers.find(o => o.L.id === 'control') : layers.find(o => o.L.id === s.layer), s); } else if (t === 'p') { const q = partOf(k); pick(q.o, q.p); } else if (t === 'i') pickItem(itemOf(k)); else pick(layers.find(o => o.L.id === k)); return true; }
   function nowOn() { const id = piece ? (typeof piece === 'object' ? 's:' + piece.id : 'k:' + piece) : sel ? `p:${focus.L.id}/${sel.ref}` : item ? 'i:' + item.id : focus ? 'l:' + focus.L.id : null; return id && { id, name: detail(id).name }; }
-  const brief = () => JSON.stringify({ 층_위에서부터: [...layers].reverse().map(o => ({ id: 'l:' + o.L.id, name: o.L.name, state: STATE[stateOf(o)], sum: o.L.sum, parts: o.L.parts.map(p => `p:${o.L.id}/${p.ref} ${p.name}`) })), 동체_장착: M.items.map(q => `i:${q.id} ${q.name}: ${q.note}`), 구멍과_단자: SPOTS.map(s => `s:${s.id} ${s.name}`), 구매부품: Object.entries(SHOP).map(([k, p]) => `k:${k} ${p.name} (${SOLDER[p.solder]})`), 버스40핀: D.bus, 배터리: D.battery, 규격: { 기판지름_mm: D.radius * 2, 층간격_mm: D.gap, 부품높이한계_mm: D.maxHeight, 동체안지름_가정_mm: M.inner }, 무선_팀계획서: '922.1 MHz, 대역폭 125 kHz, SF7, 모듈 출력 8 dBm, 안테나 이득을 더한 EIRP 10 dBm 이하, 안테나 케이블 15 cm 이내, 안테나 없이 송신 금지, 안테나 자리 1순위는 비전도성 노즈콘 안', 정할것: D.todo });
+  const brief = () => JSON.stringify({ 층_위에서부터: [...layers].reverse().map(o => ({ id: 'l:' + o.L.id, name: o.L.name, state: STATE[stateOf(o)], sum: o.L.sum, parts: o.L.parts.map(p => `p:${o.L.id}/${p.ref} ${p.name}`) })), 동체_장착: M.items.map(q => `i:${q.id} ${q.name}: ${q.note}`), 구멍과_단자: SPOTS.map(s => `s:${s.id} ${s.name}`), 구매부품: Object.entries(SHOP).map(([k, p]) => `k:${k} ${p.name} (${SOLDER[p.solder]})`), 버스40핀: D.bus, 배터리: D.battery, 규격: { 기판지름_mm: D.radius * 2, 층간격_mm: D.gap, 부품높이한계_mm: D.maxHeight, 선홈: D.slots, 동체안지름_가정_mm: M.inner }, 무선_팀계획서: '922.1 MHz, 대역폭 125 kHz, SF7, 모듈 출력 8 dBm, 안테나 이득을 더한 EIRP 10 dBm 이하, 안테나 케이블 15 cm 이내, 안테나 없이 송신 금지, 안테나 자리 1순위는 비전도성 노즈콘 안', 정할것: D.todo, 지상국과_통신: window.GROUND && JSON.parse(JSON.stringify(window.GROUND.brief()).replace(/"[a-z]:\w+ /g, '"')), 다른_화면: '지상국 3D와 조립 순서, 케이스 치수는 위쪽의 지상국과 통신 버튼을 누르면 나온다' });
 
   function show(t = tab) {
     tab = t; for (const b of $('tabs').children) b.setAttribute('aria-selected', b.dataset.t === t);
@@ -368,7 +380,7 @@
     if (d.s) pickSpot(focus, SPOTS[d.s]); else if (d.k) { const from = tab; pickPiece(d.k); back = from; } else if (d.back === 'piece') { piece = null; mark(); show(back); } else if (d.i) pickItem(M.items[d.i]); else if (d.demo) { demo[d.demo] = demo[d.demo] ? 0 : 1; if (still) { Object.assign(now, demo); applyDemo(); } show('mount'); dirty = true; } else if (d.back === 'mount') { setMode(mode); show('mount'); } else if (d.m) { setMode(d.m, !!item); show('mount'); } else if (d.l) pick(layers[d.l]); else if (d.t) { piece = null; show(d.t); } else if (d.p) pick(focus, focus.L.parts[d.p]);
     else if (d.back === 'all') pick(null); else if (d.back) pick(focus);
     else if (d.c) { const c = D.connectors[d.c], o = layers.find(q => q.L.id === c.layer); pick(o, c.ref ? o.L.parts.find(p => p.ref === c.ref) : null); }
-    else if (b.id === 'gput') $('gfile').click(); else if (b.id === 'gdel') { const o = focus; o.note = null; setBoard(o, B[o.L.board] || planBoard(o.L), !B[o.L.board]); show(); }
+    else if (b.id === 'gput') $('gfile').click(); else if (b.id === 'gdel') { const o = focus; o.note = null; setBoard(o, B[o.L.board] ? B[o.L.board] : planBoard(o.L), !B[o.L.board]); show(); }
   };
 
   // ---------- 거버 ----------
@@ -409,6 +421,6 @@
     orbit.update(); if (!dirty) return; dirty = false; gl.render(scene, cam); if (tags.length) putTags();
   }
   applyDemo(); place(); makeTags(); show(); tick();
-  document.fonts?.ready.then(() => { for (const o of layers) if (!o.note) setBoard(o, B[o.L.board] || planBoard(o.L), !B[o.L.board]); makeTags(); });
+  document.fonts?.ready.then(() => { for (const o of layers) if (!o.note) setBoard(o, B[o.L.board] ? B[o.L.board] : planBoard(o.L), !B[o.L.board]); makeTags(); });
   window.viewer = { detail, go, now: nowOn, brief, pickSpot, SPOTS, pickPiece, SHOP, cam, setMode, pickItem, M, demo, spots, polar, HULL, layers, useGerber, pick, look, D };
 }

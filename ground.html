@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>ANAM8 지상국과 통신</title>
+<meta name="claude:search" content="ANAM8 로켓 지상국 기판과 케이스, 지향성 안테나를 3D로 돌려 보고 통신 규칙과 조립 순서, 부품 구매처를 확인하는 페이지.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<main>
+  <section id="view" aria-label="3D 보기">
+    <canvas id="gl" tabindex="0" aria-label="지상국 3D 모형"></canvas>
+    <div id="labels"></div>
+    <p id="concept">기판은 실제 설계, 케이스와 손잡이는 제안입니다.</p>
+    <header><p id="site"><a href="index.html">에비오닉스</a><a href="ground.html" aria-current="page">지상국과 통신</a></p><h1>ANAM8 지상국</h1><p id="sub">3D 모형을 불러오는 중입니다.</p></header>
+    
+    <div id="bar">
+      <div class="btns" id="modes"><button id="m-bare" aria-pressed="true">모형만</button><button id="m-see" aria-pressed="false">케이스 투시</button><button id="m-out" aria-pressed="false">바깥 모습</button><button id="m-rig" aria-pressed="false">들고 쓰는 모습</button></div>
+      <div class="btns"><button id="v-iso">비스듬히</button><button id="v-top">위</button><button id="v-side">옆</button><button id="v-back">반대쪽</button><button id="v-bottom">아래</button></div>
+      <div class="btns"><button id="t-parts" aria-pressed="true">부품</button><button id="t-cable" aria-pressed="true">케이블</button><button id="t-label" aria-pressed="true">이름</button></div>
+    </div>
+  </section>
+  <aside>
+    <nav role="tablist" id="tabs"><button role="tab" data-t="start" id="tab-start">조립</button><button role="tab" data-t="parts" id="tab-parts">부품</button><button role="tab" data-t="ant" id="tab-ant">안테나</button><button role="tab" data-t="case" id="tab-case">케이스</button><button role="tab" data-t="rule" id="tab-rule">규칙</button><button role="tab" data-t="plan" id="tab-plan">계획</button><button role="tab" data-t="todo" id="tab-todo">정할 것</button></nav>
+    <div id="panel" role="tabpanel"></div>
+    <section id="ask" aria-label="Claude에게 물어보기">
+      <div id="chat" aria-live="polite" hidden></div>
+      <p id="askwait" class="dim" hidden>Claude를 연결하는 중입니다.</p>
+      <form id="askform" hidden>
+        <p id="about" class="dim"></p>
+        <div id="hints"><button type="button">이건 왜 필요해?</button><button type="button">어떻게 연결해?</button><button type="button">대체품은?</button></div>
+        <div id="askrow"><textarea id="q" rows="2" aria-label="질문" placeholder="Claude에게 물어보세요"></textarea><button id="send" class="act main">물어보기</button></div>
+        <div id="askopt"><label id="webbox" hidden><input type="checkbox" id="web"> 인터넷도 찾아보기</label><button type="button" id="clear" hidden>대화 지우기</button></div>
+      </form>
+      <div id="askoff" hidden><p>궁금한 것은 Claude에게 바로 물어볼 수 있습니다. 질문창은 Claude 로그인이 필요해서 따로 열립니다.</p><a id="home" class="act main" target="_blank" rel="noopener">Claude에게 물어보기</a><button type="button" class="act" id="copy">설계 내용 복사</button></div>
+    </section>
+  </aside>
+</main>
+<script src="lib/three.min.js"></script><script src="lib/OrbitControls.js"></script>
+<script src="data/shop.js"></script><script src="data/ground.js"></script><script src="data/board-ground.js"></script>
+<script src="kit.js"></script><script src="ground.js"></script><script src="ask.js"></script>
+</body></html>
