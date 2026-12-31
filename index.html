@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>ANAM8 에비오닉스 3D</title>
+<meta name="claude:search" content="로켓 에비오닉스 보드 스택을 3D로 돌려 보는 페이지. 층을 벌리고, 한 층만 보고, 부품을 눌러 커넥터와 배터리와 실장 방식을 확인하고, 거버 zip을 넣어 실제 기판으로 바꿔 본다. 밝은 회색 배경의 PCB 3D 뷰어.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<main>
+  <section id="view" aria-label="3D 보기">
+    <canvas id="gl" tabindex="0" aria-label="에비오닉스 스택 3D 모형"></canvas>
+    <div id="labels"></div>
+    <header><h1>ANAM8 에비오닉스</h1><p id="sub">3D 모형을 불러오는 중입니다.</p></header>
+    <div id="key"><span><i class="real"></i>설계된 기판</span><span><i class="plan"></i>가안</span></div>
+    <div id="bar">
+      <label for="spread">층 벌리기<input id="spread" type="range" min="0" max="100" value="45"></label>
+      <div class="btns"><button id="v-iso">비스듬히</button><button id="v-top">위</button><button id="v-side">옆</button><button id="v-bottom">아래</button></div>
+      <div class="btns"><button id="t-parts" aria-pressed="true">부품</button><button id="t-cable" aria-pressed="true">케이블</button><button id="t-label" aria-pressed="true">이름</button><button id="t-ign" aria-pressed="false">점화층 자리</button></div>
+    </div>
+  </section>
+  <aside>
+    <nav role="tablist" id="tabs">
+      <button role="tab" data-t="layers" id="tab-layers">층</button><button role="tab" data-t="conn" id="tab-conn">커넥터</button>
+      <button role="tab" data-t="power" id="tab-power">배터리·전원</button><button role="tab" data-t="todo" id="tab-todo">정할 것</button>
+    </nav>
+    <div id="panel" role="tabpanel"></div>
+  </aside>
+</main>
+<input type="file" id="gfile" accept=".zip" hidden>
+<script src="lib/three.min.js"></script><script src="lib/OrbitControls.js"></script>
+<script src="gerber.js"></script><script src="data/avionics.js"></script><script src="data/board-control.js"></script>
+<script src="app.js"></script>
+</body></html>
