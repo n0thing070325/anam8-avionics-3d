@@ -321,8 +321,8 @@
       <h3>조립 순서</h3><ol>${M.steps.map(t => `<li>${esc(t)}</li>`).join('')}</ol>
       <p class="note">구멍과 포드의 크기, 위치는 모두 제안입니다. 탄소섬유는 전기가 통하므로 기판과 배선이 동체 안쪽에 닿지 않게 절연해야 합니다.</p>`,
     buy: () => `<h2>사야 할 부품</h2><p>${D.buyDate}에 디바이스마트에서 확인한 가격입니다. 개당, 부가세 별도입니다. 주문 전에 다시 확인하세요.</p>
-      ${D.buy.map(([t, L]) => `<h3>${esc(t)}</h3>${L.map(([n, q, p, u, s, c]) => `<div class="row buy"><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a><small>${esc(q)} 필요 · ${esc(p)}</small><small><b>${s === 'ok' ? '규격 확인' : '더 확인할 것'}</b> ${esc(c)}</small></div>`).join('')}`).join('')}
-      <p class="note">전원 선택 회로, 퓨즈, 3.3V와 5V 컨버터는 전원층 회로를 설계하면서 정합니다.</p>`,
+      ${D.buy.map(([t, L]) => `<h3>${esc(t)}</h3>${L.map(([n, q, p, u, s, c, w, d]) => `<div class="row buy"><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a><small><b>${esc(w)}</b></small><small>${esc(q)} 필요 · ${esc(p)}${d ? ` · <a href="${esc(d)}" target="_blank" rel="noopener">데이터시트</a>` : ''}</small><small><b>${s === 'ok' ? '규격 확인' : '더 확인할 것'}</b> ${esc(c)}</small></div>`).join('')}`).join('')}
+      <p><a href="https://github.com/n0thing070325/anam8-avionics-3d#부품과-구매처" target="_blank" rel="noopener">제어층 칩까지 모두 적은 표 (GitHub)</a></p><p class="note">전원 선택 회로, 퓨즈, 3.3V와 5V 컨버터는 전원층 회로를 설계하면서 정합니다.</p>`,
     todo: () => `<h2>아직 정할 것 ${D.todo.length}가지</h2><p>3D에는 제안한 값으로 그려 두었습니다. 정해지면 data/avionics.js를 고칩니다.</p>${D.todo.map(([a, b]) => `<div class="row" style="cursor:default"><strong>${esc(a)}</strong><small>${esc(b)}</small></div>`).join('')}`
   };
   function show(t = tab) {
