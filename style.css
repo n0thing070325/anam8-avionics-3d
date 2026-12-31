@@ -47,6 +47,6 @@ dt{color:var(--dim)}dd{margin:0}
 @media(max-width:900px){
  main{display:block;height:auto}html,body{height:auto}
  #view{height:min(74vh,680px);min-height:480px}aside{border:0;border-top:1px solid var(--line)}#panel{overflow:visible}
- header{left:16px;top:14px;right:16px}h1{font-size:26px}header p{font-size:14px;max-width:30ch}#key{right:16px;top:16px;font-size:13px}
- #bar{left:16px;right:16px;bottom:12px;gap:6px 10px}.btns button{padding:0 10px;font-size:14px}#labels b{font-size:13px;padding:1px 5px}}
+ header{left:16px;top:14px;right:16px}h1{font-size:26px}header p{font-size:14px;max-width:24ch}#key{right:16px;top:16px;font-size:13px}
+ #bar{left:0;right:0;padding:4px 16px;bottom:8px;gap:10px;flex-wrap:nowrap;overflow-x:auto}#bar>*{flex:none}.btns button{padding:0 10px;font-size:14px}#labels b{font-size:13px;padding:1px 5px}}
 @media(max-width:420px){.btns button{padding:0 8px}nav button{padding:0 6px;font-size:14px}}
