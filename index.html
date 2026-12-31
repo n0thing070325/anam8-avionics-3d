@@ -23,13 +23,24 @@
   <aside>
     <nav role="tablist" id="tabs">
       <button role="tab" data-t="layers" id="tab-layers">층</button><button role="tab" data-t="conn" id="tab-conn">연결</button>
-      <button role="tab" data-t="power" id="tab-power">배터리</button><button role="tab" data-t="mount" id="tab-mount">장착</button><button role="tab" data-t="buy" id="tab-buy">구매</button><button role="tab" data-t="todo" id="tab-todo">정할 것</button>
+      <button role="tab" data-t="power" id="tab-power">배터리</button><button role="tab" data-t="mount" id="tab-mount">장착</button><button role="tab" data-t="buy" id="tab-buy">부품</button><button role="tab" data-t="todo" id="tab-todo">정할 것</button>
     </nav>
     <div id="panel" role="tabpanel"></div>
+    <section id="ask" aria-label="Claude에게 물어보기">
+      <div id="chat" aria-live="polite" hidden></div>
+      <p id="askwait" class="dim" hidden>Claude를 연결하는 중입니다.</p>
+      <form id="askform" hidden>
+        <p id="about" class="dim"></p>
+        <div id="hints"><button type="button">이건 왜 필요해?</button><button type="button">어떻게 연결해?</button><button type="button">대체품은?</button></div>
+        <div id="askrow"><textarea id="q" rows="2" aria-label="질문" placeholder="Claude에게 물어보세요"></textarea><button id="send" class="act main">물어보기</button></div>
+        <div id="askopt"><label id="webbox" hidden><input type="checkbox" id="web"> 인터넷도 찾아보기</label><button type="button" id="clear" hidden>대화 지우기</button></div>
+      </form>
+      <div id="askoff" hidden><p>궁금한 것은 Claude에게 바로 물어볼 수 있습니다. 질문창은 Claude 로그인이 필요해서 따로 열립니다.</p><a id="home" class="act main" target="_blank" rel="noopener">Claude에게 물어보기</a><button type="button" class="act" id="copy">설계 내용 복사</button></div>
+    </section>
   </aside>
 </main>
 <input type="file" id="gfile" accept=".zip" hidden>
 <script src="lib/three.min.js"></script><script src="lib/OrbitControls.js"></script>
-<script src="gerber.js"></script><script src="data/avionics.js"></script><script src="data/board-control.js"></script>
-<script src="app.js"></script>
+<script src="gerber.js"></script><script src="data/shop.js"></script><script src="data/spots.js"></script><script src="data/avionics.js"></script><script src="data/board-control.js"></script>
+<script src="app.js"></script><script src="ask.js"></script>
 </body></html>

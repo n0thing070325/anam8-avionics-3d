@@ -121,7 +121,7 @@
     const f = new THREE.Group(), a = q.angle * Math.PI / 180, bx = (w, h, d, x, y, z, m) => mesh(new THREE.BoxGeometry(w, h, d), m, x, y, z, f); f.position.set(Math.cos(a) * SKIN, q.dy, -Math.sin(a) * SKIN); f.rotation.y = a + Math.PI / 2; f.userData.item = q; g.add(f); let tip = 0;
     if (q.inside === 'led') { bx(10.2, 57, 1.6, 0, 0, 5.6, mat(0x17181a)); for (let k = 0; k < 8; k++) if (k % 3 || k > 6) bx(5, 5, 1.4, 0, 24.9 - k * 7.1, 7.1, mat(0xf0f0ea)); LEDS.forEach(([y, c]) => { const m = new THREE.MeshStandardMaterial({ color: 0x2a2a2a, emissive: new THREE.Color(c).convertSRGBToLinear() }); lamps.push(m); bx(5, 5, 1.4, 0, y, 7.1, m); }); tip = -27; }
     if (q.inside === 'gps') { bx(22, 20, 1.2, 0, 0, 4.5, mat(0x1b3f6e)); bx(18, 18, 4.8, 0, 0, 7.5, mat(0xe4ddcb)); bx(12, 12, .1, 0, 0, 10, mat(0xc9cbcd, .4, .4)); tip = -9; }
-    if (q.inside === 'whip') { mesh(new THREE.CylinderGeometry(1.1, 1.1, 82, 12), mat(0x222226), 0, 4, 6, f); tip = 0; }
+    if (q.inside === 'whip') { mesh(new THREE.CylinderGeometry(2.4, 2.4, 30, 16), mat(0x222226), 0, 1, 6, f); mesh(new THREE.CylinderGeometry(1.7, 1.7, 15, 16), mat(0x222226), 0, 23, 6, f); tip = -14; }
     if (q.inside === 'umb') {
       const b = -q.h / 2; bx(20.1, 6, 5, 0, b + 3, 7, mat(0x1c1c1e)); const plug = new THREE.Group(); f.add(plug); const px = (w, h, d, x, y, z, m) => mesh(new THREE.BoxGeometry(w, h, d), m, x, y, z, plug);
       px(20.1, 5, 5, 0, b - 2.7, 7, mat(0x1c1c1e)); px(17, 11, 7, 0, b - 10.6, 7, mat(0xe07b1a)); for (const u of [-8.4, 8.4]) px(2.6, .3, 3.4, u, b - .1, 7, mat(...TIN)); for (let k = 0; k < 5; k++) px(1, 1.4, 1, (k - 2) * 2.54, b + .3, 7, mat(...GOLD));
@@ -140,12 +140,12 @@
   const layers = D.layers.map((L, i) => {
     const g = new THREE.Group(), parts = new THREE.Group(), cables = new THREE.Group(), hard = new THREE.Group(); stack.add(g); g.userData.layer = L;
     // 적층 헤더: 소켓은 아랫면, 핀은 윗면으로 나온다
-    box(hard, 50.8, 8.5, 5.08, 0, -D.thick - 8.5, 0, BLACK); pins(hard, BUS, .64, 10, 0 - D.thick, GOLD);
-    if (i < N - 1) for (const [x, y] of D.holes) cyl(hard, 2.75, D.gap, x, 0, y, [0xd3b064, .5, .4], 6);
-    else for (const [x, y] of D.holes) { cyl(hard, 2.75, 2.2, x, 0, y, [0x9b9da0, .5, .4], 20); cyl(hard, 1.3, .1, x, 2.2, y, BLACK, 6); }
+    box(hard, 50.8, 8.5, 5.08, 0, -D.thick - 8.5, 0, BLACK).userData.key = 'header'; { const n = hard.children.length; pins(hard, BUS, .64, 10, 0 - D.thick, GOLD); for (const m of hard.children.slice(n)) m.userData.key = 'header'; }
+    if (i < N - 1) for (const [x, y] of D.holes) cyl(hard, 2.89, D.gap, x, 0, y, [0xd3b064, .5, .4], 6).userData.key = 'pillar11';
+    else for (const [x, y] of D.holes) { cyl(hard, 3.1, 4, x, 0, y, [0x9b9da0, .5, .4], 6).userData.key = 'nut'; cyl(hard, 1.5, .4, x, 4, y, [0xd3b064, .5, .4], 16).userData.key = 'nut'; }
     for (const p of L.parts) {
       parts.add(part(p));
-      if (p.cable === 'antenna') { const [ax, ay] = [p.x + 4.4, p.y - p.d / 2 + 1.5]; wire([[ax, 2.4, -ay], [ax - 1, 6, -ay + 5], [ax - 7, 5, 40], polar(246, D.mount.inner / 2 - 1, 0, 4), polar(246, D.mount.inner / 2 + D.mount.wall + 6, 0, 1)], .7, 0x2a2a2c, cables); }
+      if (p.cable === 'antenna') { const [ax, ay] = [p.x + 4.4, p.y - p.d / 2 + 1.5]; wire([[ax, 2.4, -ay], [ax - 1, 6, -ay + 5], [ax - 7, 5, 40], polar(246, D.mount.inner / 2 - 1, 0, 4), polar(246, D.mount.inner / 2 + D.mount.wall + 5, 0, 8), polar(246, D.mount.inner / 2 + D.mount.wall + 6, 0, 25)], .7, 0x2a2a2c, cables); }
       if (p.cable === 'pod') { const n = p.pins, a = p.rot * Math.PI / 180, col = [0xb3262b, 0x222222, 0xd9d9d2, 0x3a6db5]; for (let k = 0; k < n; k++) { const u = (k - (n - 1) / 2) * 1.6, q = r => { const [x, y] = outward(p, r); return [x + u * Math.cos(a), p.h / 2 - (r > 10 ? 1.5 : 0), -(y + u * Math.sin(a))]; }; wire([q(5), q(10), q(18), q(26)], .55, col[k], cables); } }
     }
     g.add(parts, cables, hard);
@@ -213,7 +213,7 @@
   let item = null; const demo = { switch: 1, umb: 0, sd: 0, usb: 0 }, now = { ...demo };
   function applyDemo() { for (const k in now) moves[k]?.(now[k]); for (const m of lamps) m.emissiveIntensity = now.switch > .5 ? 1 : 0; if (driver) driver.visible = item?.id === 'switch' || now.switch < .9; dirty = true; }
   function pickItem(q) {
-    item = q; if (mode === 'bare') setMode('see', 1); if (focus) { focus = sel = null; mark(); place(); } applyDemo(); makeTags(); show('mount'); shown = goal(); place();
+    item = q; piece = null; mark(); if (mode === 'bare') setMode('see', 1); if (focus) { focus = sel = null; mark(); place(); } applyDemo(); makeTags(); show('mount'); shown = goal(); place();
     const y = q.level ? D.layers.findIndex(l => l.id === q.level) * PITCH + q.dy : bayLo, a = (q.angle + (q.kind === 'pod' ? 38 : 16)) * Math.PI / 180, big = Math.max(74, (q.h || 0) * 1.25) + (q.id === 'switch' ? 50 : 0) + (q.id === 'umb' ? 40 : 0), dist = big / Math.tan(cam.fov * Math.PI / 360) / 1.1 / Math.min(1, cam.aspect * .95) + 40, c = new THREE.Vector3(Math.cos(q.angle * Math.PI / 180) * 30, y - (q.id === 'umb' ? 16 : 0), -Math.sin(q.angle * Math.PI / 180) * 30);
     fly(c.clone().add(new THREE.Vector3(Math.cos(a) * dist, dist * .22, -Math.sin(a) * dist)), c);
   }
@@ -236,7 +236,7 @@
     for (const g of [link, rods]) { g.traverse(m => m.geometry?.dispose()); g.clear(); }
     const p = layers[0].L.parts.find(q => q.cable === 'battery');
     if (p && !focus) { const a = p.rot * Math.PI / 180; [0xc02428, 0x1c1c1e].forEach((c, k) => { const u = (k - .5) * 5, f = r => { const [x, y] = outward(p, r); return [x + u * Math.cos(a), -(y + u * Math.sin(a))]; }, [x1, z1] = f(16), [x2, z2] = f(23), top = p.h / 2; wire([[x1, top, z1], [x2, top - 4, z2], [x2, (by + top) / 2, z2], [-bat.w / 2 - 7, by + bat.h / 2 + 3, 12 + k * 4], [-bat.w / 2 + 1, by + bat.h / 2, 4 + k * 4]], 1, c, link); }); const [px, py] = outward(p, 12), plug = new THREE.Group(); box(plug, p.w - 1, p.h - .4, 11, 0, .2, 0, [0xe0a90c, 0, .55]); plug.position.set(px, 0, -py); plug.rotation.y = a; link.add(plug); }
-    if (!focus) for (const [x, y] of D.holes) cyl(rods, 1.5, -D.thick - by, x, by, y, [0xa9abad, .5, .4], 12);
+    if (!focus) for (const [x, y] of D.holes) { cyl(rods, 2.89, -D.thick - by, x, by, y, [0xd3b064, .5, .4], 6).userData.key = 'pillar30'; cyl(rods, 2.75, 3, x, by - 5, y, [0x9b9da0, .5, .4], 20).userData.key = 'bolt'; }
     dirty = true;
   }
   const ease = { on: 0 };
@@ -273,13 +273,27 @@
   }
 
   // ---------- 오른쪽 판 ----------
-  let tab = 'layers', sel = null;
+  let tab = 'layers', sel = null, piece = null;
+  const SHOP = window.SHOP, SOLDER = { jlc: 'JLCPCB에서 납땜돼 올 예정', hand: '사서 직접 납땜', plug: '사서 꽂거나 끼움', bolt: '사서 나사로 조립' };
+  const out = (u, text, main) => `<a class="act${main ? ' main' : ''}" href="${esc(u)}" target="_blank" rel="noopener">${esc(text)}</a>`;
+  const card = (k, title = 1) => { const p = SHOP[k]; return `<section class="card">${title ? `<h3>${esc(p.name)}</h3>` : ''}<p>${esc(p.what)}</p><p><span class="tag ${p.solder}">${SOLDER[p.solder]}</span></p>
+      ${p.solder === 'jlc' ? '<p class="dim">EasyEDA로 기판을 주문할 때 JLCPCB에 조립까지 맡길 예정입니다. 조립을 못 맡기게 되면 아래에서 사서 직접 납땜합니다.</p>' : ''}
+      <p>${out(p.url, p.solder === 'jlc' ? '직접 구매하기' : '구매하기', 1)}${p.doc ? out(p.doc, /pololu/.test(p.doc) ? '제조사 규격' : '데이터시트 PDF') : ''}</p>
+      <dl><dt>파는 곳</dt><dd>${esc(p.where)}${p.alt ? `, <a href="${esc(p.alt[1])}" target="_blank" rel="noopener">${esc(p.alt[0])}</a>` : ''}</dd><dt>가격</dt><dd>${esc(p.price)}</dd><dt>재고</dt><dd>${esc(p.stock)}</dd><dt>필요</dt><dd>${esc(p.qty)}</dd><dt>쓰는 곳</dt><dd>${esc(p.use)}</dd><dt>${p.ok ? '규격 확인' : '더 확인할 것'}</dt><dd>${esc(p.check)}</dd></dl>${p.how ? `<h3>역할과 쓰는 방법</h3><ol>${p.how.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : ''}</section>`; };
+  const cards = (L, solo) => L.map((k, i) => card(k, !(solo && !i))).join('') + `<p class="dim">가격과 재고는 ${window.SHOP_DATE}에 확인했습니다. 개당, 부가세 별도입니다.</p>`;
+  const SPOTS = window.SPOTS, signal = n => { for (const [a, b] of D.bus) { const L = a.split(', '), i = L.indexOf(String(n)); if (i >= 0) { const s = b.split(', '); return s.length === L.length ? s[i] : b; } } return '예약 (비워 둡니다)'; };
+  const spotView = s => `<button class="act" data-back="piece">뒤로</button><h2>${esc(s.name)}</h2><h3>왜 있나</h3><p>${esc(s.why)}</p><h3>어떻게 쓰나</h3><ol>${s.how.map(x => `<li>${esc(x)}</li>`).join('')}</ol><p class="note">${esc(s.care)}</p>${s.shop ? `<h3>쓰는 부품과 구매처</h3>${cards(s.shop)}` : ''}`;
+  function spotAt(o, p) { const q = o.g.worldToLocal(p.clone()), x = q.x, y = -q.z; if (Math.abs(q.y) > D.thick * 1.6) return null; let best = null, far = 1e9; const near = (s, a, b) => { const d = Math.hypot(a - x, b - y); if (d < s.r && d < far) { far = d; best = { s, x: a, y: b }; } };
+    for (const s of SPOTS) { if (s.layer !== '*' && s.layer !== o.L.id) continue; if (s.holes) for (const h of D.holes) near(s, h[0], h[1]); else if (s.via) { if (!best && B[o.L.board]) for (const h of B[o.L.board].drills) if (h[2] < .6) near(s, h[0], h[1]); } else near(s, s.x, s.y); } return best; }
+  function pickSpot(o, s, x = s.x ?? D.holes[2][0], y = s.y ?? D.holes[2][1]) { if (focus !== o || mode !== 'bare') pick(o); sel = null; mark(); piece = s; back = 'layers'; glow = new THREE.Mesh(new THREE.TorusGeometry(Math.min(s.r, 3.6) + .3, .28, 8, 40), new THREE.MeshBasicMaterial({ color: 0xe0004d })); glow.rotation.x = Math.PI / 2; glow.position.set(x, .3, -y); o.g.add(glow); dirty = true; show('layers'); }
+  let pinNo = 0; const pieceView = k => typeof k === 'object' ? spotView(k) : `<button class="act" data-back="piece">뒤로</button><h2>${esc(SHOP[k].name)}</h2>${k === 'header' && pinNo ? `<p class="note"><strong>누른 핀: ${pinNo}번</strong><br>${esc(signal(pinNo))}</p>` : ''}${cards([k], 1)}${k === 'header' ? `<h3>40핀 배정</h3><dl>${D.bus.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl><p class="dim">나머지 핀은 예약입니다. 홀수 번호가 위쪽(+Y) 줄, 짝수 번호가 아래쪽 줄입니다.</p>` : ''}${/^pillar11|^nut/.test(k) ? `<h3>기둥이 지나는 구멍</h3><p>${esc(SPOTS.find(s => s.holes).why)}</p>` : ''}`;
+  function pickPiece(k, o, pin = 0) { pinNo = pin; item = null; sel = null; mark(); piece = k; if (o) { glow = new THREE.BoxHelper(o, 0xe0004d); scene.add(glow); dirty = true; } applyDemo(); show('layers'); }
   const badge = s => `<span class="tag ${s}">${STATE[s]}</span>`, stateOf = o => o.real ? 'done' : 'plan';
   const tall = L => Math.max(...L.parts.map(p => p.h + (p.lift || 0)));
   function partView(o, p) {
-    return `<button class="act" data-back="layer">${esc(o.L.name)}으로</button><h2>${esc(p.name)}</h2><p>${esc(p.note || '')}</p><dl>
+    return `<button class="act" data-back="layer">${esc(o.L.name)}으로</button><h2>${esc(p.name)}</h2>${p.shop ? cards(p.shop, 1) : `<p class="note">${p.mount === 'SMD' ? '제품이 아직 정해지지 않았습니다. 회로를 설계하면서 정하고, 구매처도 그때 넣습니다. JLCPCB에서 납땜돼 오게 할 예정입니다.' : '제품이 아직 정해지지 않았습니다.'}</p>`}<h3>설계 정보</h3><p>${esc(p.note || '')}</p><dl>
       <dt>기호</dt><dd>${esc(p.ref)}</dd><dt>상태</dt><dd>${badge(o.L.state)}</dd><dt>실장</dt><dd>${MOUNT[p.mount]}</dd>
-      <dt>납땜</dt><dd>${p.hand || p.mount !== 'SMD' ? '직접 납땜' : 'JLC 조립 대상'}</dd><dt>크기</dt><dd>${p.w} × ${p.d} × ${p.h} mm</dd>${p.lift ? `<dt>기판에서</dt><dd>핀헤더로 ${p.lift} mm 띄움</dd>` : ''}
+      <dt>납땜</dt><dd>${p.hand || p.mount !== 'SMD' ? '직접 납땜' : 'JLCPCB 조립 예정'}</dd><dt>크기</dt><dd>${p.w} × ${p.d} × ${p.h} mm</dd>${p.lift ? `<dt>기판에서</dt><dd>핀헤더로 ${p.lift} mm 띄움</dd>` : ''}
       <dt>위치</dt><dd>(${p.x}, ${p.y}) mm</dd>${p.code ? `<dt>JLC 번호</dt><dd>${esc(p.code)}</dd>` : ''}</dl>`;
   }
   function layerView(o) {
@@ -287,21 +301,23 @@
     return `<button class="act" data-back="all">전체 보기</button><h2>${esc(L.name)} ${badge(stateOf(o))}</h2><p>${esc(L.sum)}</p>
       <p><button class="act main" id="gput">거버 zip으로 보기</button>${o.note ? '<button class="act" id="gdel">원래대로</button>' : ''}</p>${o.note ? `<p class="note">${esc(o.note)}</p>` : ''}
       <p class="dim">가장 높은 부품 ${h} mm. 한계는 ${D.maxHeight} mm입니다.</p>
-      ${L.parts.map((p, i) => `<button class="row" data-p="${i}"><strong>${esc(p.ref)}</strong>${esc(p.name)}<small>${MOUNT[p.mount]}</small></button>`).join('')}`;
+      ${L.parts.map((p, i) => `<button class="row" data-p="${i}"><strong>${esc(p.ref)}</strong>${esc(p.name)}<small>${p.shop ? SOLDER[SHOP[p.shop[0]].solder] : '제품 미정'}</small></button>`).join('')}
+      <h3>구멍과 시험 단자</h3><p class="dim">기판에서 직접 눌러도 나옵니다.</p>${SPOTS.map((s, i) => s.layer === L.id || (s.layer === '*' && (!s.via || B[L.board])) ? `<button class="row" data-s="${i}"><strong>${esc(s.name)}</strong></button>` : '').join('')}`;
   }
   const COLOR = { red: '빨강', black: '검정', white: '흰색', blue: '파랑', gray: '검은 동축선' };
   const wires = q => q.wires.map(([c, a, s, b]) => `<div class="wire"><i style="background:#${INK[c].toString(16).padStart(6, '0')}"></i><span><strong>${esc(s)}</strong> ${COLOR[c]}</span><small>${esc(a)} → ${esc(b)}</small></div>`).join('');
   function itemView(q) {
     const k = q.id === 'led' ? 'switch' : q.id;
-    return `<button class="act" data-back="mount">장착 전체</button><h2>${esc(q.name)}</h2><p>${esc(q.note)}</p>
+    return `<button class="act" data-back="mount">장착 전체</button><h2>${esc(q.name)}</h2><p>${esc(q.note)}</p>${q.shop && q.kind === 'pod' ? `<p>${out(SHOP[q.shop[0]].url, '구매하기', 1)}${SHOP[q.shop[0]].doc ? out(SHOP[q.shop[0]].doc, '데이터시트 PDF') : ''}<br><small>${esc(SHOP[q.shop[0]].name)}, ${esc(SHOP[q.shop[0]].price)}. 자세한 내용은 아래에 있습니다.</small></p>` : ''}
       <p>${q.demo ? `<button class="act main" data-demo="${k}">${esc(q.demo[demo[k] ? 0 : 1])}</button>` : ''}<button class="act" data-m="${mode === 'see' ? 'out' : 'see'}">${mode === 'see' ? '바깥 모습' : '동체 투시'}</button></p>
       ${q.id === 'umb' ? `<p class="note">${demo.umb ? '빠진 상태입니다. UMB_DET는 HIGH이고 배터리로 동작합니다.' : '꽂힌 상태입니다. UMB_DET는 LOW이고 지상 5V로 동작합니다.'}</p>` : ''}
-      ${q.wires ? `<h3>선 연결</h3>${wires(q)}` : ''}<h3>사용 방법</h3><ol>${q.use.map(t => `<li>${esc(t)}</li>`).join('')}</ol><h3>설계과에 부탁할 것</h3><p>${esc(q.ask)}</p>`;
+      ${q.wires ? `<h3>선 연결</h3>${wires(q)}` : ''}<h3>사용 방법</h3><ol>${q.use.map(t => `<li>${esc(t)}</li>`).join('')}</ol><h3>설계과에 부탁할 것</h3><p>${esc(q.ask)}</p>${q.shop ? `<h3>쓰는 부품과 구매처</h3>${cards(q.shop)}` : ''}`;
   }
   const VIEW = {
-    layers: () => sel ? partView(focus, sel) : focus ? layerView(focus) : `<h2>위에서부터 네 층</h2><p>층을 누르면 그 층과 거기서 나가는 선이 보입니다. 층마다 40핀 헤더로 꽂고 M3 기둥 네 개로 고정합니다.</p>
+    layers: () => piece ? pieceView(piece) : sel ? partView(focus, sel) : focus ? layerView(focus) : `<h2>위에서부터 네 층</h2><p><strong>3D에서 부품, 기둥, 구멍을 누르면</strong> 무엇인지, 왜 있는지, 어디서 사는지, 데이터시트까지 바로 나옵니다.</p>
       ${[...layers].reverse().map(o => `<button class="row" data-l="${o.i}"><strong>${esc(o.L.name)}</strong>${badge(stateOf(o))}<small>${esc(o.L.sum)}</small></button>`).join('')}
       <button class="row" data-t="power"><strong>배터리</strong>${badge('plan')}<small>${esc(bat.name)}, 전원층에 XT30으로 연결</small></button>
+      <h3>층을 잇는 부품</h3>${['pillar11', 'pillar30', 'nut', 'bolt', 'header'].map(k => `<button class="row" data-k="${k}"><strong>${esc(SHOP[k].name)}</strong><small>${esc(SHOP[k].what)}</small></button>`).join('')}
       <h3>공통 규격</h3><dl><dt>기판</dt><dd>지름 ${D.radius * 2} mm, 두께 ${D.thick} mm, 2층</dd><dt>층간 간격</dt><dd>약 ${D.gap} mm</dd><dt>구멍</dt><dd>M3 네 개, 중심에서 36 mm</dd><dt>부품 높이</dt><dd>${D.maxHeight} mm까지</dd></dl>
       <p class="dim">점화층 두 개는 담당자에게 정보를 받은 뒤 추가합니다. 기준일 ${D.updated}.</p>`,
     conn: () => `<h2>기판 밖으로 나가는 선</h2><p>누르면 선이 어디서 어디로 가는지 3D로 보여 줍니다.</p>
@@ -313,30 +329,43 @@
     power: () => `<h2>배터리 하나로 세 전압을 만듭니다</h2><p>${badge('plan')} 1S LiPo를 가정한 제안입니다.</p>
       <dl><dt>종류</dt><dd>1S LiPo, 3.7 V (3.0~4.2 V)</dd><dt>용량</dt><dd>1000 mAh</dd><dt>크기 예시</dt><dd>${bat.w} × ${bat.d} × ${bat.h} mm, 28.5 g</dd><dt>커넥터</dt><dd>XT30 (기판 쪽 XT30PW-M, 스루홀)</dd><dt>사용 시간</dt><dd>최대 전류 0.5 A가 계속 흘러도 약 1.6시간 (용량의 80% 사용)</dd><dt>위치</dt><dd>스택 맨 아래 별도 칸, 끈으로 고정</dd></dl>
       <h3>전원이 가는 길</h3><dl><dt>배터리</dt><dd>XT30 → 퓨즈 → 전원 선택 → 스위치 → VBAT</dd><dt>엄빌리컬</dt><dd>지상 5V → 전원 선택 → 스위치 → VBAT</dd><dt>VBAT</dt><dd>Pico 2 (다이오드 거쳐), 컨버터 입력</dd><dt>3.3 V</dt><dd>E22 LoRa, microSD, BMP388, BNO055</dd><dt>5 V</dt><dd>BE-220 GPS, 상태 LED</dd></dl>
-      <p class="note">2S 배터리로 바꾸면 최대 8.4 V가 되어 Pico 전원 입력 한계(5.5 V)를 넘습니다. 회로를 고치기 전에는 꽂지 마세요.</p><button class="act" data-l="0">전원층 보기</button>`,
+      <p class="note">2S 배터리로 바꾸면 최대 8.4 V가 되어 Pico 전원 입력 한계(5.5 V)를 넘습니다. 회로를 고치기 전에는 꽂지 마세요.</p><button class="act" data-l="0">전원층 보기</button><h3>배터리와 커넥터 구매처</h3>${cards(['battery', 'xt30pw', 'xt30u'])}`,
     mount: () => item ? itemView(item) : `<h2>동체에 넣으면 이렇게 보입니다</h2><p>${badge('plan')} 동체 안지름 ${M.inner} mm, 두께 ${M.wall} mm로 가정했습니다. 설계과 확인이 필요합니다.</p>
       <p><button class="act${mode === 'see' ? ' main' : ''}" data-m="see">동체 투시</button><button class="act${mode === 'out' ? ' main' : ''}" data-m="out">바깥 모습</button></p>
       <dl><dt>칸 높이</dt><dd>격벽 사이 약 ${Math.round(HULL.bay)} mm (점화층 두 자리와 배터리 포함)</dd><dt>벽과 간격</dt><dd>기판 가장자리에서 ${(M.inner / 2 - D.radius).toFixed(1)} mm</dd><dt>고정 방법</dt><dd>M3 봉 네 개를 위아래 격벽에 연결하고, 격벽을 동체에 나사로 고정</dd><dt>외피</dt><dd>탄소섬유. 전파를 막아서 안테나와 GPS는 플라스틱 포드로 뺐습니다.</dd></dl>
       <h3>바깥에서 보이는 것</h3><p class="dim">누르면 연결과 사용 방법이 나옵니다.</p>${M.items.map((q, i) => `<button class="row" data-i="${i}"><strong>${esc(q.name)}</strong><small>${esc(q.note)}</small></button>`).join('')}
       <h3>조립 순서</h3><ol>${M.steps.map(t => `<li>${esc(t)}</li>`).join('')}</ol>
       <p class="note">구멍과 포드의 크기, 위치는 모두 제안입니다. 탄소섬유는 전기가 통하므로 기판과 배선이 동체 안쪽에 닿지 않게 절연해야 합니다.</p>`,
-    buy: () => `<h2>사야 할 부품</h2><p>${D.buyDate}에 디바이스마트에서 확인한 가격입니다. 개당, 부가세 별도입니다. 주문 전에 다시 확인하세요.</p>
-      ${D.buy.map(([t, L]) => `<h3>${esc(t)}</h3>${L.map(([n, q, p, u, s, c, w, d]) => `<div class="row buy"><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a><small><b>${esc(w)}</b></small><small>${esc(q)} 필요 · ${esc(p)}${d ? ` · <a href="${esc(d)}" target="_blank" rel="noopener">데이터시트</a>` : ''}</small><small><b>${s === 'ok' ? '규격 확인' : '더 확인할 것'}</b> ${esc(c)}</small></div>`).join('')}`).join('')}
-      <p><a href="https://github.com/n0thing070325/anam8-avionics-3d#부품과-구매처" target="_blank" rel="noopener">제어층 칩까지 모두 적은 표 (GitHub)</a></p><p class="note">전원 선택 회로, 퓨즈, 3.3V와 5V 컨버터는 전원층 회로를 설계하면서 정합니다.</p>`,
+    buy: () => { let g = ''; const jlc = Object.values(SHOP).filter(p => p.solder === 'jlc').length; return `<h2>전체 부품 목록</h2><p>${Object.keys(SHOP).length}가지 중 ${jlc}가지는 JLCPCB에서 납땜돼 오게 할 예정이고, 나머지는 우리가 사서 조립합니다. 누르면 자세히 나옵니다.</p>
+      ${Object.entries(SHOP).map(([k, p]) => `${p.group !== g ? `<h3>${esc(g = p.group)}</h3>` : ''}<button class="row" data-k="${k}"><strong>${esc(p.name)}</strong><span class="tag ${p.solder}">${p.solder === 'jlc' ? 'JLCPCB 납땜' : SOLDER[p.solder].replace('사서 ', '')}</span><small>${esc(p.price)} · ${esc(p.qty)}${p.ok ? '' : ' · 더 확인 필요'}</small></button>`).join('')}
+      <p class="note">퓨즈, 전원 선택 회로, 전원층 커패시터, 부저는 회로를 설계하면서 정합니다.</p>`; },
     todo: () => `<h2>아직 정할 것 ${D.todo.length}가지</h2><p>3D에는 제안한 값으로 그려 두었습니다. 정해지면 data/avionics.js를 고칩니다.</p>${D.todo.map(([a, b]) => `<div class="row" style="cursor:default"><strong>${esc(a)}</strong><small>${esc(b)}</small></div>`).join('')}`
   };
+  // ---------- 질문창(ask.js)에 넘기는 내용 ----------
+  const itemOf = id => M.items.find(q => q.id === id), partOf = id => { const [l, r] = id.split('/'), o = layers.find(q => q.L.id === l); return o && { o, p: o.L.parts.find(q => q.ref === r) }; };
+  const shopText = k => { const p = SHOP[k]; return { ...p, solder: SOLDER[p.solder] }; };
+  function detail(id) { const [t, k] = [id.slice(0, 1), id.slice(2)];
+    if (t === 'k') return SHOP[k] && shopText(k); if (t === 's') { const s = SPOTS.find(q => q.id === k); return s && { name: s.name, why: s.why, how: s.how, care: s.care }; }
+    if (t === 'p') { const q = partOf(k); return q?.p && { name: q.p.name, layer: q.o.L.name, ref: q.p.ref, note: q.p.note, size_mm: [q.p.w, q.p.d, q.p.h], mount: MOUNT[q.p.mount], shop: q.p.shop ? q.p.shop.map(shopText) : '제품 미정' }; }
+    if (t === 'i') { const q = itemOf(k); return q && { name: q.name, note: q.note, wires: q.wires, use: q.use, ask_to_airframe_team: q.ask, shop: (q.shop || []).map(shopText) }; }
+    if (t === 'l') { const o = layers.find(q => q.L.id === k); return o && { name: o.L.name, state: STATE[stateOf(o)], sum: o.L.sum, parts: o.L.parts.map(p => `p:${k}/${p.ref} ${p.name}`) }; } return null; }
+  function go(id) { const t = id.slice(0, 1), k = id.slice(2); if (!detail(id)) return false; if (t === 'k') { back = 'layers'; if (mode !== 'bare' || focus) pick(null); let m = null; const f = q => { if (q.userData.key === k) m ||= q; }; layers.forEach(o => o.hard.traverse(f)); rods.traverse(f); pickPiece(k, m); } else if (t === 's') { const s = SPOTS.find(q => q.id === k); pickSpot(s.layer === '*' ? focus || layers.find(o => o.L.id === 'control') : layers.find(o => o.L.id === s.layer), s); } else if (t === 'p') { const q = partOf(k); pick(q.o, q.p); } else if (t === 'i') pickItem(itemOf(k)); else pick(layers.find(o => o.L.id === k)); return true; }
+  function nowOn() { const id = piece ? (typeof piece === 'object' ? 's:' + piece.id : 'k:' + piece) : sel ? `p:${focus.L.id}/${sel.ref}` : item ? 'i:' + item.id : focus ? 'l:' + focus.L.id : null; return id && { id, name: detail(id).name }; }
+  const brief = () => JSON.stringify({ 층_위에서부터: [...layers].reverse().map(o => ({ id: 'l:' + o.L.id, name: o.L.name, state: STATE[stateOf(o)], sum: o.L.sum, parts: o.L.parts.map(p => `p:${o.L.id}/${p.ref} ${p.name}`) })), 동체_장착: M.items.map(q => `i:${q.id} ${q.name}: ${q.note}`), 구멍과_단자: SPOTS.map(s => `s:${s.id} ${s.name}`), 구매부품: Object.entries(SHOP).map(([k, p]) => `k:${k} ${p.name} (${SOLDER[p.solder]})`), 버스40핀: D.bus, 배터리: D.battery, 규격: { 기판지름_mm: D.radius * 2, 층간격_mm: D.gap, 부품높이한계_mm: D.maxHeight, 동체안지름_가정_mm: M.inner }, 무선_팀계획서: '922.1 MHz, 대역폭 125 kHz, SF7, 모듈 출력 8 dBm, 안테나 이득을 더한 EIRP 10 dBm 이하, 안테나 케이블 15 cm 이내, 안테나 없이 송신 금지, 안테나 자리 1순위는 비전도성 노즈콘 안', 정할것: D.todo });
+
   function show(t = tab) {
     tab = t; for (const b of $('tabs').children) b.setAttribute('aria-selected', b.dataset.t === t);
-    $('panel').innerHTML = VIEW[t](); $('panel').scrollTop = 0;
-    $('sub').textContent = mode !== 'bare' && !focus ? (mode === 'see' ? '동체를 투명하게 본 모습입니다. 치수는 가정값입니다.' : '로켓 바깥에서 본 모습입니다. 치수는 가정값입니다.') : focus ? `${focus.L.name}만 보는 중입니다.` : '드래그로 돌리고, 휠로 확대하고, 층을 눌러 보세요.';
+    $('panel').innerHTML = VIEW[t](); $('panel').scrollTop = 0; window.viewer?.onchange?.();
+    $('sub').textContent = mode !== 'bare' && !focus ? (mode === 'see' ? '동체를 투명하게 본 모습입니다. 치수는 가정값입니다.' : '로켓 바깥에서 본 모습입니다. 치수는 가정값입니다.') : focus ? `${focus.L.name}만 보는 중입니다.` : '드래그로 돌리고, 휠로 확대하고, 부품을 눌러 보세요.';
   }
-  function pick(o, p = null) { item = null; const moved = focus !== o || mode !== 'bare'; if (mode !== 'bare') setMode('bare', 1); focus = o; sel = p; mark(); place(); makeTags(); if (moved) look(); show('layers'); }
+  function pick(o, p = null) { item = null; piece = null; const moved = focus !== o || mode !== 'bare'; if (mode !== 'bare') setMode('bare', 1); focus = o; sel = p; mark(); place(); makeTags(); if (moved) look(); show('layers'); }
   let glow = null; function mark() { if (glow) { glow.parent?.remove(glow); glow = null; } if (sel) { const g = focus.parts.children.find(c => c.userData.part === sel); const b = new THREE.Box3Helper(new THREE.Box3(new THREE.Vector3(-sel.w / 2 - .6, -.1, -sel.d / 2 - .6), new THREE.Vector3(sel.w / 2 + .6, sel.h + (sel.lift || 0) + .6, sel.d / 2 + .6)), 0xe0004d); g.add(glow = b); } dirty = true; }
-  $('tabs').onclick = e => { const t = e.target.dataset.t; item = null; if (t === 'mount' && mode === 'bare') setMode('see'); applyDemo(); if (t) show(t); };
-  for (const m of ['bare', 'see', 'out']) $('m-' + m).onclick = () => { setMode(m); show(m === 'bare' ? (tab === 'mount' ? 'layers' : tab) : 'mount'); };
+  $('tabs').onclick = e => { const t = e.target.dataset.t; item = null; if (piece) { piece = null; mark(); } if (t === 'mount' && mode === 'bare') setMode('see'); applyDemo(); if (t) show(t); };
+  for (const m of ['bare', 'see', 'out']) $('m-' + m).onclick = () => { piece = null; mark(); setMode(m); show(m === 'bare' ? (tab === 'mount' ? 'layers' : tab) : 'mount'); };
+  let back = 'layers';
   $('panel').onclick = e => {
     const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
-    if (d.i) pickItem(M.items[d.i]); else if (d.demo) { demo[d.demo] = demo[d.demo] ? 0 : 1; if (still) { Object.assign(now, demo); applyDemo(); } show('mount'); dirty = true; } else if (d.back === 'mount') { setMode(mode); show('mount'); } else if (d.m) { setMode(d.m, !!item); show('mount'); } else if (d.l) pick(layers[d.l]); else if (d.t) show(d.t); else if (d.p) pick(focus, focus.L.parts[d.p]);
+    if (d.s) pickSpot(focus, SPOTS[d.s]); else if (d.k) { const from = tab; pickPiece(d.k); back = from; } else if (d.back === 'piece') { piece = null; mark(); show(back); } else if (d.i) pickItem(M.items[d.i]); else if (d.demo) { demo[d.demo] = demo[d.demo] ? 0 : 1; if (still) { Object.assign(now, demo); applyDemo(); } show('mount'); dirty = true; } else if (d.back === 'mount') { setMode(mode); show('mount'); } else if (d.m) { setMode(d.m, !!item); show('mount'); } else if (d.l) pick(layers[d.l]); else if (d.t) { piece = null; show(d.t); } else if (d.p) pick(focus, focus.L.parts[d.p]);
     else if (d.back === 'all') pick(null); else if (d.back) pick(focus);
     else if (d.c) { const c = D.connectors[d.c], o = layers.find(q => q.L.id === c.layer); pick(o, c.ref ? o.L.parts.find(p => p.ref === c.ref) : null); }
     else if (b.id === 'gput') $('gfile').click(); else if (b.id === 'gdel') { const o = focus; o.note = null; setBoard(o, B[o.L.board] || planBoard(o.L), !B[o.L.board]); show(); }
@@ -357,7 +386,7 @@
   for (const o of layers) if (o.L.gerber) fetch(o.L.gerber).then(r => { if (!r.ok) throw Error('파일이 없습니다(' + r.status + ').'); return r.arrayBuffer(); }).then(b => useGerber(o, b, o.L.gerber.split('/').pop())).catch(e => { o.note = `${o.L.gerber}: ${e.message}`; });
 
   // ---------- 조작 ----------
-  $('spread').oninput = e => { spread = e.target.value / 100; if (still) { shown = goal(); place(); } dirty = true; };
+  $('spread').oninput = e => { if (piece) mark(); spread = e.target.value / 100; if (still) { shown = goal(); place(); } dirty = true; };
   $('spread').onchange = () => { if (!focus) look(); };
   for (const v of ['iso', 'top', 'side', 'back', 'bottom']) $('v-' + v).onclick = () => look(v);
   const tog = (id, f) => $(id).onclick = e => { const v = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', v); f(v); place(); makeTags(); };
@@ -368,8 +397,8 @@
     if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return; const r = $('gl').getBoundingClientRect();
     ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2), cam);
     const hit = ray.intersectObjects(stack.children.filter(c => c.visible), true).find(h => { for (let o = h.object; o; o = o.parent) if (!o.visible || (mode === 'see' && (o === skinMesh || o.userData.shell))) return false; return h.object.isMesh; }); if (!hit) return;
-    let p, L, b, h, it, spot; for (let o = hit.object; o; o = o.parent) { it ||= o.userData.item; if (o.userData.spot !== undefined) spot ||= M.items[o.userData.spot]; h ||= o === hull; p ||= o.userData.part; L ||= o.userData.layer; b ||= o.userData.bat; }
-    if (h || it) { const q = it || spot; q ? pickItem(q) : show('mount'); } else if (b) show('power'); else if (L) { const o = layers.find(q => q.L === L); pick(o, focus === o ? p : null); }
+    let p, L, b, h, it, spot, key; for (let o = hit.object; o; o = o.parent) { it ||= o.userData.item; key ||= o.userData.key; if (o.userData.spot !== undefined) spot ||= M.items[o.userData.spot]; h ||= o === hull; p ||= o.userData.part; L ||= o.userData.layer; b ||= o.userData.bat; }
+    if (key && !h) { back = 'layers'; let n = 0; if (key === 'header') { const o = layers.find(q => q.L === L), q = o.g.worldToLocal(hit.point.clone()); n = 1 + BUS.reduce((b, c, i) => Math.hypot(c[0] - q.x, c[1] + q.z) < Math.hypot(BUS[b][0] - q.x, BUS[b][1] + q.z) ? i : b, 0); } pickPiece(key, hit.object, n); } else if (h || it) { const q = it || spot; q ? pickItem(q) : show('mount'); } else if (b) { piece = null; mark(); show('power'); } else if (L) { const o = layers.find(q => q.L === L), s = p ? null : spotAt(o, hit.point); if (s) pickSpot(o, s.s, s.x, s.y); else pick(o, p || null); }
   });
   new ResizeObserver(() => { const w = $('view').clientWidth, h = $('view').clientHeight; gl.setSize(w, h, false); cam.aspect = w / h; pad[0] = document.querySelector('header').offsetHeight + $('concept').offsetHeight + 24; pad[1] = $('bar').offsetHeight + 24; cam.setViewOffset(w, h, 0, (pad[1] - pad[0]) / 2, w, h); if (!ready) { ready = 1; look(); if (ease.on) ease.t = 1; } dirty = true; }).observe($('view')); let ready = 0;
   function tick() {
@@ -381,5 +410,5 @@
   }
   applyDemo(); place(); makeTags(); show(); tick();
   document.fonts?.ready.then(() => { for (const o of layers) if (!o.note) setBoard(o, B[o.L.board] || planBoard(o.L), !B[o.L.board]); makeTags(); });
-  window.viewer = { setMode, pickItem, M, demo, spots, polar, HULL, layers, useGerber, pick, look, D };
+  window.viewer = { detail, go, now: nowOn, brief, pickSpot, SPOTS, pickPiece, SHOP, cam, setMode, pickItem, M, demo, spots, polar, HULL, layers, useGerber, pick, look, D };
 }
