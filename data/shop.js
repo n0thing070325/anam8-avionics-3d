@@ -320,7 +320,11 @@ window.SHOP = {
   "doc": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-ss.pdf",
   "ok": 1,
   "check": "직류 30 V에서 4 A까지. 우리는 약 0.5 A입니다. 누르는 힘은 데이터시트 0.49 N, 판매 페이지 1.47 N으로 달라 받아서 확인합니다. 핀(지름 3 mm)은 따로 구합니다.",
-  "solder": "hand"
+  "solder": "hand",
+  "alt": [
+   "엘레파츠",
+   "https://www.eleparts.co.kr/goods/search?search_text=SS-5GL"
+  ]
  },
  "buck33": {
   "group": "전원층",
@@ -510,17 +514,17 @@ window.SHOP = {
   "what": "발사대와 로켓을 잇고, 로켓이 올라가면 저절로 떨어지는 커넥터입니다.",
   "use": "엄빌리컬 포드",
   "qty": "1쌍",
-  "price": "12,700원",
-  "stock": "구매 가능 (해외, 약 2주)",
-  "where": "디바이스마트",
-  "url": "https://www.devicemart.co.kr/goods/view?no=15777669",
+  "price": "$6.95 (디바이스마트 12,700원)",
+  "stock": "Adafruit 재고 있음. DigiKey 한국은 품절 (2027-02-08 입고 예정)",
+  "where": "Adafruit (해외)",
+  "url": "https://www.adafruit.com/product/5413",
   "doc": "https://www.adafruit.com/product/5413",
   "ok": 0,
   "check": "간격 2.54 mm, 약 20.1 × 4.2 mm. 전류 규격과 떨어지는 힘은 찾지 못했습니다. 0.5 A를 흘려 발열과 떨어지는 힘을 재고 확정합니다. 자석이라 방향 센서에 영향이 있는지도 함께 봅니다.",
   "solder": "hand",
   "alt": [
-   "Adafruit",
-   "https://www.adafruit.com/product/5413"
+   "디바이스마트",
+   "https://www.devicemart.co.kr/goods/view?no=15777669"
   ]
  },
  "gpsmod": {
@@ -573,88 +577,53 @@ window.SHOP = {
   ],
   "nodoc": "제조사 데이터시트를 찾지 못했습니다. 상품 화면의 규격을 봅니다."
  },
- "s4b": {
+ "xh4": {
   "group": "기판과 선을 잇는 커넥터 (JST XH, 2.5 mm)",
-  "name": "S4B-XH-A 기판용 4핀",
-  "what": "기판에 납땜하는 4핀 소켓입니다. 엄빌리컬과 GPS 선을 꽂습니다.",
+  "name": "XH2.54 4핀 세트: 압착된 선 30 cm + 기판용 직각 소켓 (10세트)",
+  "what": "기판에 납땜하는 4핀 소켓과, 거기에 꽂는 플러그가 이미 달린 선이 한 세트입니다. 압착기가 필요 없습니다.",
   "use": "전원층 J3, GPS층 J2",
-  "qty": "2개",
-  "price": "약 180원",
-  "stock": "63,395개 (5개부터)",
-  "where": "디바이스마트",
-  "url": "https://www.devicemart.co.kr/goods/view?no=10916105",
+  "qty": "2세트",
+  "price": "1,758원 (10세트), 배송 2,225원",
+  "stock": "9,804개, 1월 5~11일 도착",
+  "where": "AliExpress",
+  "url": "https://ko.aliexpress.com/item/4000120545240.html",
   "doc": "https://www.jst.com/wp-content/uploads/2021/01/eXH-new.pdf",
-  "ok": 1,
-  "check": "3 A, 250 V. 링크 화면 아래쪽 LCSC 항목에서 S4B-XH-A(LF)(SN)를 고릅니다. 맨 위 상품은 500개부터입니다.",
+  "ok": 0,
+  "check": "고를 때 4P를 고릅니다(화면에 \"4페이지\"로 나옵니다). 두 종류를 함께 담습니다. 선은 26AWG입니다. JST 정품이 아닌 호환품이라, 받으면 소켓이 기판 구멍에 맞는지와 1번 핀 위치를 먼저 봅니다. 선 색은 판매자 마음대로라 색이 아니라 핀 번호로 맞춥니다.",
   "solder": "hand",
   "alt": [
-   "LCSC",
-   "https://www.lcsc.com/product-detail/C157925.html"
+   "엘레파츠 (소켓만)",
+   "https://www.eleparts.co.kr/goods/search?search_text=S4B-XH-A"
+  ],
+  "how": [
+   "소켓은 기판에 납땜하고, 선 쪽 플러그를 꽂습니다.",
+   "플러그가 없는 선 끝은 포드 안의 부품(자석 커넥터, GPS, LED)에 납땜합니다.",
+   "납땜한 자리는 수축 튜브로 덮고, 선은 옆면 홈에 묶습니다."
   ]
  },
- "s3b": {
+ "xh3": {
   "group": "기판과 선을 잇는 커넥터 (JST XH, 2.5 mm)",
-  "name": "S3B-XH-A 기판용 3핀",
-  "what": "기판에 납땜하는 3핀 소켓입니다. LED 선을 꽂습니다.",
+  "name": "XH2.54 3핀 세트: 압착된 선 30 cm + 기판용 직각 소켓 (10세트)",
+  "what": "기판에 납땜하는 3핀 소켓과, 거기에 꽂는 플러그가 이미 달린 선이 한 세트입니다. 압착기가 필요 없습니다.",
   "use": "GPS층 J3",
-  "qty": "1개",
-  "price": "약 190원",
-  "stock": "49,340개 (10개부터)",
-  "where": "디바이스마트",
-  "url": "https://www.devicemart.co.kr/goods/view?no=10916104",
+  "qty": "1세트",
+  "price": "1,387원 (10세트)",
+  "stock": "9,506개, 1월 5~11일 도착",
+  "where": "AliExpress",
+  "url": "https://ko.aliexpress.com/item/4000120545240.html",
   "doc": "https://www.jst.com/wp-content/uploads/2021/01/eXH-new.pdf",
-  "ok": 1,
-  "check": "3 A, 250 V. 링크 화면 아래쪽 LCSC 항목에서 S3B-XH-A(LF)(SN)를 고릅니다. 맨 위 상품은 품절입니다.",
+  "ok": 0,
+  "check": "고를 때 3P를 고릅니다(화면에 \"3P 인증\"로 나옵니다). 두 종류를 함께 담습니다. 선은 26AWG입니다. JST 정품이 아닌 호환품이라, 받으면 소켓이 기판 구멍에 맞는지와 1번 핀 위치를 먼저 봅니다. 선 색은 판매자 마음대로라 색이 아니라 핀 번호로 맞춥니다.",
   "solder": "hand",
   "alt": [
-   "LCSC",
-   "https://www.lcsc.com/product-detail/C157928.html"
+   "엘레파츠 (소켓만)",
+   "https://www.eleparts.co.kr/goods/search?search_text=S3B-XH-A"
+  ],
+  "how": [
+   "소켓은 기판에 납땜하고, 선 쪽 플러그를 꽂습니다.",
+   "플러그가 없는 선 끝은 포드 안의 부품(자석 커넥터, GPS, LED)에 납땜합니다.",
+   "납땜한 자리는 수축 튜브로 덮고, 선은 옆면 홈에 묶습니다."
   ]
- },
- "xhp4": {
-  "group": "기판과 선을 잇는 커넥터 (JST XH, 2.5 mm)",
-  "name": "XHP-4 선 쪽 4핀 플러그",
-  "what": "4핀 소켓에 꽂는 선 쪽 플라스틱 플러그입니다.",
-  "use": "엄빌리컬 선, GPS 선",
-  "qty": "2개",
-  "price": "80원",
-  "stock": "구매 가능 (10개부터, 약 1주)",
-  "where": "디바이스마트",
-  "url": "https://www.devicemart.co.kr/goods/view?no=10916095",
-  "doc": "https://www.jst.com/wp-content/uploads/2021/01/eXH-new.pdf",
-  "ok": 1,
-  "check": "S4B-XH-A와 짝입니다.",
-  "solder": "plug"
- },
- "xhp3": {
-  "group": "기판과 선을 잇는 커넥터 (JST XH, 2.5 mm)",
-  "name": "XHP-3 선 쪽 3핀 플러그",
-  "what": "3핀 소켓에 꽂는 선 쪽 플라스틱 플러그입니다.",
-  "use": "LED 선",
-  "qty": "1개",
-  "price": "60원",
-  "stock": "구매 가능 (10개부터, 약 1주)",
-  "where": "디바이스마트",
-  "url": "https://www.devicemart.co.kr/goods/view?no=10916094",
-  "doc": "https://www.jst.com/wp-content/uploads/2021/01/eXH-new.pdf",
-  "ok": 1,
-  "check": "S3B-XH-A와 짝입니다.",
-  "solder": "plug"
- },
- "sxh": {
-  "group": "기판과 선을 잇는 커넥터 (JST XH, 2.5 mm)",
-  "name": "SXH-001T-P0.6 압착 단자",
-  "what": "전선 끝에 눌러 붙여 플러그 안에 끼우는 금속 단자입니다.",
-  "use": "선 끝마다 하나",
-  "qty": "11개",
-  "price": "30원",
-  "stock": "구매 가능 (100개부터, 약 1주)",
-  "where": "디바이스마트",
-  "url": "https://www.devicemart.co.kr/goods/search?keyword_log_flag=Y&search_text=SXH-001T-P0.6",
-  "doc": "https://www.jst.com/wp-content/uploads/2021/01/eXH-new.pdf",
-  "ok": 1,
-  "check": "전선 AWG 22~28. 전용 압착기가 필요하고, 없으면 압착된 XH 케이블을 삽니다.",
-  "solder": "plug"
  },
  "wire": {
   "group": "기판과 선을 잇는 커넥터 (JST XH, 2.5 mm)",
