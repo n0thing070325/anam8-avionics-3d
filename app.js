@@ -102,6 +102,9 @@
       case 'jst': box(g, w, h, d, 0, 0, 0, [0xf0ede2, 0, .7]); box(g, w - 2, h - 2, .4, 0, 1, d / 2 - .1, [0x6c6a62, 0, .9]); break;
       case 'switch': box(g, w, h - 1.6, d, 0, 0, 0, TIN); box(g, 3, 1.6, 3, -2.4, h - 1.6, 0, BLACK); break;
       case 'rotary': { box(g, w, h, d - 1.5, 0, 0, -.7, [0x2b2d31, 0, .6]); const k = new THREE.Group(); k.position.set(0, h / 2, -d / 2 + .6); g.add(k); const o = mesh(new THREE.CylinderGeometry(2.8, 2.8, 1.6, 24), mat(0xc9cbcd, .45, .4), 0, 0, 0, k); o.rotation.x = Math.PI / 2; mesh(new THREE.BoxGeometry(5, .9, .3), mat(0x111113), 0, 0, -.8, k); moves.switch = v => { k.rotation.z = v * Math.PI / 2; }; break; }
+      case 'pullpin': { // 핀은 local x=5.6을 따라 바깥(-z)으로 빠진다
+        box(g, 10.6, h, d, -2, 0, 0, [0x1c1c1e, 0, .6]); for (const z of [-7, 0, 7]) box(g, 3.6, .5, 3, -9 + 3.6, h, z, [0xd3b064, .5, .4]); for (const z of [-4.75, 4.75]) cyl(g, 1.15, .05, -4, h, z, TIN);
+        const k = new THREE.Group(); k.position.set(3.4, h / 2, 8); g.add(k); mesh(new THREE.BoxGeometry(.4, 3.4, 16), mat(...TIN), 0, 0, -8, k); moves.switch = v => { k.rotation.y = -v * .1; }; break; }
       case 'buzzer': box(g, w, h, d, 0, 0, 0, BLACK); cyl(g, 1.2, .05, 0, h, 0, [0x777777, 0, 1]); break;
       default: box(g, w, h, d, 0, 0, 0, [0x888888, 0, .8]);
     }
@@ -113,15 +116,16 @@
   const polar = (deg, r, u, y) => { const a = deg * Math.PI / 180; return [Math.cos(a) * r + Math.sin(a) * u, y, -(Math.sin(a) * r - Math.cos(a) * u)]; };
   const INK = { red: 0xc02428, black: 0x1c1c1e, white: 0xe8e8e2, blue: 0x2f6fc0, gray: 0x4a4a4e }, SKIN = D.mount.inner / 2 + D.mount.wall;
   const ends = {}; // 선 끝에 달린 부품 위치
+  const LEDS = [[24.9, 0x2fc45a], [3.6, 0x2f7de0], [-17.7, 0xf4f4ff]]; // 막대 모듈의 1, 4, 7번째
   function device(q, g) { // 포드 안에 들어가는 실물. 층과 함께 움직인다
     const f = new THREE.Group(), a = q.angle * Math.PI / 180, bx = (w, h, d, x, y, z, m) => mesh(new THREE.BoxGeometry(w, h, d), m, x, y, z, f); f.position.set(Math.cos(a) * SKIN, q.dy, -Math.sin(a) * SKIN); f.rotation.y = a + Math.PI / 2; f.userData.item = q; g.add(f); let tip = 0;
-    if (q.inside === 'led') { bx(8, 34, 1, 0, 0, 6, mat(0xf0f0ea)); [[12, 0x2fc45a], [0, 0x2f7de0], [-12, 0xf4f4ff]].forEach(([y, c]) => { const m = new THREE.MeshStandardMaterial({ color: 0x2a2a2a, emissive: new THREE.Color(c).convertSRGBToLinear() }); lamps.push(m); bx(4, 4, 1.4, 0, y, 7.2, m); if (y > -12) for (const u of [-2.6, 0, 2.6]) bx(.5, 8, .15, u, y - 6, 6.6, mat(...GOLD)); }); tip = -15; }
+    if (q.inside === 'led') { bx(10.2, 57, 1.6, 0, 0, 5.6, mat(0x17181a)); for (let k = 0; k < 8; k++) if (k % 3 || k > 6) bx(5, 5, 1.4, 0, 24.9 - k * 7.1, 7.1, mat(0xf0f0ea)); LEDS.forEach(([y, c]) => { const m = new THREE.MeshStandardMaterial({ color: 0x2a2a2a, emissive: new THREE.Color(c).convertSRGBToLinear() }); lamps.push(m); bx(5, 5, 1.4, 0, y, 7.1, m); }); tip = -27; }
     if (q.inside === 'gps') { bx(22, 20, 1.2, 0, 0, 4.5, mat(0x1b3f6e)); bx(18, 18, 4.8, 0, 0, 7.5, mat(0xe4ddcb)); bx(12, 12, .1, 0, 0, 10, mat(0xc9cbcd, .4, .4)); tip = -9; }
     if (q.inside === 'whip') { mesh(new THREE.CylinderGeometry(1.1, 1.1, 82, 12), mat(0x222226), 0, 4, 6, f); tip = 0; }
     if (q.inside === 'umb') {
-      const b = -q.h / 2; bx(14, 11, 9, 0, b + 5.7, 7, mat(0x1c1c1e)); const plug = new THREE.Group(); f.add(plug); const px = (w, h, d, x, y, z, m) => mesh(new THREE.BoxGeometry(w, h, d), m, x, y, z, plug);
-      px(12, 13, 8, 0, b - 6.4, 7, mat(0xe07b1a)); px(9, 5, 5.4, 0, b - 15, 7, mat(0x1c1c1e)); for (let k = 0; k < 4; k++) px(.9, 6, .9, (k - 1.5) * 2.4, b + 3, 7, mat(...GOLD));
-      const cv = new THREE.CatmullRomCurve3([[0, b - 16, 7], [0, b - 34, 8], [0, b - 52, 16], [0, b - 62, 34]].map(v => new THREE.Vector3(...v))); mesh(new THREE.TubeGeometry(cv, 30, 2, 10), mat(0x2a2a2d), 0, 0, 0, plug); moves.umb = v => { plug.position.y = -v * 34; }; tip = b + 11;
+      const b = -q.h / 2; bx(20.1, 6, 5, 0, b + 3, 7, mat(0x1c1c1e)); const plug = new THREE.Group(); f.add(plug); const px = (w, h, d, x, y, z, m) => mesh(new THREE.BoxGeometry(w, h, d), m, x, y, z, plug);
+      px(20.1, 5, 5, 0, b - 2.7, 7, mat(0x1c1c1e)); px(17, 11, 7, 0, b - 10.6, 7, mat(0xe07b1a)); for (const u of [-8.4, 8.4]) px(2.6, .3, 3.4, u, b - .1, 7, mat(...TIN)); for (let k = 0; k < 5; k++) px(1, 1.4, 1, (k - 2) * 2.54, b + .3, 7, mat(...GOLD));
+      const cv = new THREE.CatmullRomCurve3([[0, b - 16, 7], [0, b - 34, 8], [0, b - 52, 16], [0, b - 62, 34]].map(v => new THREE.Vector3(...v))); mesh(new THREE.TubeGeometry(cv, 30, 2, 10), mat(0x2a2a2d), 0, 0, 0, plug); moves.umb = v => { plug.position.y = -v * 34; }; tip = b + 6;
     }
     ends[q.id] = { a: polar(q.angle, SKIN + 8, 0, q.dy), tip };
   }
@@ -185,7 +189,7 @@
       for (let k = 0; k < (q.repeat || 1); k++) for (const y of q.kind === 'bolt' ? [bayLo - M.plate / 2, bayHi + M.plate / 2] : [base]) {
         const deg = (q.angle + k * 360 / (q.repeat || 1)) % 360, g = at(deg, y); g.userData.spot = i;
         if (q.kind === 'hole') { disc(g, q.d + 1.6, .5, .05, [0x8f9295, .4, .4]); const o = disc(g, q.d, .7, 0, [0x050506, 0, 1]); o.material = glass(o.material);
-          if (q.id === 'switch') { const t = new THREE.Group(); g.add(t); disc(t, 4, 56, 14.5, [0xc4c6c8, .5, .35]); disc(t, 15, 44, 64, [0xc0392b, 0, .5]); disc(t, 11, 8, 40, [0x2a2a2d, 0, .6]); const old = moves.switch; moves.switch = v => { old?.(v); t.rotation.z = v * Math.PI / 2; }; driver = t; } }
+          if (q.id === 'switch') { const t = new THREE.Group(); g.add(t); disc(t, 3, 38, -3, [0xc4c6c8, .5, .35]); const ring = mesh(new THREE.TorusGeometry(6, .8, 10, 32), mat(0xc4c6c8, .5, .35), 0, 0, 22, t); ring.rotation.y = Math.PI / 2; mesh(new THREE.BoxGeometry(.8, 44, 11), mat(0xc0392b, 0, .7), 0, -28, 22, t); const old = moves.switch; moves.switch = v => { old?.(v); t.position.z = v * 42; }; driver = t; } }
         else if (q.kind === 'bolt') { disc(g, q.d, 1.6, .5, [0xb4b6b8, .5, .35]); disc(g, q.d * .5, .2, 1.3, BLACK); }
         else if (q.kind === 'hatch') {
           const lid = new THREE.Group(), a = deg * Math.PI / 180, cover = patch(q.w, q.h, R + .4, y, deg, glass(mat(0x8b8e92, .2, .5))), gap = patch(q.w + 1, q.h + 1, R + .12, y, deg, glass(mat(0x08080a, 0, 1))); hull.add(lid); lid.add(cover);
@@ -197,7 +201,7 @@
           const s = new THREE.Shape(), H = q.h / 2, d = q.d, sl = Math.min(H * .7, d * 1.5); s.moveTo(-4, -H); if (q.inside === 'umb') s.lineTo(d, -H); else s.quadraticCurveTo(d, -H + sl * .1, d, -H + sl); s.lineTo(d, H - sl); s.quadraticCurveTo(d, H - sl * .1, -4, H); s.closePath();
           const f = new THREE.ExtrudeGeometry(s, { depth: q.w - 3, bevelEnabled: q.inside !== 'umb', bevelThickness: 1.5, bevelSize: 1.2, bevelSegments: 3, curveSegments: 14 }); f.translate(0, 0, -(q.w - 3) / 2); f.rotateY(-Math.PI / 2);
           const sh = mesh(f, new THREE.MeshStandardMaterial({ color: new THREE.Color(0xe9e7de).convertSRGBToLinear(), roughness: .55, transparent: true }), 0, 0, 0, g); sh.userData.shell = 1; skinMesh.userData.mats.push(sh.material);
-          if (q.inside === 'led') for (const [n, col] of [[12, 0x2fc45a], [0, 0x2f7de0], [-12, 0xf4f4ff]]) { const o = disc(g, 5, .8, d + 1.25, [col, 0, .3]); o.position.y = n; o.material = new THREE.MeshStandardMaterial({ color: 0x2a2a2a, emissive: new THREE.Color(col).convertSRGBToLinear() }); lamps.push(o.material); }
+          if (q.inside === 'led') for (const [n, col] of LEDS) { const o = disc(g, 5, .8, d + 1.25, [col, 0, .3]); o.position.y = n; o.material = new THREE.MeshStandardMaterial({ color: 0x2a2a2a, emissive: new THREE.Color(col).convertSRGBToLinear() }); lamps.push(o.material); }
         }
         if (!k && y !== bayHi + M.plate / 2) { const a = deg * Math.PI / 180, e = q.kind === 'pod' ? R + q.d : R; spots.push({ q, i, at: [Math.cos(a) * e, y + (q.kind === 'pod' ? q.h * .2 : 0), -Math.sin(a) * e], n: new THREE.Vector3(Math.cos(a), 0, -Math.sin(a)) }); }
       }
@@ -207,7 +211,7 @@
     moves.led = moves.led || (() => {});
   }
   let item = null; const demo = { switch: 1, umb: 0, sd: 0, usb: 0 }, now = { ...demo };
-  function applyDemo() { for (const k in now) moves[k]?.(now[k]); for (const m of lamps) m.emissiveIntensity = now.switch > .5 ? 1 : 0; if (driver) driver.visible = item?.id === 'switch'; dirty = true; }
+  function applyDemo() { for (const k in now) moves[k]?.(now[k]); for (const m of lamps) m.emissiveIntensity = now.switch > .5 ? 1 : 0; if (driver) driver.visible = item?.id === 'switch' || now.switch < .9; dirty = true; }
   function pickItem(q) {
     item = q; if (mode === 'bare') setMode('see', 1); if (focus) { focus = sel = null; mark(); place(); } applyDemo(); makeTags(); show('mount'); shown = goal(); place();
     const y = q.level ? D.layers.findIndex(l => l.id === q.level) * PITCH + q.dy : bayLo, a = (q.angle + (q.kind === 'pod' ? 38 : 16)) * Math.PI / 180, big = Math.max(74, (q.h || 0) * 1.25) + (q.id === 'switch' ? 50 : 0) + (q.id === 'umb' ? 40 : 0), dist = big / Math.tan(cam.fov * Math.PI / 360) / 1.1 / Math.min(1, cam.aspect * .95) + 40, c = new THREE.Vector3(Math.cos(q.angle * Math.PI / 180) * 30, y - (q.id === 'umb' ? 16 : 0), -Math.sin(q.angle * Math.PI / 180) * 30);
@@ -308,7 +312,7 @@
       <h3>40핀 버스 배정</h3><dl>${D.bus.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl><p class="dim">나머지 핀은 예약입니다. 비워 두세요.</p>`,
     power: () => `<h2>배터리 하나로 세 전압을 만듭니다</h2><p>${badge('plan')} 1S LiPo를 가정한 제안입니다.</p>
       <dl><dt>종류</dt><dd>1S LiPo, 3.7 V (3.0~4.2 V)</dd><dt>용량</dt><dd>1000 mAh</dd><dt>크기 예시</dt><dd>${bat.w} × ${bat.d} × ${bat.h} mm, 28.5 g</dd><dt>커넥터</dt><dd>XT30 (기판 쪽 XT30PW-M, 스루홀)</dd><dt>사용 시간</dt><dd>최대 전류 0.5 A가 계속 흘러도 약 1.6시간 (용량의 80% 사용)</dd><dt>위치</dt><dd>스택 맨 아래 별도 칸, 끈으로 고정</dd></dl>
-      <h3>전원이 가는 길</h3><dl><dt>배터리</dt><dd>XT30 → 퓨즈 → 전원 선택 → 스위치 → VBAT</dd><dt>엄빌리컬</dt><dd>지상 5V → 전원 선택 → 스위치 → VBAT</dd><dt>VBAT</dt><dd>Pico 2 (다이오드 거쳐), 상태 LED, 컨버터 입력</dd><dt>3.3 V</dt><dd>E22 LoRa, microSD, BMP388, BNO055</dd><dt>5 V</dt><dd>BE-220 GPS</dd></dl>
+      <h3>전원이 가는 길</h3><dl><dt>배터리</dt><dd>XT30 → 퓨즈 → 전원 선택 → 스위치 → VBAT</dd><dt>엄빌리컬</dt><dd>지상 5V → 전원 선택 → 스위치 → VBAT</dd><dt>VBAT</dt><dd>Pico 2 (다이오드 거쳐), 컨버터 입력</dd><dt>3.3 V</dt><dd>E22 LoRa, microSD, BMP388, BNO055</dd><dt>5 V</dt><dd>BE-220 GPS, 상태 LED</dd></dl>
       <p class="note">2S 배터리로 바꾸면 최대 8.4 V가 되어 Pico 전원 입력 한계(5.5 V)를 넘습니다. 회로를 고치기 전에는 꽂지 마세요.</p><button class="act" data-l="0">전원층 보기</button>`,
     mount: () => item ? itemView(item) : `<h2>동체에 넣으면 이렇게 보입니다</h2><p>${badge('plan')} 동체 안지름 ${M.inner} mm, 두께 ${M.wall} mm로 가정했습니다. 설계과 확인이 필요합니다.</p>
       <p><button class="act${mode === 'see' ? ' main' : ''}" data-m="see">동체 투시</button><button class="act${mode === 'out' ? ' main' : ''}" data-m="out">바깥 모습</button></p>
@@ -316,6 +320,9 @@
       <h3>바깥에서 보이는 것</h3><p class="dim">누르면 연결과 사용 방법이 나옵니다.</p>${M.items.map((q, i) => `<button class="row" data-i="${i}"><strong>${esc(q.name)}</strong><small>${esc(q.note)}</small></button>`).join('')}
       <h3>조립 순서</h3><ol>${M.steps.map(t => `<li>${esc(t)}</li>`).join('')}</ol>
       <p class="note">구멍과 포드의 크기, 위치는 모두 제안입니다. 탄소섬유는 전기가 통하므로 기판과 배선이 동체 안쪽에 닿지 않게 절연해야 합니다.</p>`,
+    buy: () => `<h2>사야 할 부품</h2><p>${D.buyDate}에 디바이스마트에서 확인한 가격입니다. 개당, 부가세 별도입니다. 주문 전에 다시 확인하세요.</p>
+      ${D.buy.map(([t, L]) => `<h3>${esc(t)}</h3>${L.map(([n, q, p, u, s, c]) => `<div class="row buy"><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a><small>${esc(q)} 필요 · ${esc(p)}</small><small><b>${s === 'ok' ? '규격 확인' : '더 확인할 것'}</b> ${esc(c)}</small></div>`).join('')}`).join('')}
+      <p class="note">전원 선택 회로, 퓨즈, 3.3V와 5V 컨버터는 전원층 회로를 설계하면서 정합니다.</p>`,
     todo: () => `<h2>아직 정할 것 ${D.todo.length}가지</h2><p>3D에는 제안한 값으로 그려 두었습니다. 정해지면 data/avionics.js를 고칩니다.</p>${D.todo.map(([a, b]) => `<div class="row" style="cursor:default"><strong>${esc(a)}</strong><small>${esc(b)}</small></div>`).join('')}`
   };
   function show(t = tab) {

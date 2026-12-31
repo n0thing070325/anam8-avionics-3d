@@ -53,3 +53,4 @@ dt{color:var(--dim)}dd{margin:0}
  header{left:16px;top:62px;right:16px}h1{font-size:26px}header p{font-size:13px;max-width:none;margin-right:110px}#concept{padding:7px 16px;font-size:14px;line-height:1.4}#key{right:16px;top:66px;font-size:13px}
  #bar{left:0;right:0;padding:4px 16px;bottom:8px;gap:10px;flex-wrap:nowrap;overflow-x:auto}#bar>*{flex:none}.btns button{padding:0 10px;font-size:14px}#labels b{font-size:13px;padding:1px 5px}}
 @media(max-width:420px){.btns button{padding:0 8px}nav button{padding:0 6px;font-size:14px}}
+.buy{cursor:default}.buy a{color:var(--red);font-weight:600}.buy small{display:block}.buy b{color:var(--ink);font-weight:600}
