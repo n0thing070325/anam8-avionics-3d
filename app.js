@@ -82,6 +82,7 @@
     return { outline: o, cutouts: [], drills: [...D.holes.map(h => [...h, 3.2, 0]), ...BUS.map(p => [...p, 1, 1])], top: { cu, mask, silk }, bottom: { cu, mask, silk: [] } };
   }
 
+  const moves = {}, lamps = []; // 눌러서 움직이는 것들
   // ---------- 부품 모형 ----------
   function part(p) {
     const g = new THREE.Group(), { w, d, h } = p; let y = 0;
@@ -100,6 +101,7 @@
       case 'xt30': box(g, w, h, d * .62, 0, 0, -d * .19, [0xf0b912, 0, .55]); box(g, w - 2, h - 1, d * .38, 0, .5, d * .31, [0xf0b912, 0, .55]); break;
       case 'jst': box(g, w, h, d, 0, 0, 0, [0xf0ede2, 0, .7]); box(g, w - 2, h - 2, .4, 0, 1, d / 2 - .1, [0x6c6a62, 0, .9]); break;
       case 'switch': box(g, w, h - 1.6, d, 0, 0, 0, TIN); box(g, 3, 1.6, 3, -2.4, h - 1.6, 0, BLACK); break;
+      case 'rotary': { box(g, w, h, d - 1.5, 0, 0, -.7, [0x2b2d31, 0, .6]); const k = new THREE.Group(); k.position.set(0, h / 2, -d / 2 + .6); g.add(k); const o = mesh(new THREE.CylinderGeometry(2.8, 2.8, 1.6, 24), mat(0xc9cbcd, .45, .4), 0, 0, 0, k); o.rotation.x = Math.PI / 2; mesh(new THREE.BoxGeometry(5, .9, .3), mat(0x111113), 0, 0, -.8, k); moves.switch = v => { k.rotation.z = v * Math.PI / 2; }; break; }
       case 'buzzer': box(g, w, h, d, 0, 0, 0, BLACK); cyl(g, 1.2, .05, 0, h, 0, [0x777777, 0, 1]); break;
       default: box(g, w, h, d, 0, 0, 0, [0x888888, 0, .8]);
     }
@@ -107,6 +109,27 @@
     g.position.set(p.x, 0, -p.y); g.rotation.y = p.rot * Math.PI / 180; g.userData.part = p; return g;
   }
   function wire(points, r, color, g) { const c = new THREE.CatmullRomCurve3(points.map(p => new THREE.Vector3(...p))), o = new THREE.Mesh(new THREE.TubeGeometry(c, 40, r, 8), mat(color, 0, .6)); o.castShadow = true; g.add(o); }
+  // 동체 각도(deg), 반지름, 옆으로 u, 높이 -> 3D 좌표
+  const polar = (deg, r, u, y) => { const a = deg * Math.PI / 180; return [Math.cos(a) * r + Math.sin(a) * u, y, -(Math.sin(a) * r - Math.cos(a) * u)]; };
+  const INK = { red: 0xc02428, black: 0x1c1c1e, white: 0xe8e8e2, blue: 0x2f6fc0, gray: 0x4a4a4e }, SKIN = D.mount.inner / 2 + D.mount.wall;
+  const ends = {}; // 선 끝에 달린 부품 위치
+  function device(q, g) { // 포드 안에 들어가는 실물. 층과 함께 움직인다
+    const f = new THREE.Group(), a = q.angle * Math.PI / 180, bx = (w, h, d, x, y, z, m) => mesh(new THREE.BoxGeometry(w, h, d), m, x, y, z, f); f.position.set(Math.cos(a) * SKIN, q.dy, -Math.sin(a) * SKIN); f.rotation.y = a + Math.PI / 2; f.userData.item = q; g.add(f); let tip = 0;
+    if (q.inside === 'led') { bx(8, 34, 1, 0, 0, 6, mat(0xf0f0ea)); [[12, 0x2fc45a], [0, 0x2f7de0], [-12, 0xf4f4ff]].forEach(([y, c]) => { const m = new THREE.MeshStandardMaterial({ color: 0x2a2a2a, emissive: new THREE.Color(c).convertSRGBToLinear() }); lamps.push(m); bx(4, 4, 1.4, 0, y, 7.2, m); if (y > -12) for (const u of [-2.6, 0, 2.6]) bx(.5, 8, .15, u, y - 6, 6.6, mat(...GOLD)); }); tip = -15; }
+    if (q.inside === 'gps') { bx(22, 20, 1.2, 0, 0, 4.5, mat(0x1b3f6e)); bx(18, 18, 4.8, 0, 0, 7.5, mat(0xe4ddcb)); bx(12, 12, .1, 0, 0, 10, mat(0xc9cbcd, .4, .4)); tip = -9; }
+    if (q.inside === 'whip') { mesh(new THREE.CylinderGeometry(1.1, 1.1, 82, 12), mat(0x222226), 0, 4, 6, f); tip = 0; }
+    if (q.inside === 'umb') {
+      const b = -q.h / 2; bx(14, 11, 9, 0, b + 5.7, 7, mat(0x1c1c1e)); const plug = new THREE.Group(); f.add(plug); const px = (w, h, d, x, y, z, m) => mesh(new THREE.BoxGeometry(w, h, d), m, x, y, z, plug);
+      px(12, 13, 8, 0, b - 6.4, 7, mat(0xe07b1a)); px(9, 5, 5.4, 0, b - 15, 7, mat(0x1c1c1e)); for (let k = 0; k < 4; k++) px(.9, 6, .9, (k - 1.5) * 2.4, b + 3, 7, mat(...GOLD));
+      const cv = new THREE.CatmullRomCurve3([[0, b - 16, 7], [0, b - 34, 8], [0, b - 52, 16], [0, b - 62, 34]].map(v => new THREE.Vector3(...v))); mesh(new THREE.TubeGeometry(cv, 30, 2, 10), mat(0x2a2a2d), 0, 0, 0, plug); moves.umb = v => { plug.position.y = -v * 34; }; tip = b + 11;
+    }
+    ends[q.id] = { a: polar(q.angle, SKIN + 8, 0, q.dy), tip };
+  }
+  function lead(p, q, g) { // 기판 커넥터 -> 동체 구멍 -> 끝 부품
+    const n = q.wires.length, out = (r, u, y) => polar(q.angle, r, u, y), c = p.h / 2, r0 = Math.hypot(p.x, p.y);
+    q.wires.forEach(([col], k) => { const u = (k - (n - 1) / 2); wire([out(r0 + 4, u * 2.4, c), out(r0 + 8, u * 2.2, c), out(SKIN - 5, u * 1.3, (c + q.hole) / 2), out(SKIN, u * 1.1, q.hole), out(SKIN + 3.5, u * 1.2, (q.hole + q.dy + ends[q.id].tip) / 2), out(SKIN + (q.inside === 'umb' ? 7 : 4.6), u * 1.8, q.dy + ends[q.id].tip)], .5, INK[col], g); });
+    const pl = new THREE.Group(); box(pl, p.w - 2.6, p.h - 2.4, 4, 0, 1.2, 0, [0xf7f5ec, 0, .6]); const [x, , z] = out(r0 + p.d / 2 + 1.2, 0, 0); pl.position.set(x, 0, z); pl.rotation.y = p.rot * Math.PI / 180; g.add(pl);
+  }
   const outward = (p, r) => { const a = (p.rot + 90) * Math.PI / 180; return [p.x + Math.cos(a) * r, p.y + Math.sin(a) * r]; };
 
   const stack = new THREE.Group(); scene.add(stack);
@@ -118,7 +141,7 @@
     else for (const [x, y] of D.holes) { cyl(hard, 2.75, 2.2, x, 0, y, [0x9b9da0, .5, .4], 20); cyl(hard, 1.3, .1, x, 2.2, y, BLACK, 6); }
     for (const p of L.parts) {
       parts.add(part(p));
-      if (p.cable === 'antenna') { const [ax, ay] = [p.x + 4.4, p.y - p.d / 2 + 1.5]; wire([[ax, 2.4, -ay], [ax - 1, 6, -ay + 5], [ax - 9, 5, 45], [ax - 14, 5, 54]], .7, 0x2a2a2c, cables); }
+      if (p.cable === 'antenna') { const [ax, ay] = [p.x + 4.4, p.y - p.d / 2 + 1.5]; wire([[ax, 2.4, -ay], [ax - 1, 6, -ay + 5], [ax - 7, 5, 40], polar(246, D.mount.inner / 2 - 1, 0, 4), polar(246, D.mount.inner / 2 + D.mount.wall + 6, 0, 1)], .7, 0x2a2a2c, cables); }
       if (p.cable === 'pod') { const n = p.pins, a = p.rot * Math.PI / 180, col = [0xb3262b, 0x222222, 0xd9d9d2, 0x3a6db5]; for (let k = 0; k < n; k++) { const u = (k - (n - 1) / 2) * 1.6, q = r => { const [x, y] = outward(p, r); return [x + u * Math.cos(a), p.h / 2 - (r > 10 ? 1.5 : 0), -(y + u * Math.sin(a))]; }; wire([q(5), q(10), q(18), q(26)], .55, col[k], cables); } }
     }
     g.add(parts, cables, hard);
@@ -139,7 +162,7 @@
   // ---------- 동체 ----------
   const M = D.mount, hull = new THREE.Group(), HULL = { r: M.inner / 2, R: M.inner / 2 + M.wall }; stack.add(hull);
   const bayLo = -PITCH - 19 - 2, bayHi = N * PITCH + D.gap; HULL.lo = bayLo - M.plate - M.below; HULL.hi = bayHi + M.plate + M.above; HULL.bay = bayHi - bayLo;
-  let skinMesh; const spots = [];
+  let skinMesh, driver = null; const spots = [];
   {
     const c = document.createElement('canvas'); c.width = c.height = 32; const t = c.getContext('2d'); // 탄소섬유 무늬
     for (const [x, y] of [[0, 0], [1, 0], [0, 1], [1, 1]]) { const g = t.createLinearGradient(x * 16, y * 16, x * 16 + ((x + y) % 2 ? 16 : 0), y * 16 + ((x + y) % 2 ? 0 : 16)); g.addColorStop(0, '#3a3c40'); g.addColorStop(.5, '#5b5e63'); g.addColorStop(1, '#34363a'); t.fillStyle = g; t.fillRect(x * 16, y * 16, 16, 16); }
@@ -149,7 +172,7 @@
     const skinMat = new THREE.MeshStandardMaterial({ map: tex, roughness: .45, metalness: .1, transparent: true }), inMat = new THREE.MeshStandardMaterial({ color: 0x15161a, roughness: .9, side: THREE.BackSide, transparent: true });
     mesh(tube, skinMat, 0, (lo + hi) / 2, 0, skinMesh); mesh(inner, inMat, 0, (lo + hi) / 2, 0, skinMesh);
     for (const y of [lo, hi]) { const k = new THREE.RingGeometry(r, R, 96); k.rotateX(y === lo ? Math.PI / 2 : -Math.PI / 2); mesh(k, new THREE.MeshStandardMaterial({ color: 0x55585d, transparent: true }), 0, y, 0, skinMesh); }
-    skinMesh.userData.mats = skinMesh.children.map(m => m.material);
+    skinMesh.userData.mats = skinMesh.children.map(m => m.material); const glass = m => { const k = m.clone(); k.transparent = true; skinMesh.userData.mats.push(k); return k; };
     for (const y of [bayLo - M.plate, bayHi]) cyl(hull, r - .2, M.plate, 0, y, 0, [0xa7a9a6, 0, .8], 96);
     for (const [x, y] of D.holes) cyl(hull, 1.5, bayHi - (N - 1) * PITCH, x, (N - 1) * PITCH, y, [0xa9abad, .5, .4], 12);
     const seam = new THREE.Mesh(new THREE.TorusGeometry(R, .25, 6, 128), mat(0x0c0c0d, 0, 1)); seam.rotation.x = Math.PI / 2; seam.position.y = bayHi + M.plate; hull.add(seam);
@@ -161,29 +184,40 @@
       const base = q.level ? D.layers.findIndex(l => l.id === q.level) * PITCH + (q.dy || 0) : null;
       for (let k = 0; k < (q.repeat || 1); k++) for (const y of q.kind === 'bolt' ? [bayLo - M.plate / 2, bayHi + M.plate / 2] : [base]) {
         const deg = (q.angle + k * 360 / (q.repeat || 1)) % 360, g = at(deg, y); g.userData.spot = i;
-        if (q.kind === 'hole') { disc(g, q.d + 1.6, .5, .05, [0x8f9295, .4, .4]); disc(g, q.d, .7, 0, [0x050506, 0, 1]); if (q.id === 'switch') { disc(g, q.d - 2, .9, 0, [0xb9bbbd, .4, .4]); const s = mesh(new THREE.BoxGeometry(5.4, 1.1, .3), mat(0x18181a), 0, 0, .5, g); s.rotation.z = .5; } }
+        if (q.kind === 'hole') { disc(g, q.d + 1.6, .5, .05, [0x8f9295, .4, .4]); const o = disc(g, q.d, .7, 0, [0x050506, 0, 1]); o.material = glass(o.material);
+          if (q.id === 'switch') { const t = new THREE.Group(); g.add(t); disc(t, 4, 56, 14.5, [0xc4c6c8, .5, .35]); disc(t, 15, 44, 64, [0xc0392b, 0, .5]); disc(t, 11, 8, 40, [0x2a2a2d, 0, .6]); const old = moves.switch; moves.switch = v => { old?.(v); t.rotation.z = v * Math.PI / 2; }; driver = t; } }
         else if (q.kind === 'bolt') { disc(g, q.d, 1.6, .5, [0xb4b6b8, .5, .35]); disc(g, q.d * .5, .2, 1.3, BLACK); }
         else if (q.kind === 'hatch') {
-          patch(q.w + 1, q.h + 1, R + .12, y, deg, mat(0x08080a, 0, 1)).userData.spot = i; patch(q.w, q.h, R + .4, y, deg, mat(0x8b8e92, .2, .5)).userData.spot = i;
-          for (const u of [-1, 1]) for (const v of [-1, 1]) { const s = at(deg + u * (q.w / 2 - 2.4) / R * 180 / Math.PI, y + v * (q.h / 2 - 2.4)); s.userData.spot = i; disc(s, 2.6, .5, .6, [0xd0d2d4, .4, .4]); }
+          const lid = new THREE.Group(), a = deg * Math.PI / 180, cover = patch(q.w, q.h, R + .4, y, deg, glass(mat(0x8b8e92, .2, .5))), gap = patch(q.w + 1, q.h + 1, R + .12, y, deg, glass(mat(0x08080a, 0, 1))); hull.add(lid); lid.add(cover);
+          let cord = null; if (q.id === 'usb') { cord = new THREE.Group(); hull.add(cord); const zz = -16.5, yy = y; mesh(new THREE.BoxGeometry(12, 6, 10), mat(0x1c1c1e), -34, yy - 1, zz, cord); mesh(new THREE.BoxGeometry(6, 2.4, 6.8), mat(...TIN), -27, yy - 1, zz, cord); wire([[-40, yy - 1, zz], [-58, yy - 1, zz - 1], [-82, yy - 8, zz - 4], [-104, yy - 26, zz - 6]], 1.8, 0x1c1c1e, cord); cord.visible = false; }
+          moves[q.id] = v => { lid.position.set(Math.cos(a) * v * 10, -v * (q.h + 14), -Math.sin(a) * v * 10); if (cord) cord.visible = v > .6; };
+          for (const u of [-1, 1]) for (const v of [-1, 1]) { const s = at(deg + u * (q.w / 2 - 2.4) / R * 180 / Math.PI, y + v * (q.h / 2 - 2.4)); lid.add(s); disc(s, 2.6, .5, .6, [0xd0d2d4, .4, .4]); }
         } else {
           // 포드: 위아래가 둥글게 눕는 플라스틱 덮개
-          const s = new THREE.Shape(), H = q.h / 2, d = q.d, sl = Math.min(H * .7, d * 1.5); s.moveTo(-4, -H); s.quadraticCurveTo(d, -H + sl * .1, d, -H + sl); s.lineTo(d, H - sl); s.quadraticCurveTo(d, H - sl * .1, -4, H); s.closePath();
-          const f = new THREE.ExtrudeGeometry(s, { depth: q.w - 3, bevelEnabled: true, bevelThickness: 1.5, bevelSize: 1.2, bevelSegments: 3, curveSegments: 14 }); f.translate(0, 0, -(q.w - 3) / 2); f.rotateY(-Math.PI / 2);
+          const s = new THREE.Shape(), H = q.h / 2, d = q.d, sl = Math.min(H * .7, d * 1.5); s.moveTo(-4, -H); if (q.inside === 'umb') s.lineTo(d, -H); else s.quadraticCurveTo(d, -H + sl * .1, d, -H + sl); s.lineTo(d, H - sl); s.quadraticCurveTo(d, H - sl * .1, -4, H); s.closePath();
+          const f = new THREE.ExtrudeGeometry(s, { depth: q.w - 3, bevelEnabled: q.inside !== 'umb', bevelThickness: 1.5, bevelSize: 1.2, bevelSegments: 3, curveSegments: 14 }); f.translate(0, 0, -(q.w - 3) / 2); f.rotateY(-Math.PI / 2);
           const sh = mesh(f, new THREE.MeshStandardMaterial({ color: new THREE.Color(0xe9e7de).convertSRGBToLinear(), roughness: .55, transparent: true }), 0, 0, 0, g); sh.userData.shell = 1; skinMesh.userData.mats.push(sh.material);
-          if (q.inside === 'whip') { const w = mesh(new THREE.CylinderGeometry(1.1, 1.1, 82, 12), mat(0x222226), 0, 0, 6, g); w.castShadow = false; }
-          if (q.inside === 'gps') { mesh(new THREE.BoxGeometry(22, 20, 1.2), mat(0x1b3f6e), 0, 0, 5, g); mesh(new THREE.BoxGeometry(18, 18, 4.8), mat(0xe4ddcb), 0, 0, 8, g); }
-          if (q.inside === 'led') for (const [n, col] of [[12, 0x2fb45a], [0, 0x2f7de0], [-12, 0xd8323c]]) { const o = disc(g, 5, .8, d + 1.25, [col, 0, .3]); o.position.y = n; o.material = new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: .45 }); }
+          if (q.inside === 'led') for (const [n, col] of [[12, 0x2fc45a], [0, 0x2f7de0], [-12, 0xf4f4ff]]) { const o = disc(g, 5, .8, d + 1.25, [col, 0, .3]); o.position.y = n; o.material = new THREE.MeshStandardMaterial({ color: 0x2a2a2a, emissive: new THREE.Color(col).convertSRGBToLinear() }); lamps.push(o.material); }
         }
         if (!k && y !== bayHi + M.plate / 2) { const a = deg * Math.PI / 180, e = q.kind === 'pod' ? R + q.d : R; spots.push({ q, i, at: [Math.cos(a) * e, y + (q.kind === 'pod' ? q.h * .2 : 0), -Math.sin(a) * e], n: new THREE.Vector3(Math.cos(a), 0, -Math.sin(a)) }); }
       }
     });
     hull.visible = false;
+    for (const o of layers) for (const q of M.items) if (q.inside && q.level === o.L.id) { device(q, o.cables); const p = o.L.parts.find(k => k.to === q.id); if (p) lead(p, q, o.cables); }
+    moves.led = moves.led || (() => {});
+  }
+  let item = null; const demo = { switch: 1, umb: 0, sd: 0, usb: 0 }, now = { ...demo };
+  function applyDemo() { for (const k in now) moves[k]?.(now[k]); for (const m of lamps) m.emissiveIntensity = now.switch > .5 ? 1 : 0; if (driver) driver.visible = item?.id === 'switch'; dirty = true; }
+  function pickItem(q) {
+    item = q; if (mode === 'bare') setMode('see', 1); if (focus) { focus = sel = null; mark(); place(); } applyDemo(); makeTags(); show('mount'); shown = goal(); place();
+    const y = q.level ? D.layers.findIndex(l => l.id === q.level) * PITCH + q.dy : bayLo, a = (q.angle + (q.kind === 'pod' ? 38 : 16)) * Math.PI / 180, big = Math.max(74, (q.h || 0) * 1.25) + (q.id === 'switch' ? 50 : 0) + (q.id === 'umb' ? 40 : 0), dist = big / Math.tan(cam.fov * Math.PI / 360) / 1.1 / Math.min(1, cam.aspect * .95) + 40, c = new THREE.Vector3(Math.cos(q.angle * Math.PI / 180) * 30, y - (q.id === 'umb' ? 16 : 0), -Math.sin(q.angle * Math.PI / 180) * 30);
+    fly(c.clone().add(new THREE.Vector3(Math.cos(a) * dist, dist * .22, -Math.sin(a) * dist)), c);
   }
   function setMode(m, keep) {
+    if (!keep) item = null;
     mode = m; for (const k of ['bare', 'see', 'out']) $('m-' + k).setAttribute('aria-pressed', k === m); $('spreadbox').hidden = m !== 'bare';
     skinMesh.userData.mats.forEach(q => { q.opacity = m === 'see' ? .2 : 1; q.depthWrite = m !== 'see'; q.transparent = m === 'see'; q.needsUpdate = true; }); hull.traverse(o => { if (o.material && skinMesh.userData.mats.includes(o.material)) o.castShadow = m === 'out'; });
-    if (m !== 'bare') { focus = sel = null; mark(); } if (still) shown = goal(); place(); makeTags(); if (!keep) look();
+    if (m !== 'bare') { focus = sel = null; mark(); } if (still) shown = goal(); place(); makeTags(); applyDemo(); if (!keep) look();
   }
 
   // ---------- 배치 ----------
@@ -191,7 +225,7 @@
   let spread = .45, shown = .45, focus = null, ign = false, mode = 'bare'; const goal = () => mode === 'bare' ? spread : 0; const on = { parts: true, cable: true, label: true };
   const lvl = k => k * (PITCH + shown * 34);
   function place() {
-    for (const o of layers) { o.g.position.y = lvl(o.i); o.g.visible = !focus || focus === o; o.parts.visible = on.parts; o.cables.visible = on.cable && on.parts; for (const c of o.parts.children) if (c.userData.part.kind === 'gps') c.visible = mode === 'bare'; }
+    for (const o of layers) { o.g.position.y = lvl(o.i); o.g.visible = !focus || focus === o; o.parts.visible = on.parts; o.cables.visible = on.cable && on.parts }
     hull.visible = mode !== 'bare' && !focus;
     for (const q of ghosts) { q.g.position.y = lvl(q.k); q.g.visible = ign && !focus; }
     const by = lvl(-1) - 19 - shown * 8; bay.position.y = by; bay.visible = link.visible = rods.visible = !focus; link.visible &&= on.cable && on.parts;
@@ -207,7 +241,7 @@
   function look(name = 'iso') {
     const s = shown; shown = goal(); let lo = focus ? lvl(focus.i) - 10 : lvl(-1) - 21 - shown * 8, hi = focus ? lvl(focus.i) + 8 : lvl(ign ? N : N - 1) + 10; shown = s; const inHull = mode !== 'bare' && !focus; if (inHull) { lo = HULL.lo; hi = HULL.hi; }
     const c = new THREE.Vector3(0, (lo + hi) / 2, 0), dir = { iso: inHull ? [.12, .3, 1] : [.52, focus ? 1.05 : .5, 1], top: [0, 1, .001], side: [0, .02, 1], back: [-.75, focus ? 1.05 : .4, -.75], bottom: [0, -1, .001] }[name];
-    const v = new THREE.Vector3(...dir).normalize(), h = hi - lo, R = inHull ? HULL.R + 12 : D.radius + 9, up = Math.sqrt(1 - v.y * v.y);
+    const v = new THREE.Vector3(...dir).normalize(), h = hi - lo, R = inHull ? HULL.R + 12 : D.radius + (focus && on.cable && M.items.some(q => q.inside && q.level === focus.L.id) ? 24 : 9), up = Math.sqrt(1 - v.y * v.y);
     const free = $('view').clientHeight, needV = ((h * up + 2 * R * Math.abs(v.y)) / 2 + 4) * free / Math.max(120, free - pad[0] - pad[1]), needH = R + (cam.aspect > 1 ? 22 : 12), t = Math.tan(cam.fov * Math.PI / 360);
     fly(c.clone().addScaledVector(v, Math.max(needV / t, needH / t / cam.aspect) + R * up * .6), c);
   }
@@ -215,7 +249,7 @@
   // ---------- 이름표 ----------
   const box2 = $('labels'); let tags = [];
   function makeTags() {
-    tags = !on.label ? [] : mode !== 'bare' && !focus ? spots.map(s => ({ text: s.q.name, n: s.n, at: () => s.at, go: () => show('mount') })) : focus ? focus.L.parts.filter(p => p.tag && on.parts).map(p => ({ text: p.tag, at: () => [p.x, p.h + (p.lift || 0), -p.y], go: () => pick(focus, p) }))
+    tags = !on.label ? [] : mode !== 'bare' && !focus ? spots.map(s => ({ text: s.q.name, n: s.n, at: () => s.at, go: () => pickItem(s.q) })) : focus ? focus.L.parts.filter(p => p.tag && on.parts).map(p => ({ text: p.tag, at: () => [p.x, p.h + (p.lift || 0), -p.y], go: () => pick(focus, p) })).concat(on.cable && on.parts ? M.items.filter(q => ends[q.id] && q.level === focus.L.id).map(q => ({ text: q.name + ' (동체 바깥)', at: () => [ends[q.id].a[0], q.dy + (q.inside === 'whip' ? 24 : 12), ends[q.id].a[2]], go: () => pickItem(q) })) : [])
       : [...layers.map(o => ({ text: o.L.name, side: 1, at: () => [0, o.g.position.y, 0], go: () => pick(o) })), { text: `배터리 ${bat.name.replace('LiPo ', '')}`, side: 1, at: () => [0, bay.position.y + bat.h / 2, 0], go: () => show('power') }, ...(ign ? ghosts.map((q, i) => ({ text: i ? '사출 점화층 자리' : '모터 점화층 자리', side: 1, at: () => [0, q.g.position.y, 0] })) : [])];
     box2.innerHTML = '<svg aria-hidden="true"></svg>'; const svg = box2.firstChild;
     for (const t of tags) { t.el = document.createElement('b'); t.el.textContent = t.text; if (t.go) t.el.onclick = t.go; box2.append(t.el); t.ln = document.createElementNS('http://www.w3.org/2000/svg', 'line'); svg.append(t.ln); }
@@ -251,23 +285,36 @@
       <p class="dim">가장 높은 부품 ${h} mm. 한계는 ${D.maxHeight} mm입니다.</p>
       ${L.parts.map((p, i) => `<button class="row" data-p="${i}"><strong>${esc(p.ref)}</strong>${esc(p.name)}<small>${MOUNT[p.mount]}</small></button>`).join('')}`;
   }
+  const COLOR = { red: '빨강', black: '검정', white: '흰색', blue: '파랑', gray: '검은 동축선' };
+  const wires = q => q.wires.map(([c, a, s, b]) => `<div class="wire"><i style="background:#${INK[c].toString(16).padStart(6, '0')}"></i><span><strong>${esc(s)}</strong> ${COLOR[c]}</span><small>${esc(a)} → ${esc(b)}</small></div>`).join('');
+  function itemView(q) {
+    const k = q.id === 'led' ? 'switch' : q.id;
+    return `<button class="act" data-back="mount">장착 전체</button><h2>${esc(q.name)}</h2><p>${esc(q.note)}</p>
+      <p>${q.demo ? `<button class="act main" data-demo="${k}">${esc(q.demo[demo[k] ? 0 : 1])}</button>` : ''}<button class="act" data-m="${mode === 'see' ? 'out' : 'see'}">${mode === 'see' ? '바깥 모습' : '동체 투시'}</button></p>
+      ${q.id === 'umb' ? `<p class="note">${demo.umb ? '빠진 상태입니다. UMB_DET는 HIGH이고 배터리로 동작합니다.' : '꽂힌 상태입니다. UMB_DET는 LOW이고 지상 5V로 동작합니다.'}</p>` : ''}
+      ${q.wires ? `<h3>선 연결</h3>${wires(q)}` : ''}<h3>사용 방법</h3><ol>${q.use.map(t => `<li>${esc(t)}</li>`).join('')}</ol><h3>설계과에 부탁할 것</h3><p>${esc(q.ask)}</p>`;
+  }
   const VIEW = {
-    layers: () => sel ? partView(focus, sel) : focus ? layerView(focus) : `<h2>위에서부터 네 층</h2><p>층을 누르면 그 층만 보입니다. 층마다 40핀 헤더로 꽂고 M3 기둥 네 개로 고정합니다.</p>
+    layers: () => sel ? partView(focus, sel) : focus ? layerView(focus) : `<h2>위에서부터 네 층</h2><p>층을 누르면 그 층과 거기서 나가는 선이 보입니다. 층마다 40핀 헤더로 꽂고 M3 기둥 네 개로 고정합니다.</p>
       ${[...layers].reverse().map(o => `<button class="row" data-l="${o.i}"><strong>${esc(o.L.name)}</strong>${badge(stateOf(o))}<small>${esc(o.L.sum)}</small></button>`).join('')}
       <button class="row" data-t="power"><strong>배터리</strong>${badge('plan')}<small>${esc(bat.name)}, 전원층에 XT30으로 연결</small></button>
       <h3>공통 규격</h3><dl><dt>기판</dt><dd>지름 ${D.radius * 2} mm, 두께 ${D.thick} mm, 2층</dd><dt>층간 간격</dt><dd>약 ${D.gap} mm</dd><dt>구멍</dt><dd>M3 네 개, 중심에서 36 mm</dd><dt>부품 높이</dt><dd>${D.maxHeight} mm까지</dd></dl>
       <p class="dim">점화층 두 개는 담당자에게 정보를 받은 뒤 추가합니다. 기준일 ${D.updated}.</p>`,
-    conn: () => `<h2>커넥터는 이렇게 씁니다</h2><p>힘을 받는 커넥터는 스루홀로 고정하고 직접 납땜합니다. 누르면 3D에서 보여 줍니다.</p>
+    conn: () => `<h2>기판 밖으로 나가는 선</h2><p>누르면 선이 어디서 어디로 가는지 3D로 보여 줍니다.</p>
+      ${M.items.map((q, i) => q.wires ? `<button class="row" data-i="${i}"><strong>${esc(q.name)}</strong><small>${esc(q.wires.map(w => w[2]).join(', '))}</small><small>${esc(q.wires[0][1].replace(/-1$/, ''))}에서 시작</small></button>` : '').join('')}
+      <button class="row" data-t="power"><strong>배터리</strong><small>빨강 +, 검정 −</small><small>전원층 J2(XT30)에서 시작</small></button>
+      <h3>커넥터</h3><p>힘을 받는 커넥터는 스루홀로 고정하고 직접 납땜합니다. 누르면 3D에서 보여 줍니다.</p>
       ${D.connectors.map((c, i) => `<button class="row" data-c="${i}"><strong>${esc(c.name)}</strong>${badge(c.state)}<small>${esc(c.where)} · ${MOUNT[c.mount]} · ${esc(c.use)}</small><small>${esc(c.note)}</small></button>`).join('')}
       <h3>40핀 버스 배정</h3><dl>${D.bus.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl><p class="dim">나머지 핀은 예약입니다. 비워 두세요.</p>`,
     power: () => `<h2>배터리 하나로 세 전압을 만듭니다</h2><p>${badge('plan')} 1S LiPo를 가정한 제안입니다.</p>
       <dl><dt>종류</dt><dd>1S LiPo, 3.7 V (3.0~4.2 V)</dd><dt>용량</dt><dd>1000 mAh</dd><dt>크기 예시</dt><dd>${bat.w} × ${bat.d} × ${bat.h} mm, 28.5 g</dd><dt>커넥터</dt><dd>XT30 (기판 쪽 XT30PW-M, 스루홀)</dd><dt>사용 시간</dt><dd>최대 전류 0.5 A가 계속 흘러도 약 1.6시간 (용량의 80% 사용)</dd><dt>위치</dt><dd>스택 맨 아래 별도 칸, 끈으로 고정</dd></dl>
-      <h3>전원이 가는 길</h3><dl><dt>배터리</dt><dd>XT30 → 퓨즈 → 스위치 → VBAT</dd><dt>VBAT</dt><dd>Pico 2 (다이오드 거쳐), 상태 LED, 컨버터 입력</dd><dt>3.3 V</dt><dd>E22 LoRa, microSD, BMP388, BNO055</dd><dt>5 V</dt><dd>BE-220 GPS</dd></dl>
+      <h3>전원이 가는 길</h3><dl><dt>배터리</dt><dd>XT30 → 퓨즈 → 전원 선택 → 스위치 → VBAT</dd><dt>엄빌리컬</dt><dd>지상 5V → 전원 선택 → 스위치 → VBAT</dd><dt>VBAT</dt><dd>Pico 2 (다이오드 거쳐), 상태 LED, 컨버터 입력</dd><dt>3.3 V</dt><dd>E22 LoRa, microSD, BMP388, BNO055</dd><dt>5 V</dt><dd>BE-220 GPS</dd></dl>
       <p class="note">2S 배터리로 바꾸면 최대 8.4 V가 되어 Pico 전원 입력 한계(5.5 V)를 넘습니다. 회로를 고치기 전에는 꽂지 마세요.</p><button class="act" data-l="0">전원층 보기</button>`,
-    mount: () => `<h2>동체에 넣으면 이렇게 보입니다</h2><p>${badge('plan')} 동체 안지름 ${M.inner} mm, 두께 ${M.wall} mm로 가정했습니다. 설계과 확인이 필요합니다.</p>
+    mount: () => item ? itemView(item) : `<h2>동체에 넣으면 이렇게 보입니다</h2><p>${badge('plan')} 동체 안지름 ${M.inner} mm, 두께 ${M.wall} mm로 가정했습니다. 설계과 확인이 필요합니다.</p>
       <p><button class="act${mode === 'see' ? ' main' : ''}" data-m="see">동체 투시</button><button class="act${mode === 'out' ? ' main' : ''}" data-m="out">바깥 모습</button></p>
       <dl><dt>칸 높이</dt><dd>격벽 사이 약 ${Math.round(HULL.bay)} mm (점화층 두 자리와 배터리 포함)</dd><dt>벽과 간격</dt><dd>기판 가장자리에서 ${(M.inner / 2 - D.radius).toFixed(1)} mm</dd><dt>고정 방법</dt><dd>M3 봉 네 개를 위아래 격벽에 연결하고, 격벽을 동체에 나사로 고정</dd><dt>외피</dt><dd>탄소섬유. 전파를 막아서 안테나와 GPS는 플라스틱 포드로 뺐습니다.</dd></dl>
-      <h3>바깥에서 보이는 것</h3>${M.items.map(q => `<div class="row" style="cursor:default"><strong>${esc(q.name)}</strong><small>${esc(q.note)}</small></div>`).join('')}
+      <h3>바깥에서 보이는 것</h3><p class="dim">누르면 연결과 사용 방법이 나옵니다.</p>${M.items.map((q, i) => `<button class="row" data-i="${i}"><strong>${esc(q.name)}</strong><small>${esc(q.note)}</small></button>`).join('')}
+      <h3>조립 순서</h3><ol>${M.steps.map(t => `<li>${esc(t)}</li>`).join('')}</ol>
       <p class="note">구멍과 포드의 크기, 위치는 모두 제안입니다. 탄소섬유는 전기가 통하므로 기판과 배선이 동체 안쪽에 닿지 않게 절연해야 합니다.</p>`,
     todo: () => `<h2>아직 정할 것 ${D.todo.length}가지</h2><p>3D에는 제안한 값으로 그려 두었습니다. 정해지면 data/avionics.js를 고칩니다.</p>${D.todo.map(([a, b]) => `<div class="row" style="cursor:default"><strong>${esc(a)}</strong><small>${esc(b)}</small></div>`).join('')}`
   };
@@ -276,13 +323,13 @@
     $('panel').innerHTML = VIEW[t](); $('panel').scrollTop = 0;
     $('sub').textContent = mode !== 'bare' && !focus ? (mode === 'see' ? '동체를 투명하게 본 모습입니다. 치수는 가정값입니다.' : '로켓 바깥에서 본 모습입니다. 치수는 가정값입니다.') : focus ? `${focus.L.name}만 보는 중입니다.` : '드래그로 돌리고, 휠로 확대하고, 층을 눌러 보세요.';
   }
-  function pick(o, p = null) { const moved = focus !== o || mode !== 'bare'; if (mode !== 'bare') setMode('bare', 1); focus = o; sel = p; mark(); place(); makeTags(); if (moved) look(); show('layers'); }
+  function pick(o, p = null) { item = null; const moved = focus !== o || mode !== 'bare'; if (mode !== 'bare') setMode('bare', 1); focus = o; sel = p; mark(); place(); makeTags(); if (moved) look(); show('layers'); }
   let glow = null; function mark() { if (glow) { glow.parent?.remove(glow); glow = null; } if (sel) { const g = focus.parts.children.find(c => c.userData.part === sel); const b = new THREE.Box3Helper(new THREE.Box3(new THREE.Vector3(-sel.w / 2 - .6, -.1, -sel.d / 2 - .6), new THREE.Vector3(sel.w / 2 + .6, sel.h + (sel.lift || 0) + .6, sel.d / 2 + .6)), 0xe0004d); g.add(glow = b); } dirty = true; }
-  $('tabs').onclick = e => { const t = e.target.dataset.t; if (t === 'mount' && mode === 'bare') setMode('see'); if (t) show(t); };
+  $('tabs').onclick = e => { const t = e.target.dataset.t; item = null; if (t === 'mount' && mode === 'bare') setMode('see'); applyDemo(); if (t) show(t); };
   for (const m of ['bare', 'see', 'out']) $('m-' + m).onclick = () => { setMode(m); show(m === 'bare' ? (tab === 'mount' ? 'layers' : tab) : 'mount'); };
   $('panel').onclick = e => {
     const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
-    if (d.m) { setMode(d.m); show('mount'); } else if (d.l) pick(layers[d.l]); else if (d.t) show(d.t); else if (d.p) pick(focus, focus.L.parts[d.p]);
+    if (d.i) pickItem(M.items[d.i]); else if (d.demo) { demo[d.demo] = demo[d.demo] ? 0 : 1; if (still) { Object.assign(now, demo); applyDemo(); } show('mount'); dirty = true; } else if (d.back === 'mount') { setMode(mode); show('mount'); } else if (d.m) { setMode(d.m, !!item); show('mount'); } else if (d.l) pick(layers[d.l]); else if (d.t) show(d.t); else if (d.p) pick(focus, focus.L.parts[d.p]);
     else if (d.back === 'all') pick(null); else if (d.back) pick(focus);
     else if (d.c) { const c = D.connectors[d.c], o = layers.find(q => q.L.id === c.layer); pick(o, c.ref ? o.L.parts.find(p => p.ref === c.ref) : null); }
     else if (b.id === 'gput') $('gfile').click(); else if (b.id === 'gdel') { const o = focus; o.note = null; setBoard(o, B[o.L.board] || planBoard(o.L), !B[o.L.board]); show(); }
@@ -314,17 +361,18 @@
     if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return; const r = $('gl').getBoundingClientRect();
     ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2), cam);
     const hit = ray.intersectObjects(stack.children.filter(c => c.visible), true).find(h => { for (let o = h.object; o; o = o.parent) if (!o.visible || (mode === 'see' && (o === skinMesh || o.userData.shell))) return false; return h.object.isMesh; }); if (!hit) return;
-    let p, L, b, h; for (let o = hit.object; o; o = o.parent) { h ||= o === hull; p ||= o.userData.part; L ||= o.userData.layer; b ||= o.userData.bat; }
-    if (h) show('mount'); else if (b) show('power'); else if (L) { const o = layers.find(q => q.L === L); pick(o, focus === o ? p : null); }
+    let p, L, b, h, it, spot; for (let o = hit.object; o; o = o.parent) { it ||= o.userData.item; if (o.userData.spot !== undefined) spot ||= M.items[o.userData.spot]; h ||= o === hull; p ||= o.userData.part; L ||= o.userData.layer; b ||= o.userData.bat; }
+    if (h || it) { const q = it || spot; q ? pickItem(q) : show('mount'); } else if (b) show('power'); else if (L) { const o = layers.find(q => q.L === L); pick(o, focus === o ? p : null); }
   });
-  new ResizeObserver(() => { const w = $('view').clientWidth, h = $('view').clientHeight; gl.setSize(w, h, false); cam.aspect = w / h; pad[0] = document.querySelector('header').offsetHeight + 24; pad[1] = $('bar').offsetHeight + 24; cam.setViewOffset(w, h, 0, (pad[1] - pad[0]) / 2, w, h); if (!ready) { ready = 1; look(); if (ease.on) ease.t = 1; } dirty = true; }).observe($('view')); let ready = 0;
+  new ResizeObserver(() => { const w = $('view').clientWidth, h = $('view').clientHeight; gl.setSize(w, h, false); cam.aspect = w / h; pad[0] = document.querySelector('header').offsetHeight + $('concept').offsetHeight + 24; pad[1] = $('bar').offsetHeight + 24; cam.setViewOffset(w, h, 0, (pad[1] - pad[0]) / 2, w, h); if (!ready) { ready = 1; look(); if (ease.on) ease.t = 1; } dirty = true; }).observe($('view')); let ready = 0;
   function tick() {
     requestAnimationFrame(tick);
     const want = goal(); if (Math.abs(want - shown) > .002) { shown += (want - shown) * .22; if (Math.abs(want - shown) <= .002) shown = want; place(); }
+    for (const k in demo) if (now[k] !== demo[k]) { now[k] += (demo[k] - now[k]) * .14; if (Math.abs(now[k] - demo[k]) < .01) now[k] = demo[k]; applyDemo(); }
     if (ease.on) { ease.t = Math.min(1, ease.t + .045); const k = 1 - (1 - ease.t) ** 3; cam.position.lerpVectors(ease.p0, ease.p1, k); orbit.target.lerpVectors(ease.t0, ease.t1, k); if (ease.t >= 1) ease.on = 0; dirty = true; }
     orbit.update(); if (!dirty) return; dirty = false; gl.render(scene, cam); if (tags.length) putTags();
   }
-  place(); makeTags(); show(); tick();
+  applyDemo(); place(); makeTags(); show(); tick();
   document.fonts?.ready.then(() => { for (const o of layers) if (!o.note) setBoard(o, B[o.L.board] || planBoard(o.L), !B[o.L.board]); makeTags(); });
-  window.viewer = { setMode, HULL, layers, useGerber, pick, look, D };
+  window.viewer = { setMode, pickItem, M, demo, spots, polar, HULL, layers, useGerber, pick, look, D };
 }
