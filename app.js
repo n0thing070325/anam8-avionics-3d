@@ -326,7 +326,7 @@
       ${q.wires ? `<h3>선 연결</h3>${wires(q)}` : ''}<h3>사용 방법</h3><ol>${q.use.map(t => `<li>${esc(t)}</li>`).join('')}</ol><h3>설계과에 부탁할 것</h3><p>${esc(q.ask)}</p>${q.shop ? `<h3>쓰는 부품과 구매처</h3>${cards(q.shop)}` : ''}`;
   }
   const VIEW = {
-    layers: () => piece ? pieceView(piece) : sel ? partView(focus, sel) : focus ? layerView(focus) : `<h2>위에서부터 네 층</h2><p><strong>3D에서 부품, 기둥, 구멍을 누르면</strong> 무엇인지, 왜 있는지, 어디서 사는지, 데이터시트까지 바로 나옵니다.</p>
+    layers: () => piece ? pieceView(piece) : sel ? partView(focus, sel) : focus ? layerView(focus) : `<h2>위에서부터 세 층</h2><p><strong>3D에서 부품, 기둥, 구멍을 누르면</strong> 무엇인지, 왜 있는지, 어디서 사는지, 데이터시트까지 바로 나옵니다.</p>
       ${[...layers].reverse().map(o => `<button class="row" data-l="${o.i}"><strong>${esc(o.L.name)}</strong>${badge(stateOf(o))}<small>${esc(o.L.sum)}</small></button>`).join('')}
       <button class="row" data-t="power"><strong>배터리</strong>${badge('plan')}<small>${esc(bat.name)}, 전원층에 XT30으로 연결</small></button>
       <h3>층을 잇는 부품</h3>${['pillar11', 'pillar30', 'nut', 'bolt', 'header'].map(k => `<button class="row" data-k="${k}"><strong>${esc(SHOP[k].name)}</strong><small>${esc(SHOP[k].what)}</small></button>`).join('')}
