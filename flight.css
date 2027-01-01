@@ -1,0 +1,20 @@
+/* 발사 과정 화면 */
+#view{background:#cfe0ec}
+#bar{display:block;background:var(--side);border:1px solid var(--line);padding:12px 16px 10px}
+#cap{margin:0 0 10px;min-height:1.55em;font-weight:500}
+#ctl{display:flex;flex-wrap:wrap;gap:10px}#play{min-width:84px;background:var(--red);color:var(--on)}#ctl button:disabled{opacity:.45;cursor:default}#backbox:has([hidden]){display:none}
+#line input{display:block;width:100%;margin:2px 0 0;height:36px}
+#phases{display:flex;gap:3px}#phases button{border:0;border-top:3px solid var(--ink);background:none;text-align:left;padding:3px 0 0;min-height:30px;font-size:14px;cursor:pointer}
+#hud{display:grid;grid-template-columns:repeat(3,1fr);flex:none;border-bottom:1px solid var(--line)}
+#hud div{padding:9px 12px;border-left:1px solid var(--line)}#hud div:nth-child(3n+1){border-left:0}#hud div:nth-child(n+4){border-top:1px solid var(--line)}
+#hud span{display:block;font-size:13px;color:var(--dim)}#hud strong{font-weight:600;font-size:15px;color:var(--dim)}#hud .on strong{color:var(--red)}
+#labels b{cursor:default;pointer-events:none}#labels line{stroke:#171716}
+#panel h3{margin:22px 0 10px}#panel h4{margin:10px 0 2px;font-size:14px;font-weight:600}#panel ul{margin:0 0 10px;padding-left:1.2em}
+.st{border:1.5px solid var(--dim);margin:0 0 20px;position:relative}.st.auto{border-radius:22px}.st.on{border-color:var(--red);border-width:2px}
+.flow>*:not(:last-child):after{content:"";position:absolute;left:50%;top:calc(100% + 1px);height:14px;border-left:2px solid var(--dim)}
+.flow>*:not(:last-child):before{content:"";position:absolute;left:calc(50% - 4px);top:calc(100% + 13px);border:5px solid transparent;border-top-color:var(--dim);border-bottom:0}
+.head{display:flex;gap:12px;align-items:center;width:100%;min-height:54px;padding:8px 14px;border:0;background:none;text-align:left;cursor:pointer}.head em{font-style:normal;font-weight:600;color:var(--red);min-width:1.4em}.head strong{display:block;font-weight:600;line-height:1.35}.head small{display:block;font-size:13px}
+.body{padding:0 16px 8px}#panel .body p{margin:0 0 8px}
+.if{position:relative;margin:0 0 20px;padding:10px 26px;background:var(--bg);clip-path:none;border-left:5px solid var(--red);border-right:5px solid var(--red)}#panel .if p{margin:0 0 4px}.if b{font-weight:600;margin-right:6px;color:light-dark(#1d6b43,#6fd08c)}.if b.no{color:var(--red)}
+@media(max-width:900px){#ask{position:static}#view{height:min(84vh,760px)}#bar{left:8px;right:8px;padding:10px 12px 8px;overflow:visible}#cap{font-size:14px}#hud{position:sticky;top:0;background:var(--side);z-index:2}#hud div{padding:6px 10px}#line input{height:32px}}
+#sub,h1{background:#ffffffb8;padding:1px 6px;margin-left:-6px}header h1{color:#171716}header #sub{color:#2c2c29;font-weight:500;font-size:17px}

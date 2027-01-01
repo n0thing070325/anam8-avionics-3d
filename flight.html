@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>ANAM8 발사 과정 3D</title>
+<meta name="description" content="핀 뽑기부터 이륙, 낙하산, 회수까지 에비오닉스가 작동하는 순서를 3D 애니메이션과 순서도로 봅니다.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="flight.css"></head>
+<body>
+<main>
+  <section id="view" aria-label="3D 애니메이션">
+    <canvas id="gl" tabindex="0" aria-label="로켓 발사 과정 3D 애니메이션"></canvas>
+    <div id="labels"></div>
+    <p id="concept">순서를 이해하려고 만든 그림입니다. 실제 발사에서는 안전 담당의 지시를 따릅니다.</p>
+    <header><p id="site"><a href="index.html">에비오닉스</a><a href="ground.html">지상국과 통신</a><a href="flight.html" aria-current="page">발사 과정</a></p><h1>ANAM8 발사 과정</h1><p id="sub">3D 모형을 불러오는 중입니다.</p></header>
+    <div id="bar">
+      <p id="cap"></p>
+      <div id="ctl"><div class="btns"><button id="prev">이전</button><button id="play">재생</button><button id="next">다음</button></div><div class="btns"><button id="speed">속도 1배</button></div><div class="btns" id="backbox"><button id="back" hidden>원래 시점으로</button></div></div>
+      <div id="line"><input id="time" type="range" min="0" max="15" step="0.01" value="0" aria-label="발사 과정 시간"><div id="phases"></div></div>
+    </div>
+  </section>
+  <aside>
+    <div id="hud" aria-label="지금 로켓 상태"></div>
+    <div id="panel"></div>
+    <section id="ask" aria-label="Claude에게 물어보기">
+      <div id="chat" aria-live="polite" hidden></div>
+      <p id="askwait" class="dim" hidden>Claude를 연결하는 중입니다.</p>
+      <form id="askform" hidden>
+        <p id="about" class="dim"></p>
+        <div id="hints"><button type="button">이 단계는 왜 필요해?</button><button type="button">실패하면 어떻게 돼?</button><button type="button">순서를 바꾸면?</button></div>
+        <div id="askrow"><textarea id="q" rows="2" aria-label="질문" placeholder="Claude에게 물어보세요"></textarea><button id="send" class="act main">물어보기</button></div>
+        <div id="askopt"><label id="webbox" hidden><input type="checkbox" id="web"> 인터넷도 찾아보기</label><button type="button" id="clear" hidden>대화 지우기</button></div>
+      </form>
+      <div id="askoff" hidden><p>궁금한 것은 Claude에게 바로 물어볼 수 있습니다. 질문창은 Claude 로그인이 필요해서 따로 열립니다.</p><a id="home" class="act main" target="_blank" rel="noopener">Claude에게 물어보기</a><button type="button" class="act" id="copy">설계 내용 복사</button></div>
+    </section>
+  </aside>
+</main>
+<script src="lib/three.min.js"></script><script src="lib/OrbitControls.js"></script>
+<script src="data/logo.js"></script><script src="data/shop.js"></script><script src="data/avionics.js"></script><script src="data/board-control.js"></script><script src="data/flight.js"></script>
+<script src="kit.js"></script><script src="model.js"></script><script src="flight.js"></script><script src="ask.js"></script>
+</body></html>

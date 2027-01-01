@@ -1,4 +1,4 @@
-// 3D 장면과 기판 그림 도구. app.js와 같은 방식이고 ground.js가 쓴다
+// 3D 장면과 기판 그림 도구. model.js와 ground.js가 쓴다
 window.Kit = (canvas, THICK) => {
   const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
   // ---------- 장면 ----------
